@@ -1,5 +1,7 @@
 # Historia y cultura de México: repaso para la naturalización
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24725722.svg)](https://doi.org/10.5281/zenodo.24725722)
+
 Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el examen de historia y cultura de México que la Secretaría de Relaciones Exteriores (SRE) aplica en el trámite de la carta de naturalización (10 preguntas; se aprueba con 8 aciertos).
 
 > **No es una herramienta oficial.** No está afiliada a la SRE ni a ninguna dependencia del gobierno de México. Las preguntas son de práctica, elaboradas a partir de los cuatro ejes de la bibliografía oficial de la SRE, y no son las del examen. Requisitos vigentes: <https://portales.sre.gob.mx/tramites-dgaj/naturalizacion/guia-de-estudios>.
@@ -52,9 +54,9 @@ Para cada pregunta se usa la media posterior $(c+1)/(n+2)$ (aciertos $c$ en $n$ 
 
 ## Cómo citar
 
-> Strupiechonski, E. (2026). *Historia y cultura de México: repaso para la naturalización (Naturalización MX)* (versión 1.1.0) [Software]. https://github.com/ElodieStrupiechonski/Naturalizacion-MX
+> Strupiechonski, E. (2026). *Historia y cultura de México: repaso para la naturalización (Naturalización MX)* (versión 1.1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24725722
 
-Cuando Zenodo asigne el DOI, se agregará aquí y en `CITATION.cff`.
+Este DOI corresponde a la versión 1.1.0. En la página de Zenodo, la opción «Cite all versions» da el DOI de concepto, que siempre apunta a la versión más reciente.
 
 ## Zenodo (DOI)
 
@@ -66,7 +68,7 @@ Una sola vez:
 Cada versión:
 
 3. En GitHub: **Releases → Draft a new release**, etiqueta `v1.1.0`, título «Versión 1.1.0», y publicar. Zenodo archiva esa versión y le asigna un DOI en unos minutos. Los metadatos salen de `.zenodo.json`.
-4. Copiar el **DOI de concepto** (el que siempre apunta a la versión más reciente) y agregarlo a `CITATION.cff` (`doi:`) y a la sección «Cómo citar».
+4. Actualizar el DOI y la versión en `CITATION.cff`, en el distintivo del inicio y en la sección «Cómo citar».
 
 ## Uso de inteligencia artificial
 
