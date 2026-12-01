@@ -22,7 +22,11 @@ Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el
 - **Cifras clave:** 24 números del examen con un truco para cada uno.
 - **Glosario:** 53 términos (náhuatl, maya, historia, civismo) con pronunciación aproximada y etimología; aparecen también junto a las preguntas que los usan.
 - **Trucos** mnemotécnicos después de cada error y enlaces «Para profundizar» por módulo.
-- **Imprimir:** tarjetas recto-verso (8 por hoja, reverso en espejo) de preguntas, personajes, glosario o cifras.
+- **Imprimir:** tarjetas recto-verso (8 por hoja, reverso en espejo) de preguntas, personajes, glosario o cifras; mapas y flechas del tiempo en hoja horizontal.
+- **Perfiles y tablero** (versión 1.2): varios perfiles por dispositivo, cada uno con su avance; tablero con plan tipo Gantt ajustado a la fecha de la cita, actividad diaria y simulacros.
+- **Mapas** (versión 1.2): estados y capitales (también en versión para practicar), relieve y aguas, Mesoamérica, Independencia, Revolución, pérdida del territorio (1836–1853) y tradiciones y sabores.
+- **Flechas del tiempo** (versión 1.2): panorama y seis periodos, a escala.
+- **Estilo** (versión 1.2): greca escalonada en tarjetas e impresos; ilustraciones en el estilo de cada época (códice, grabado, linóleo, muralismo).
 
 El avance se guarda solo en el navegador o el teléfono (almacenamiento local). Ver [privacidad](privacidad.html).
 
@@ -73,6 +77,10 @@ Cada versión:
 ## Uso de inteligencia artificial
 
 El código, las preguntas y los textos se elaboraron con asistencia de un modelo de lenguaje (Claude, de Anthropic), bajo la dirección, revisión y responsabilidad de la autora. La app no usa IA mientras funciona. Detalles en [DECLARACION-IA.md](DECLARACION-IA.md).
+
+## Datos de terceros
+
+Los límites de los mapas provienen de [Natural Earth](https://www.naturalearthdata.com/) (dominio público), simplificados. Los límites históricos del mapa de territorio son aproximados.
 
 ## Autoría y licencia
 

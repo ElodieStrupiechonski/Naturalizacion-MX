@@ -45,7 +45,7 @@ Borrador para revisar antes de capturarlo en Play Console. Todo en español (Lat
 |---|---|
 | `icono-play-512.png` | Ícono de la app (512 × 512) |
 | `grafico-destacado-1024x500.png` | Gráfico de funciones (1024 × 500) |
-| `captura-1-inicio.png` … `captura-8-glosario.png` | Capturas de teléfono (1080 × 1920); Play admite hasta 8 |
+| `captura-1-inicio.png` … `captura-8-glosario.png` (la 1 muestra el plan y la 5 los mapas) | Capturas de teléfono (1080 × 1920); Play admite hasta 8 |
 
 Las capturas muestran la app real con avance de ejemplo.
 
