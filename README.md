@@ -27,6 +27,7 @@ Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el
 - **Mapas** (versión 1.2): estados y capitales (también en versión para practicar), relieve y aguas, Mesoamérica, Independencia, Revolución, pérdida del territorio (1836–1853) y tradiciones y sabores.
 - **Flechas del tiempo** (versión 1.2): panorama y seis periodos, a escala.
 - **Estilo** (versión 1.2): greca escalonada en tarjetas e impresos; ilustraciones en el estilo de cada época (códice, grabado, linóleo, muralismo).
+- **Versión 1.3:** menú en cuatro secciones (Mi avance, Estudiar, Practicar, Imprimir), con barra inferior en el teléfono; botón del perfil activo siempre visible; mapas interactivos (tocar un estado o un lugar, juegos «encuentra el estado» y «¿dónde fue?»); dato del día al abrir y meta diaria de 20 respuestas con racha; recordatorio diario opcional con un dato en la app de Android (notificaciones locales, sin servidor); tarjetas impresas con trama gris para que las respuestas no se lean a trasluz; mapas y flechas del tiempo con letra más grande.
 
 El avance se guarda solo en el navegador o el teléfono (almacenamiento local). Ver [privacidad](privacidad.html).
 
@@ -36,7 +37,7 @@ Si $p$ es el dominio medio estimado sobre el banco de preguntas y el examen extr
 
 $$P(\text{aprobar})=P(X\ge 8)=\sum_{k=8}^{10}\binom{10}{k}p^k(1-p)^{10-k}.$$
 
-Para cada pregunta se usa la media posterior $(c+1)/(n+2)$ (aciertos $c$ en $n$ intentos), limitada a 0.5 si la última respuesta fue errónea; una pregunta no vista cuenta como 0.35.
+Para cada pregunta se usa la media posterior de una Beta: $(c+2p_0)/(n+2)$, con $c$ aciertos en $n$ intentos, limitada a 0.5 si la última respuesta fue errónea. Una pregunta no vista vale $p_0$, la tasa de aciertos **al primer intento** estimada con un prior débil centrado en el azar: $p_0=(c_1+0.25\cdot 4)/(n_1+4)$, donde $c_1$ de $n_1$ son los aciertos al ver cada pregunta por primera vez. Así, al empezar $p_0=0.25$ (azar con 4 opciones) y se ajusta con el desempeño real.
 
 ## Estructura
 
