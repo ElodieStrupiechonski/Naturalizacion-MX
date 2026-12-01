@@ -13,7 +13,7 @@ Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el
 - **Inicio:** probabilidad estimada de aprobar, calculada con un modelo binomial a partir del avance real, dominio por módulo y plan de estudio de 6 semanas.
 - **Fichas:** 11 módulos con cronología (Mesoamérica → actualidad; civismo; geografía; tradiciones; gastronomía; arte, letras y ciencia).
 - **Práctica:** 272 preguntas con explicación; modo «puntos débiles».
-- **Tarjetas:** repaso espaciado (sistema Leitner de 5 cajas).
+- **Tarjetas:** repaso espaciado (sistema Leitner de 5 cajas). Desde la versión 1.3.1 se escribe la respuesta y se califica sola (tolera mayúsculas, acentos, faltas de ortografía y formas cortas como «Hidalgo»); queda la opción de autoevaluación.
 - **Simulacro:** 10 preguntas al azar, 10 minutos, calificación 8/10 como en la SRE.
 - **Capitales:** los 31 estados y sus capitales.
 - **Mis errores:** repaso de lo fallado.
@@ -65,6 +65,7 @@ Este es el DOI de concepto: cita la obra en general y siempre lleva a la versió
 
 | Versión | DOI |
 |---|---|
+| 1.3.0 | [10.5281/zenodo.24727198](https://doi.org/10.5281/zenodo.24727198) |
 | 1.2.0 | [10.5281/zenodo.24726485](https://doi.org/10.5281/zenodo.24726485) |
 | 1.1.0 | [10.5281/zenodo.24725722](https://doi.org/10.5281/zenodo.24725722) |
 

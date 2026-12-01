@@ -385,9 +385,9 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 <section class="view" id="v-tarjetas">
 <div class="row" style="justify-content:space-between">
 <h2 style="margin:0">Tarjetas (sistema Leitner)</h2>
-<select id="tmod" aria-label="Módulo"></select>
+<div class="row"><select id="tmode" aria-label="Forma de responder"><option value="escribir">Escribir la respuesta</option><option value="auto">Autoevaluación (lo sabía / no lo sabía)</option></select><select id="tmod" aria-label="Módulo"></select></div>
 </div>
-<p class="mut small">Cada acierto sube la tarjeta de caja (1 → 5); cada fallo la regresa a la caja 1. Se muestran primero las cajas bajas.</p>
+<p class="mut small">Escriba la respuesta y se califica sola: no importan mayúsculas, acentos ni pequeñas faltas de ortografía. Cada acierto sube la tarjeta de caja (1 → 5); cada fallo la regresa a la caja 1. Se muestran primero las cajas bajas.</p>
 <div class="card flash" id="tbox"></div>
 <div class="bars" id="boxes" style="margin-top:16px"></div>
 </section>
@@ -433,7 +433,7 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 <div id="printzone"></div><style id="pagesz"></style>
 <footer style="max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--mut)">
 <p>Herramienta gratuita, sin anuncios y sin recopilación de datos; el avance se guarda solo en este dispositivo. No está afiliada a la Secretaría de Relaciones Exteriores (SRE) ni a ninguna dependencia del gobierno de México; las preguntas son de práctica, elaboradas a partir de los ejes de la bibliografía oficial, y no son las del examen. Requisitos y bibliografía oficiales: <a href="https://portales.sre.gob.mx/tramites-dgaj/naturalizacion/guia-de-estudios">portales.sre.gob.mx</a>.</p>
-<p>© 2026 Elodie Strupiechonski · de luna apps · versión 1.3 · <a href="privacidad.html">Privacidad</a> · <a href="https://github.com/ElodieStrupiechonski/Naturalizacion-MX/blob/main/DECLARACION-IA.md">Elaborada con asistencia de IA</a> · Licencia CC BY-NC-SA 4.0 · Contacto: deluna.dev.apps@gmail.com</p>
+<p>© 2026 Elodie Strupiechonski · de luna apps · versión 1.3.1 · <a href="privacidad.html">Privacidad</a> · <a href="https://github.com/ElodieStrupiechonski/Naturalizacion-MX/blob/main/DECLARACION-IA.md">Elaborada con asistencia de IA</a> · Licencia CC BY-NC-SA 4.0 · Contacto: deluna.dev.apps@gmail.com</p>
 </footer>
 
 <script>
@@ -803,14 +803,42 @@ document.getElementById("pnext").focus()}
 if(e.target.id==="pnext")nextQ()});
 psel.addEventListener("change",()=>{if(psel.value!=="drill")drillIds=null;sess=[0,0];cur=null;nextQ()});
 
-/* Tarjetas */
-let card=null;
-function nextCard(){let P=pool(tsel.value);if(!P.length)return;const mb=Math.min(...P.map(q=>st(q.id).b));let C=P.filter(q=>st(q.id).b===mb&&(!card||q.id!==card.id));if(!C.length)C=P;card=C[Math.floor(Math.random()*C.length)];
-document.getElementById("tbox").innerHTML=`<span class="pill">${esc(MODN[card.m])} · caja ${st(card.id).b}</span><p class="q">${esc(card.q)}</p><div id="tback"><button class="b" id="tshow">Mostrar respuesta</button></div>`;drawBoxes()}
+/* Tarjetas: respuesta escrita calificada automáticamente, o autoevaluación */
+let card=null,tv=null;
+const TMODE=()=>document.getElementById("tmode").value;
+const NORM=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[«»"'.,;:¿?¡!()\-–—·]/g," ").replace(/\s+/g," ").trim();
+const STOPW=new Set(["el","la","los","las","un","una","unos","de","del","y","e","en","a","al","por","con","o","que","se","su"]);
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let pr=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(pr[j]+1,c[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=c}return pr[n]}
+const simil=(a,b)=>a&&b?1-lev(a,b)/Math.max(a.length,b.length):0;
+const ALIAS={"Puebla de Zaragoza":["Puebla"],"Victoria de Durango":["Durango"],"Oaxaca de Juárez":["Oaxaca"],"San Francisco de Campeche":["Campeche"],"Santiago de Querétaro":["Querétaro"],"Miguel Hidalgo y Costilla":["Hidalgo","Miguel Hidalgo"],"José María Morelos y Pavón":["Morelos","José María Morelos"],"Antonio López de Santa Anna":["Santa Anna"],"Maximiliano de Habsburgo":["Maximiliano"],"Mario Moreno «Cantinflas»":["Cantinflas","Mario Moreno"],"Juan Diego Cuauhtlatoatzin":["Juan Diego"],"Sor Juana Inés de la Cruz":["Sor Juana"],"Los Niños Héroes":["Niños Héroes"],"El Pípila":["Pípila"],"Francisco I. Madero":["Madero","Francisco Madero"],"Francisco Villa":["Pancho Villa","Villa"],"Emiliano Zapata":["Zapata"],"Benito Juárez":["Juárez"],"Lázaro Cárdenas":["Cárdenas"],"Porfirio Díaz":["Porfirio Díaz","Díaz"],"Agustín de Iturbide":["Iturbide"],"Moctezuma Xocoyotzin":["Moctezuma"],"Hernán Cortés":["Cortés"],"Venustiano Carranza":["Carranza"],"Álvaro Obregón":["Obregón"],"Plutarco Elías Calles":["Calles"],"Josefa Ortiz de Domínguez":["La Corregidora","Josefa Ortiz"],"Pico de Orizaba (Citlaltépetl)":["Pico de Orizaba","Citlaltépetl","Orizaba"],"Estados Unidos, Guatemala y Belice":["EUA, Guatemala y Belice","EU, Guatemala y Belice"]};
+function altsOf(a){const L=[a],m=a.match(/^(.*?)\s*\((.*?)\)\s*$/);if(m)L.push(m[1],m[2]);(ALIAS[a]||[]).forEach(x=>L.push(x));return L.map(NORM).filter(Boolean)}
+/* 2 = correcto, 1 = casi, 0 = incorrecto */
+function grade(user,ans){const u=NORM(user);if(!u)return 0;const an=NORM(ans).match(/\d+/g);
+if(an){const un=u.match(/\d+/g)||[];const hit=an.filter(n=>un.includes(n)).length;return hit===an.length?2:hit?1:0}
+let best=0;for(const a of altsOf(ans)){best=Math.max(best,simil(u,a));const kt=a.split(" ").filter(w=>w.length>2&&!STOPW.has(w)),ut=u.split(" ");
+if(kt.length){const cov=kt.filter(k=>ut.some(w=>simil(w,k)>=.78)).length/kt.length;best=Math.max(best,cov>=.75?.9:cov*.8)}}
+return best>=.82?2:best>=.4?1:0}
+const useMC=q=>/de estas|de estos/i.test(q.q)||q.a.split(" ").length>6;
+function nextCard(){let P=pool(tsel.value);if(!P.length)return;const mb=Math.min(...P.map(q=>st(q.id).b));let C=P.filter(q=>st(q.id).b===mb&&(!card||q.id!==card.id));if(!C.length)C=P;card=C[Math.floor(Math.random()*C.length)];tv=null;
+const head=`<span class="pill">${esc(MODN[card.m])} · caja ${st(card.id).b}</span><p class="q">${esc(card.q)}</p>`;let body;
+if(TMODE()==="auto")body=`<div id="tback"><button class="b" id="tshow">Mostrar respuesta</button></div>`;
+else if(useMC(card)){card._o=optsOf(card);body=`<p class="small mut" style="margin-top:-6px">Esta pregunta se responde eligiendo una opción.</p><div class="opts">${card._o.map((t,i)=>`<button class="opt tco" data-i="${i}">${esc(t)}</button>`).join("")}</div><div id="tback"></div>`}
+else body=`<form id="tform" class="row" autocomplete="off"><input id="tin" type="text" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escriba su respuesta" aria-label="Su respuesta" style="flex:1;min-width:220px"><button class="b">Comprobar</button><button type="button" class="b alt" id="tskip">No sé</button></form><div id="tback"></div>`;
+document.getElementById("tbox").innerHTML=head+body;const ti=document.getElementById("tin");if(ti)ti.focus({preventScroll:true});drawBoxes()}
+function verdict(v,user){tv={ok:v===2};const f=document.getElementById("tform");if(f)f.querySelectorAll("input,button").forEach(x=>x.disabled=true);
+document.getElementById("tback").innerHTML=`<div class="exp"><b>${v===2?"Correcto.":v===1?"Casi.":"No es correcto."}</b> Respuesta: <b>${esc(card.a)}</b>${user?` · usted escribió «${esc(user)}»`:""}<br>${esc(card.e)}</div>${extraHTML(card,v!==2)}<div class="row" style="margin-top:14px"><button class="b" id="tnext">Siguiente</button>${v!==2&&user?`<button class="b alt" id="tover">Mi respuesta también es correcta</button>`:""}</div><p class="small mut" id="tovm"></p>`;
+document.getElementById("tnext").focus()}
 function drawBoxes(){const P=pool(tsel.value),n=[0,0,0,0,0];for(const q of P)n[st(q.id).b-1]++;document.getElementById("boxes").innerHTML=n.map((c,i)=>`<div class="bar"><span>Caja ${i+1}</span><span class="t"><i style="width:${(100*c/P.length).toFixed(0)}%"></i></span><b>${c}</b></div>`).join("")}
-document.getElementById("tbox").addEventListener("click",e=>{if(e.target.id==="tshow"){document.getElementById("tback").innerHTML=`<div class="exp"><b>${esc(card.a)}</b><br>${esc(card.e)}</div>${extraHTML(card,true)}<div class="row" style="margin-top:14px"><button class="b" id="tyes">Lo sabía</button><button class="b alt" id="tno">No lo sabía</button></div>`;document.getElementById("tyes").focus()}
-if(e.target.id==="tyes"||e.target.id==="tno"){record(card,e.target.id==="tyes");nextCard()}});
+document.getElementById("tbox").addEventListener("submit",e=>{e.preventDefault();if(tv)return;const u=document.getElementById("tin").value.trim();if(!u){document.getElementById("tin").focus();return}verdict(grade(u,card.a),u)});
+document.getElementById("tbox").addEventListener("click",e=>{const id=e.target.id;
+if(id==="tskip"&&!tv){verdict(0,"");return}
+const o=e.target.closest(".tco");if(o&&!tv){const ok=card._o[o.dataset.i]===card.a;for(const x of document.querySelectorAll("#tbox .tco")){x.disabled=true;if(card._o[x.dataset.i]===card.a)x.classList.add("ok")}if(!ok)o.classList.add("ko");verdict(ok?2:0,"");return}
+if(id==="tover"&&tv){tv.ok=true;e.target.disabled=true;document.getElementById("tovm").textContent="Contará como acierto.";return}
+if(id==="tnext"&&tv){record(card,tv.ok);nextCard();return}
+if(id==="tshow"){document.getElementById("tback").innerHTML=`<div class="exp"><b>${esc(card.a)}</b><br>${esc(card.e)}</div>${extraHTML(card,true)}<div class="row" style="margin-top:14px"><button class="b" id="tyes">Lo sabía</button><button class="b alt" id="tno">No lo sabía</button></div>`;document.getElementById("tyes").focus();return}
+if(id==="tyes"||id==="tno"){record(card,id==="tyes");nextCard()}});
 tsel.addEventListener("change",()=>{card=null;nextCard()});
+document.getElementById("tmode").addEventListener("change",e=>{ROOT.cfg.tmode=e.target.value;save();card=null;nextCard()});
 
 /* Simulacro */
 let sim=null,tick=null;
@@ -1369,7 +1397,7 @@ modal("Dato del día",factHTML(f)+`<p class="small mut" style="margin-top:12px">
 try{const x=JSON.parse(localStorage.getItem(KEY2));if(x&&Array.isArray(x.perfiles)&&x.perfiles.length)ROOT=x}catch(e){}
 if(!ROOT.perfiles.length){const p=newProfile("Mi perfil");try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&old.st)p.S=Object.assign(blankS(),old)}catch(e){}ROOT.perfiles.push(p);ROOT.activo=p.id}
 for(const p of ROOT.perfiles){p.S=Object.assign(blankS(),p.S||{});if(!p.S.first){const v=Object.values(p.S.st).filter(r=>r.n===1);p.S.first={n:v.length,c:v.filter(r=>r.c===1).length}}}
-ROOT.cfg=ROOT.cfg||{};
+ROOT.cfg=ROOT.cfg||{};document.getElementById("tmode").value=ROOT.cfg.tmode||"escribir";
 PR=ROOT.perfiles.find(p=>p.id===ROOT.activo)||ROOT.perfiles[0];S=PR.S;ROOT.activo=PR.id;save();renderWho();
 show(location.hash.slice(1)||"inicio");
 dailyPopup();scheduleFacts();

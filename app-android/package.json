@@ -1,7 +1,7 @@
 {
   "name": "naturalizacion-mx",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Envoltorio Android (Capacitor) del repaso para el examen de historia y cultura de México. El contenido va dentro de la app y funciona sin internet.",
   "dependencies": {
     "@capacitor/android": "^8.0.0",

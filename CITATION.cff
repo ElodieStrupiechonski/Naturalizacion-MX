@@ -3,7 +3,7 @@ message: "Si usas este material, cítalo así."
 title: "Historia y cultura de México: repaso para la naturalización (Naturalización MX)"
 abstract: "Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el examen de historia y cultura de México del trámite de carta de naturalización: fichas de estudio, personajes, línea del tiempo, glosario náhuatl y maya, 272 preguntas de práctica, repaso espaciado, simulacro y tarjetas imprimibles. Herramienta independiente, no oficial. Elaborada con asistencia de inteligencia artificial (ver DECLARACION-IA.md)."
 type: software
-version: "1.3.0"
+version: "1.3.1"
 date-released: "2026-12-01"
 license: CC-BY-NC-SA-4.0
 repository-code: "https://github.com/ElodieStrupiechonski/Naturalizacion-MX"
@@ -24,6 +24,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24725721"
     description: "DOI de concepto en Zenodo (todas las versiones)"
+  - type: doi
+    value: "10.5281/zenodo.24727198"
+    description: "DOI de la versión 1.3.0 en Zenodo"
   - type: doi
     value: "10.5281/zenodo.24726485"
     description: "DOI de la versión 1.2.0 en Zenodo"
