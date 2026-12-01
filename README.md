@@ -1,1 +1,78 @@
-# Naturalizacion-MX
+# Historia y cultura de México: repaso para la naturalización
+
+Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el examen de historia y cultura de México que la Secretaría de Relaciones Exteriores (SRE) aplica en el trámite de la carta de naturalización (10 preguntas; se aprueba con 8 aciertos).
+
+> **No es una herramienta oficial.** No está afiliada a la SRE ni a ninguna dependencia del gobierno de México. Las preguntas son de práctica, elaboradas a partir de los cuatro ejes de la bibliografía oficial de la SRE, y no son las del examen. Requisitos vigentes: <https://portales.sre.gob.mx/tramites-dgaj/naturalizacion/guia-de-estudios>.
+
+**Usar en línea:** https://elodiestrupiechonski.github.io/Naturalizacion-MX/ (funciona también sin internet una vez abierta).
+
+## Qué incluye
+
+- **Inicio:** probabilidad estimada de aprobar, calculada con un modelo binomial a partir del avance real, dominio por módulo y plan de estudio de 6 semanas.
+- **Fichas:** 11 módulos con cronología (Mesoamérica → actualidad; civismo; geografía; tradiciones; gastronomía; arte, letras y ciencia).
+- **Práctica:** 272 preguntas con explicación; modo «puntos débiles».
+- **Tarjetas:** repaso espaciado (sistema Leitner de 5 cajas).
+- **Simulacro:** 10 preguntas al azar, 10 minutos, calificación 8/10 como en la SRE.
+- **Capitales:** los 31 estados y sus capitales.
+- **Mis errores:** repaso de lo fallado.
+- **Personajes:** 60 fichas agrupadas (mujeres, autores de planes, presidentes, muralistas, premios Nobel, letras), con su pregunta de práctica.
+- **Línea del tiempo:** 12 periodos ilustrados, de los olmecas a hoy, y el juego **Ordenar** eventos.
+- **Cifras clave:** 24 números del examen con un truco para cada uno.
+- **Glosario:** 53 términos (náhuatl, maya, historia, civismo) con pronunciación aproximada y etimología; aparecen también junto a las preguntas que los usan.
+- **Trucos** mnemotécnicos después de cada error y enlaces «Para profundizar» por módulo.
+- **Imprimir:** tarjetas recto-verso (8 por hoja, reverso en espejo) de preguntas, personajes, glosario o cifras.
+
+El avance se guarda solo en el navegador o el teléfono (almacenamiento local). Ver [privacidad](privacidad.html).
+
+## Modelo de probabilidad
+
+Si $p$ es el dominio medio estimado sobre el banco de preguntas y el examen extrae 10 preguntas, $X\sim\mathcal{B}(10,p)$ y
+
+$$P(\text{aprobar})=P(X\ge 8)=\sum_{k=8}^{10}\binom{10}{k}p^k(1-p)^{10-k}.$$
+
+Para cada pregunta se usa la media posterior $(c+1)/(n+2)$ (aciertos $c$ en $n$ intentos), limitada a 0.5 si la última respuesta fue errónea; una pregunta no vista cuenta como 0.35.
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `index.html` | toda la app (HTML, CSS y JS en un solo archivo) |
+| `privacidad.html` | política de privacidad (URL para Google Play) |
+| `manifest.webmanifest`, `sw.js`, `icons/` | instalación como app web y uso sin internet |
+| `app-android/` | envoltorio Capacitor para Google Play; ver `app-android/LEEME.md` |
+| `.github/workflows/android.yml` | compila y firma el `.aab` en GitHub Actions |
+| `ficha-play/` | textos, capturas e imágenes para la ficha de Google Play |
+| `CITATION.cff` | cómo citar la obra (GitHub muestra el botón «Cite this repository») |
+| `.zenodo.json` | metadatos para el depósito en Zenodo |
+| `DECLARACION-IA.md` | declaración de uso de inteligencia artificial |
+
+## Publicar en GitHub Pages
+
+**Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**.
+
+## Cómo citar
+
+> Strupiechonski, E. (2026). *Historia y cultura de México: repaso para la naturalización (Naturalización MX)* (versión 1.1.0) [Software]. https://github.com/ElodieStrupiechonski/Naturalizacion-MX
+
+Cuando Zenodo asigne el DOI, se agregará aquí y en `CITATION.cff`.
+
+## Zenodo (DOI)
+
+Una sola vez:
+
+1. Entrar a <https://zenodo.org> con la cuenta de GitHub (**Log in → GitHub**).
+2. En Zenodo: menú de la cuenta → **GitHub** → activar el interruptor de `ElodieStrupiechonski/Naturalizacion-MX`.
+
+Cada versión:
+
+3. En GitHub: **Releases → Draft a new release**, etiqueta `v1.1.0`, título «Versión 1.1.0», y publicar. Zenodo archiva esa versión y le asigna un DOI en unos minutos. Los metadatos salen de `.zenodo.json`.
+4. Copiar el **DOI de concepto** (el que siempre apunta a la versión más reciente) y agregarlo a `CITATION.cff` (`doi:`) y a la sección «Cómo citar».
+
+## Uso de inteligencia artificial
+
+El código, las preguntas y los textos se elaboraron con asistencia de un modelo de lenguaje (Claude, de Anthropic), bajo la dirección, revisión y responsabilidad de la autora. La app no usa IA mientras funciona. Detalles en [DECLARACION-IA.md](DECLARACION-IA.md).
+
+## Autoría y licencia
+
+© 2026 Elodie Strupiechonski · de luna apps · Contacto: deluna.dev.apps@gmail.com
+Licencia [CC BY-NC-SA 4.0](LICENSE.md). Correcciones y sugerencias de preguntas: abrir un *issue* o escribir al correo.

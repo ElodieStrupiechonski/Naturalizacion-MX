@@ -1,0 +1,28 @@
+{
+  "title": "Historia y cultura de México: repaso para la naturalización (Naturalización MX)",
+  "upload_type": "software",
+  "description": "<p>Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el examen de historia y cultura de México que la Secretaría de Relaciones Exteriores aplica en el trámite de la carta de naturalización. Incluye fichas de estudio, 60 personajes, línea del tiempo con 12 periodos, glosario náhuatl y maya, cifras clave, 272 preguntas de práctica, repaso espaciado (Leitner), simulacro calificado 8/10 y tarjetas imprimibles recto-verso. Funciona sin internet como página web y como app de Android.</p><p><strong>Herramienta independiente:</strong> no es oficial ni está afiliada a la SRE ni a ninguna dependencia del gobierno de México. Las preguntas son de práctica.</p><p><strong>Uso de inteligencia artificial:</strong> el código, las preguntas y los textos se elaboraron con asistencia de un modelo de lenguaje (Claude, de Anthropic), bajo la dirección, revisión y responsabilidad de la autora. Ver DECLARACION-IA.md en el repositorio.</p>",
+  "creators": [
+    {
+      "name": "Strupiechonski, Elodie"
+    }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "language": "spa",
+  "keywords": [
+    "naturalización",
+    "México",
+    "historia de México",
+    "examen de historia y cultura",
+    "recurso educativo abierto",
+    "repaso espaciado"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ElodieStrupiechonski/Naturalizacion-MX",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Elaborado con asistencia de inteligencia artificial (Claude, Anthropic); ver DECLARACION-IA.md."
+}
