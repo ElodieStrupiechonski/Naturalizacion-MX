@@ -19,8 +19,11 @@ authors:
   - family-names: Strupiechonski
     given-names: Elodie
     # orcid: "https://orcid.org/0000-0000-0000-0000"
-doi: "10.5281/zenodo.24726485"
+doi: "10.5281/zenodo.24725721"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24725721"
+    description: "DOI de concepto en Zenodo (todas las versiones)"
   - type: doi
     value: "10.5281/zenodo.24726485"
     description: "DOI de la versión 1.2.0 en Zenodo"
