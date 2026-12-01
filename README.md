@@ -1,6 +1,6 @@
 # Historia y cultura de México: repaso para la naturalización
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24725722.svg)](https://doi.org/10.5281/zenodo.24725722)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726485.svg)](https://doi.org/10.5281/zenodo.24726485)
 
 Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el examen de historia y cultura de México que la Secretaría de Relaciones Exteriores (SRE) aplica en el trámite de la carta de naturalización (10 preguntas; se aprueba con 8 aciertos).
 
@@ -58,9 +58,9 @@ Para cada pregunta se usa la media posterior $(c+1)/(n+2)$ (aciertos $c$ en $n$ 
 
 ## Cómo citar
 
-> Strupiechonski, E. (2026). *Historia y cultura de México: repaso para la naturalización (Naturalización MX)* (versión 1.1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24725722
+> Strupiechonski, E. (2026). *Historia y cultura de México: repaso para la naturalización (Naturalización MX)* (versión 1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24726485
 
-Este DOI corresponde a la versión 1.1.0. En la página de Zenodo, la opción «Cite all versions» da el DOI de concepto, que siempre apunta a la versión más reciente.
+Este DOI corresponde a la versión 1.2.0 (la 1.1.0 tiene el DOI 10.5281/zenodo.24725722). En la página de Zenodo, la opción «Cite all versions» da el DOI de concepto, que siempre apunta a la versión más reciente.
 
 ## Zenodo (DOI)
 
