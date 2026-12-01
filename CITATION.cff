@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si usas este material, cítalo así."
+title: "Historia y cultura de México: repaso para la naturalización (Naturalización MX)"
+abstract: "Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el examen de historia y cultura de México del trámite de carta de naturalización: fichas de estudio, personajes, línea del tiempo, glosario náhuatl y maya, 272 preguntas de práctica, repaso espaciado, simulacro y tarjetas imprimibles. Herramienta independiente, no oficial. Elaborada con asistencia de inteligencia artificial (ver DECLARACION-IA.md)."
+type: software
+version: "1.1.0"
+date-released: "2026-12-01"
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/ElodieStrupiechonski/Naturalizacion-MX"
+url: "https://elodiestrupiechonski.github.io/Naturalizacion-MX/"
+keywords:
+  - naturalización
+  - México
+  - historia de México
+  - examen de historia y cultura
+  - recurso educativo abierto
+  - repaso espaciado
+authors:
+  - family-names: Strupiechonski
+    given-names: Elodie
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+# doi: se agregará cuando Zenodo asigne el DOI (ver README, sección «Zenodo»)

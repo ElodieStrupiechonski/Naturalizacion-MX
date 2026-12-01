@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen de historia y cultura</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#004a30">
+<meta name="description" content="Repaso gratuito y sin anuncios para el examen de historia y cultura de México de la carta de naturalización. No es una app oficial de la SRE.">
+<meta name="author" content="Elodie Strupiechonski">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* VOICE: cuaderno de estudio serio y cálido, para una adulta que prepara un examen oficial.
+   IDEA: la libreta de repaso + la boleta de examen de la SRE: secciones, aciertos, sello de aprobado.
+   PICTURE: el medidor grande de probabilidad de aprobar (8/10) arriba, con el avance por módulo.
+   COLOUR and TYPE: verde bandera dominante, blanco, rosa mexicano como acento; tipografía del sistema (la app funciona sin internet).
+   LAYOUT: banda verde con pestañas; vistas de herramienta en una columna amplia, tarjetas de módulo en rejilla. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1512);--ink:light-dark(#13201a,#e8efe9);--mut:light-dark(#5a6b62,#9fb0a6);
+--g:light-dark(#00613f,#2fa274);--gd:light-dark(#004a30,#0a2a1e);--rosa:light-dark(#d1006f,#ff4fa3);
+--ok:light-dark(#0a7a45,#46c98a);--bad:light-dark(#c1121f,#ff6b6b);--line:light-dark(#dfe7e2,#22322a);--soft:light-dark(#f1f6f3,#14211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(28px,4.4vw,46px);font-weight:800}h2{font-size:26px}h3{font-size:19px}
+.top{background:var(--gd);color:#fff;padding:24px max(5vw,16px) 0}
+.top p{margin:.2em 0 1em;color:#cfe6da;max-width:70ch}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;background:transparent;color:#d8ece2;border:0;border-bottom:4px solid transparent;padding:12px 14px;font:600 16px system-ui,sans-serif;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{color:#fff;border-color:var(--rosa)}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.big{font:800 clamp(54px,9vw,96px)/1 system-ui,sans-serif;color:var(--g)}
+.gauge{height:18px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}
+.gauge i{display:block;height:100%;background:var(--g);transition:width .5s}
+.mut{color:var(--mut)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--rosa)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .t{grid-column:1/-1;order:3}}
+.formula{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;overflow-x:auto}
+button.b,select{font:600 16px system-ui,sans-serif;min-height:44px;border-radius:10px;padding:8px 16px;cursor:pointer;border:2px solid var(--g);background:var(--g);color:#fff}
+button.b.alt{background:transparent;color:var(--g)}
+select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mod{cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--bg)}
+.mod:hover{border-color:var(--g)}
+.q{font:700 clamp(20px,2.6vw,26px)/1.25 system-ui,sans-serif;margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:17px system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--g)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.ko{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt.pick{border-color:var(--g);background:var(--soft)}
+.exp{margin-top:14px;padding:12px 14px;border-left:4px solid var(--g);background:var(--soft);border-radius:0 10px 10px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--g)}
+.ficha ul{padding-left:1.2em}.ficha li{margin:.25em 0}
+.crono{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 14px;font-size:15px}
+.crono b{color:var(--rosa);font-variant-numeric:tabular-nums}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.timer{font:800 34px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.stamp{display:inline-block;border:4px solid currentColor;border-radius:10px;padding:6px 16px;font:800 26px system-ui,sans-serif;transform:rotate(-4deg)}
+.plan label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.plan input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--g)}
+.review{border-top:1px solid var(--line);padding:10px 0}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.big-ic{width:44px;height:44px;color:var(--g)}
+.mod .big-ic{display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:600 15px system-ui,sans-serif;min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.pcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}.pcard h3{margin:0}.pcard p{margin:.3em 0}
+.mono{position:relative;width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 22px system-ui,sans-serif}
+.mono .badge{position:absolute;right:-6px;bottom:-6px;width:30px;height:30px;padding:4px;border-radius:50%;background:var(--bg);color:var(--c);border:2px solid var(--c)}
+.per{border-left:6px solid var(--c);padding:4px 0 4px 16px;margin-bottom:22px}
+.per header{display:flex;gap:14px;align-items:center}.per header .big-ic{color:var(--c)}.per h3{margin:0;color:var(--c)}.per header p{margin:.2em 0}
+.per ol{list-style:none;padding:0;margin:10px 0 0}
+.per li{display:grid;grid-template-columns:24px 7.2em minmax(0,1fr);gap:10px;align-items:start;padding:6px 0;border-top:1px solid var(--line);font-size:16px}
+.per li .ic{color:var(--c)}.per li b{font-variant-numeric:tabular-nums}
+@media(max-width:520px){.per li{grid-template-columns:24px minmax(0,1fr)}.per li span{grid-column:2}}
+.cifra .num{font:800 clamp(30px,5vw,42px)/1.1 system-ui,sans-serif;color:var(--rosa);margin:6px 0}.cifra p{margin:.2em 0}
+.gl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}.gl h3{margin:0}.gl p{margin:.25em 0}
+.pron{font:400 15px system-ui,sans-serif;color:var(--mut)}
+input[type=search]{font:16px system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(420px,100%)}
+.tip{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--rosa) 10%,transparent)}.tip .ic{color:var(--rosa)}
+.glin{display:grid;gap:6px;margin-top:10px;font-size:15px}.glin span{display:flex;gap:8px;align-items:flex-start}.glin .ic{width:20px;height:20px;color:var(--g)}
+.ordo{display:flex;gap:10px;align-items:center}.onum{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800}
+.ordo.pick .onum{background:var(--g);border-color:var(--g);color:#fff}
+.links{margin-top:14px}.links a{color:var(--g)}
+#printzone{display:none}
+.pv .sheet{transform-origin:top left}
+.sheet{width:190mm;display:grid;grid-template-columns:1fr 1fr;background:#fff;color:#111;margin:0 auto 16px;box-shadow:0 0 0 1px #ccc}
+.pc{height:62mm;border:1px dashed #999;padding:5mm;display:flex;flex-direction:column;justify-content:center;gap:2mm;overflow:hidden;font:12pt/1.3 system-ui,sans-serif}
+.pk{font-size:9pt;color:#00613f;display:flex;gap:4px;align-items:center}.pk .ic{width:14px;height:14px}
+.pq{font-weight:700;font-size:13pt;margin:0}.pq.big{font-size:30pt;color:#d1006f;text-align:center}.pa{font-weight:800;color:#00613f;margin:0}.pb{margin:0;font-size:10.5pt}
+.pvwrap{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px;max-height:70vh;overflow-y:auto}
+@media print{body>*:not(#printzone){display:none!important}#printzone{display:block!important}.sheet{box-shadow:none;margin:0;break-after:page}}
+@media(prefers-reduced-motion:reduce){.gauge i{transition:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<defs>
+<symbol id="i-pyr" viewBox="0 0 48 48"><path d="M5 41h38M9 41l3-7h24l3 7M13 34l3-7h16l3 7M17 27l3-7h8l3 7M21 20v-6h6v6M24 41V20"/></symbol>
+<symbol id="i-volc" viewBox="0 0 48 48"><path d="M4 41 17 17h14l13 24ZM20 12c-2-3 2-4 0-7M28 12c2-3-2-4 0-7M17 17l3 4 4-3 4 3 3-4"/></symbol>
+<symbol id="i-flor" viewBox="0 0 48 48"><circle cx="24" cy="18" r="4"/><circle cx="24" cy="9" r="4"/><circle cx="32" cy="14" r="4"/><circle cx="32" cy="23" r="4"/><circle cx="24" cy="27" r="4"/><circle cx="16" cy="23" r="4"/><circle cx="16" cy="14" r="4"/><path d="M24 31v13M24 39c-4-1-7-3-8-6"/></symbol>
+<symbol id="i-maiz" viewBox="0 0 48 48"><path d="M24 6c6 4 7 18 0 28c-7-10-6-24 0-28ZM24 8v24M20 14h8M19 20h10M20 26h8M24 34c-6 2-12 0-15-6M24 34c6 2 12 0 15-6M24 34v10"/></symbol>
+<symbol id="i-serp" viewBox="0 0 48 48"><path d="M6 34c5-8 10 4 15-2s9-10 14-4"/><circle cx="38" cy="26" r="4"/><path d="M41 29l4 2M10 30l-3-6M15 33l-1-7M20 33l1-7M26 28l1-7M31 25l2-6"/></symbol>
+<symbol id="i-colib" viewBox="0 0 48 48"><path d="M10 26c6-10 18-12 24-6l10-3-9 6c0 8-8 13-17 11ZM18 22c2-8 8-12 14-12-2 6-6 10-12 12M14 33l-6 6"/><circle cx="31" cy="21" r="1"/></symbol>
+<symbol id="i-ave" viewBox="0 0 48 48"><path d="M4 20c8-2 14 2 20 8 6-6 12-10 20-8-6 2-10 6-12 10l4 6h-8l-4 6-4-6h-8l4-6C18 26 10 22 4 20Z"/></symbol>
+<symbol id="i-nopal" viewBox="0 0 48 48"><ellipse cx="24" cy="32" rx="7" ry="10"/><ellipse cx="15" cy="15" rx="5" ry="8" transform="rotate(-20 15 15)"/><ellipse cx="33" cy="15" rx="5" ry="8" transform="rotate(20 33 15)"/><path d="M14 44h20"/><circle cx="21" cy="28" r="1"/><circle cx="27" cy="34" r="1"/><circle cx="15" cy="13" r="1"/><circle cx="33" cy="17" r="1"/></symbol>
+<symbol id="i-chin" viewBox="0 0 48 48"><path d="M4 35c4 3 8 3 12 0s8-3 12 0 8 3 12 0M4 42c4 3 8 3 12 0s8-3 12 0 8 3 12 0M8 30h32M14 30v-10M14 20c-3-2-4-5-3-8 3 1 4 4 3 8ZM24 30V16M24 16c3-2 4-5 3-8-3 1-4 4-3 8ZM34 30v-10M34 20c-3-2-4-5-3-8 3 1 4 4 3 8Z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M37.4 10.6l-4.2 4.2M14.8 33.2l-4.2 4.2"/></symbol>
+<symbol id="i-barco" viewBox="0 0 48 48"><path d="M6 33h36l-5 8H11ZM24 33V5M24 7l12 10H24M24 11 13 25h11M4 45c4 2 8 2 12 0s8-2 12 0 8 2 12 0"/></symbol>
+<symbol id="i-iglesia" viewBox="0 0 48 48"><path d="M8 42V24l10-6 10 6v18M28 42V16h12v26M34 16V6M31 9h6M14 42v-8h8v8M4 42h40"/></symbol>
+<symbol id="i-campana" viewBox="0 0 48 48"><path d="M24 5v5M14 34c2-4 2-8 2-12a8 8 0 0 1 16 0c0 4 0 8 2 12ZM10 34h28M21 38a3 3 0 0 0 6 0"/></symbol>
+<symbol id="i-perg" viewBox="0 0 48 48"><path d="M10 10a4 4 0 0 1 8 0v26h22v2a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4ZM18 10h18v26M22 16h10M22 22h10M22 28h6"/></symbol>
+<symbol id="i-libro" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2ZM24 12v28"/></symbol>
+<symbol id="i-pincel" viewBox="0 0 48 48"><path d="M36 6l6 6-16 16-6-6ZM20 22c-6 0-10 4-10 10 0 4-2 6-4 8 8 2 18 0 20-8"/></symbol>
+<symbol id="i-medalla" viewBox="0 0 48 48"><circle cx="24" cy="31" r="11"/><path d="M17 22 11 5h8l5 10 5-10h8l-6 17M24 25l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4Z"/></symbol>
+<symbol id="i-castillo" viewBox="0 0 48 48"><path d="M6 42h36M10 42V22h28v20M10 22v-6h5v4h5v-4h8v4h5v-4h5v6M20 42v-8a4 4 0 0 1 8 0v8M24 16V5l8 3-8 3"/></symbol>
+<symbol id="i-tren" viewBox="0 0 48 48"><path d="M8 34V18h18v16ZM26 34V24h10l4 10ZM12 18v-8h6v8M6 34h36M12 22h10v6H12"/><circle cx="14" cy="38" r="4"/><circle cx="34" cy="38" r="4"/></symbol>
+<symbol id="i-torre" viewBox="0 0 48 48"><path d="M24 4 12 44M24 4l12 40M16 30h16M18 22h12M20 14h8M14 38h20M16 30l14-8M18 22l10-8M6 44h36"/></symbol>
+<symbol id="i-urna" viewBox="0 0 48 48"><path d="M8 22h32v20H8ZM16 22l-2-8 14-4 4 12M18 30h12"/></symbol>
+<symbol id="i-colum" viewBox="0 0 48 48"><path d="M6 16 24 6l18 10ZM8 16h32M10 20v18M18 20v18M30 20v18M38 20v18M6 38h36M4 42h40"/></symbol>
+<symbol id="i-estrella" viewBox="0 0 48 48"><path d="M24 5l5.6 12.4 13.4 1.4-10 9.2 2.8 13.2L24 34.6l-11.8 6.6L15 28 5 18.8l13.4-1.4Z"/></symbol>
+<symbol id="i-calav" viewBox="0 0 48 48"><path d="M24 6c-9 0-15 6-15 14 0 5 3 8 5 10v6h20v-6c2-2 5-5 5-10 0-8-6-14-15-14ZM24 26l-2 4h4ZM19 36v4M24 36v4M29 36v4"/><circle cx="18" cy="20" r="4"/><circle cx="30" cy="20" r="4"/></symbol>
+<symbol id="i-nota" viewBox="0 0 48 48"><path d="M18 36V10l20-4v26M18 16l20-4"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></symbol>
+<symbol id="i-chile" viewBox="0 0 48 48"><path d="M30 10c-2 0-4 2-4 4 8 4 8 16-2 24-6 4-14 4-18 2 10-2 14-8 14-16 0-6 4-10 10-10ZM30 10c0-3 2-5 5-5"/></symbol>
+<symbol id="i-agave" viewBox="0 0 48 48"><path d="M24 42V10M24 42 10 14M24 42 38 14M24 42 4 28M24 42l20-14M6 44h36"/></symbol>
+<symbol id="i-pluma" viewBox="0 0 48 48"><path d="M40 6C26 8 14 18 12 34l-4 8M12 34c10 0 20-8 24-18M20 26h8M24 18h8"/></symbol>
+<symbol id="i-ola" viewBox="0 0 48 48"><path d="M4 16c5 4 10 4 15 0s10-4 15 0 10 4 10 4M4 26c5 4 10 4 15 0s10-4 15 0 10 4 10 4M4 36c5 4 10 4 15 0s10-4 15 0 10 4 10 4"/></symbol>
+<symbol id="i-gota" viewBox="0 0 48 48"><path d="M24 6C16 18 12 24 12 30a12 12 0 0 0 24 0c0-6-4-12-12-24Z"/></symbol>
+<symbol id="i-grupo" viewBox="0 0 48 48"><circle cx="16" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M6 38c0-8 4-12 10-12s10 4 10 12M22 38c0-8 4-12 10-12s10 4 10 12"/></symbol>
+<symbol id="i-bandera" viewBox="0 0 48 48"><path d="M10 5v39M10 8h30v20H10M20 8v20M30 8v20"/></symbol>
+<symbol id="i-mapa" viewBox="0 0 48 48"><path d="M24 44S10 30 10 19a14 14 0 0 1 28 0c0 11-14 25-14 25Z"/><circle cx="24" cy="19" r="5"/></symbol>
+<symbol id="i-mascara" viewBox="0 0 48 48"><path d="M8 12c10-4 22-4 32 0 0 16-6 26-16 26S8 28 8 12ZM14 20c2-2 5-2 7 0M27 20c2-2 5-2 7 0M18 29c4 3 8 3 12 0"/></symbol>
+<symbol id="i-ciencia" viewBox="0 0 48 48"><path d="M18 6h12M20 6v12L9 38a3 3 0 0 0 3 4h24a3 3 0 0 0 3-4L28 18V6M14 30h20"/></symbol>
+<symbol id="i-camara" viewBox="0 0 48 48"><path d="M6 18h26v20H6ZM32 24l10-6v20l-10-6"/><circle cx="12" cy="11" r="5"/><circle cx="24" cy="11" r="5"/></symbol>
+<symbol id="i-corona" viewBox="0 0 48 48"><path d="M8 34 6 14l10 8 8-12 8 12 10-8-2 20ZM8 40h32"/></symbol>
+<symbol id="i-espada" viewBox="0 0 48 48"><path d="M36 6h6v6L18 36l-6-6ZM10 32l6 6M8 40l4-4M14 28l6 6"/></symbol>
+<symbol id="i-voz" viewBox="0 0 48 48"><path d="M8 10h32v20H22l-8 8v-8H8ZM14 18h20M14 24h12"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 6"/></symbol>
+<symbol id="i-mundo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-6 6-6 30 0 36M24 6c6 6 6 30 0 36M9 14h30M9 34h30"/></symbol>
+<symbol id="i-balon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 15l7 5-3 8h-8l-3-8ZM24 6v9M31 20l9-3M28 28l5 8M20 28l-5 8M17 20l-9-3"/></symbol>
+<symbol id="i-avion" viewBox="0 0 48 48"><path d="M24 4c2 0 3 2 3 5v9l15 9v4l-15-4v9l5 4v3l-8-2-8 2v-3l5-4v-9L6 31v-4l15-9V9c0-3 1-5 3-5Z"/></symbol>
+<symbol id="i-pez" viewBox="0 0 48 48"><path d="M6 24c8-10 22-10 30 0-8 10-22 10-30 0ZM36 24l8-7v14Z"/><circle cx="14" cy="22" r="1.5"/></symbol>
+</defs>
+</svg>
+
+<header class="top">
+<h1>Examen de historia y cultura de México</h1>
+<p>Programa completo de preparación para la carta de naturalización: 10 preguntas, se aprueba con 8 aciertos. <b>Herramienta independiente: no es una app oficial de la Secretaría de Relaciones Exteriores.</b></p>
+<nav role="tablist" id="nav"></nav>
+</header>
+<main>
+
+<section class="view" id="v-inicio">
+<div class="hero">
+<div class="card">
+<h2>Probabilidad estimada de aprobar</h2>
+<div class="big" id="pbig">–</div>
+<div class="gauge"><i id="pgauge" style="width:0"></i></div>
+<p id="pdesc" class="mut"></p>
+<div class="formula" id="pform"></div>
+</div>
+<div class="card">
+<h2>Dominio por módulo</h2>
+<div class="bars" id="bars"></div>
+<p class="small mut" style="margin-top:12px">Dominio = media de los aciertos estimados en cada pregunta del módulo (las no vistas cuentan como 35 %).</p>
+</div>
+</div>
+<div class="hero" style="margin-top:28px">
+<div class="card plan">
+<h2>Plan de estudio de 6 semanas</h2>
+<p class="mut small">Sesiones de 20 a 30 minutos, 5 días por semana. Marque cada etapa al terminarla.</p>
+<div id="plan"></div>
+</div>
+<div class="card">
+<h2>Cómo es el examen</h2>
+<ul>
+<li>10 preguntas de opción múltiple sobre historia, civismo, geografía, tradiciones y gastronomía; se aprueba con <b>8 de 10</b>.</li>
+<li>Examen de español aparte (comprensión de lectura y redacción): 5 de 6.</li>
+<li>Dos intentos (primera y segunda cita). Tras dos fracasos hay que esperar un año.</li>
+<li>Las personas mayores de 60 años, los menores y los refugiados solo presentan el examen de español.</li>
+<li>La guía oficial de la SRE es una <b>bibliografía</b> organizada en 4 ejes: historia; civismo, población y geografía; tradiciones, cultura y gastronomía; idioma. Este programa cubre esos ejes. Las listas de «100 preguntas» que circulan en internet no son oficiales.</li>
+</ul>
+<p class="small mut">Criterio para pedir la cita: al menos 9/10 en tres simulacros seguidos y probabilidad estimada ≥ 95 %.</p>
+<div class="row"><button class="b alt" id="reset">Borrar mi avance</button><span id="resetmsg" class="small mut"></span></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-fichas">
+<h2>Fichas de estudio</h2>
+<p class="mut">Lea la ficha de un módulo y después practique sus preguntas.</p>
+<div class="grid" id="modgrid"></div>
+<div id="fichabox" style="margin-top:24px"></div>
+</section>
+
+<section class="view" id="v-personajes">
+<h2>Personajes</h2>
+<p class="mut">Agrupados para no confundirlos: quién hizo qué y cuándo. Cada personaje tiene su pregunta en la práctica («Personajes»).</p>
+<div class="chips" id="pchips"></div>
+<div class="grid" id="plist" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+</section>
+
+<section class="view" id="v-linea">
+<h2>Línea del tiempo</h2>
+<p class="mut">De los olmecas a hoy, en doce periodos. Para entrenarse, use el juego «Ordenar».</p>
+<div id="tl"></div>
+</section>
+
+<section class="view" id="v-cifras">
+<h2>Cifras clave</h2>
+<p class="mut">Lo que más se pregunta en números, con un truco para cada una. Se puede imprimir como tarjetas.</p>
+<div class="grid" id="cif"></div>
+</section>
+
+<section class="view" id="v-glosario">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">Glosario</h2><span class="pill" id="gcount"></span></div>
+<p class="mut">Palabras en náhuatl y en maya con su significado (la etimología ayuda a recordarlas), y términos de historia y civismo. La pronunciación es aproximada, con la sílaba tónica en mayúsculas.</p>
+<input type="search" id="gq" placeholder="Buscar un término…" aria-label="Buscar en el glosario">
+<div class="chips" id="gchips"></div>
+<div id="glist"></div>
+</section>
+
+<section class="view" id="v-practica">
+<div class="row" style="justify-content:space-between">
+<h2 style="margin:0">Práctica guiada</h2>
+<div class="row"><select id="pmod" aria-label="Módulo"></select><span class="pill" id="pscore">0 / 0</span></div>
+</div>
+<div class="card" style="margin-top:16px" id="pbox"></div>
+</section>
+
+<section class="view" id="v-tarjetas">
+<div class="row" style="justify-content:space-between">
+<h2 style="margin:0">Tarjetas (sistema Leitner)</h2>
+<select id="tmod" aria-label="Módulo"></select>
+</div>
+<p class="mut small">Cada acierto sube la tarjeta de caja (1 → 5); cada fallo la regresa a la caja 1. Se muestran primero las cajas bajas.</p>
+<div class="card flash" id="tbox"></div>
+<div class="bars" id="boxes" style="margin-top:16px"></div>
+</section>
+
+<section class="view" id="v-ordenar">
+<h2>Ordenar eventos</h2>
+<div class="card" id="obox"></div>
+</section>
+
+<section class="view" id="v-simulador">
+<h2>Simulacro de examen</h2>
+<div class="card" id="sbox"></div>
+<h3 style="margin-top:24px">Historial de simulacros</h3>
+<div id="shist" class="mut"></div>
+</section>
+
+<section class="view" id="v-capitales">
+<div class="row" style="justify-content:space-between">
+<h2 style="margin:0">Estados y capitales</h2>
+<span class="pill" id="cscore"></span>
+</div>
+<div class="card" style="margin-top:16px" id="cbox"></div>
+<details style="margin-top:16px"><summary>Ver la tabla completa</summary><div class="scroll"><table id="ctab" style="border-collapse:collapse;width:100%;margin-top:8px"></table></div></details>
+</section>
+
+<section class="view" id="v-errores">
+<div class="row" style="justify-content:space-between">
+<h2 style="margin:0">Mis errores</h2>
+<button class="b" id="drill">Practicar solo estas preguntas</button>
+</div>
+<p class="mut small">Preguntas con menos de 75 % de aciertos o falladas la última vez.</p>
+<div id="elist"></div>
+</section>
+<section class="view" id="v-imprimir">
+<h2>Imprimir tarjetas recto-verso</h2>
+<p class="mut">8 tarjetas por hoja. Las páginas alternan anverso (pregunta) y reverso (respuesta); el reverso está en espejo para que cada respuesta quede detrás de su pregunta al imprimir a doble cara <b>volteando por el borde largo</b>. Después, recortar por las líneas punteadas.</p>
+<div class="row"><select id="pset" aria-label="Qué imprimir"></select><select id="ppaper" aria-label="Papel"><option value="letter">Carta</option><option value="a4">A4</option></select><button class="b" id="pgo">Imprimir</button></div>
+<p class="small mut" id="pinfo"></p>
+<p class="small mut">Si el botón no abre el diálogo de impresión (en algunas vistas previas y en la app de Android está bloqueado), abra la versión web en un navegador de computadora y use Imprimir.</p>
+<div class="pvwrap"><div id="pview" class="pv"></div></div>
+</section>
+</main>
+<div id="printzone"></div><style id="pagesz"></style>
+<footer style="max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--mut)">
+<p>Herramienta gratuita, sin anuncios y sin recopilación de datos; el avance se guarda solo en este dispositivo. No está afiliada a la Secretaría de Relaciones Exteriores (SRE) ni a ninguna dependencia del gobierno de México; las preguntas son de práctica, elaboradas a partir de los ejes de la bibliografía oficial, y no son las del examen. Requisitos y bibliografía oficiales: <a href="https://portales.sre.gob.mx/tramites-dgaj/naturalizacion/guia-de-estudios">portales.sre.gob.mx</a>.</p>
+<p>© 2026 Elodie Strupiechonski · de luna apps · versión 1.1 · <a href="privacidad.html">Privacidad</a> · <a href="https://github.com/ElodieStrupiechonski/Naturalizacion-MX/blob/main/DECLARACION-IA.md">Elaborada con asistencia de IA</a> · Licencia CC BY-NC-SA 4.0 · Contacto: deluna.dev.apps@gmail.com</p>
+</footer>
+
+<script>
+{
+const MODS=[
+{id:"meso",t:"Mesoamérica",eje:"Historia",
+f:`<ul><li><b>Preclásico</b> (c. 2500 a.C.–200 d.C.): los <b>olmecas</b>, «cultura madre» de Mesoamérica, en la costa del Golfo (Veracruz y Tabasco); sitios de San Lorenzo y La Venta; <b>cabezas colosales</b>. En el Valle de México, <b>Cuicuilco</b> fue abandonado tras la erupción del volcán Xitle.</li>
+<li><b>Clásico</b> (200–900): <b>Teotihuacan</b> (pirámides del Sol y de la Luna, Calzada de los Muertos) floreció tras el abandono de Cuicuilco; los <b>mayas</b> (Palenque, Calakmul) desarrollaron escritura, astronomía y el uso del <b>cero</b>; los <b>zapotecas</b> tuvieron su capital en <b>Monte Albán</b> (Oaxaca).</li>
+<li><b>Posclásico</b> (900–1521): <b>toltecas</b> en Tula (atlantes); mayas de <b>Chichén Itzá</b> (Yucatán); <b>mexicas</b>: fundación de <b>Tenochtitlan</b> en 1325 en un islote del lago de Texcoco (águila sobre un nopal devorando una serpiente). <b>Triple Alianza</b>: Tenochtitlan, Texcoco y Tlacopan.</li>
+<li>Sociedad nahua: <b>pipiltin</b> (nobles) y <b>macehualtin</b> (gente común). Dioses: <b>Quetzalcóatl</b> (serpiente emplumada), <b>Huitzilopochtli</b> (guerra y sol), Tláloc (lluvia).</li>
+<li>Agricultura en <b>chinampas</b>; milpa (maíz, frijol, calabaza, chile). Calendarios de 365 días (xiuhpohualli) y ritual de 260 (tonalpohualli). Juego de pelota. <b>Nezahualcóyotl</b>, tlatoani-poeta de Texcoco.</li></ul>`,
+c:[["c. 1200 a.C.","Auge olmeca"],["s. I–VI","Esplendor de Teotihuacan"],["c. 600–900","Clásico maya (Palenque)"],["1325","Fundación de Tenochtitlan"],["1428","Triple Alianza"]]},
+{id:"colonia",t:"Conquista y Virreinato",eje:"Historia",
+f:`<ul><li><b>1519</b>: llega <b>Hernán Cortés</b> a Veracruz. <b>Malintzin</b> (la Malinche), intérprete. Alianza con los <b>tlaxcaltecas</b>. Moctezuma Xocoyotzin gobierna Tenochtitlan.</li>
+<li><b>1520</b>: la «Noche Triste», derrota española al huir de Tenochtitlan. Cuitláhuac muere de viruela.</li>
+<li><b>13 de agosto de 1521</b>: caída de Tenochtitlan; <b>Cuauhtémoc</b>, último tlatoani mexica.</li>
+<li><b>Virreinato de la Nueva España</b> (1535–1821); primer virrey: <b>Antonio de Mendoza</b>. Evangelización por franciscanos, dominicos y agustinos. Fray <b>Bartolomé de las Casas</b>, defensor de los indígenas; fray <b>Bernardino de Sahagún</b>, <i>Historia general de las cosas de la Nueva España</i>.</li>
+<li>Sociedad de castas: peninsulares, <b>criollos</b> (hijos de españoles nacidos en América), mestizos, indígenas. Riqueza basada en la <b>plata</b> (Zacatecas, Guanajuato). <b>Galeón de Manila</b> (Nao de China): Acapulco–Manila.</li>
+<li>1531: apariciones de la Virgen de Guadalupe a <b>Juan Diego</b>, según la tradición. 1551: <b>Real y Pontificia Universidad de México</b>. <b>Sor Juana Inés de la Cruz</b>, «la Décima Musa». 1767: expulsión de los jesuitas.</li></ul>`,
+c:[["1519","Llegada de Cortés"],["1521","Caída de Tenochtitlan"],["1531","Tradición guadalupana"],["1535","Primer virrey"],["1551","Universidad"],["1767","Expulsión jesuita"]]},
+{id:"indep",t:"Independencia",eje:"Historia",
+f:`<ul><li>Causas: ideas de la Ilustración, independencia de EUA, invasión napoleónica de España (1808), descontento criollo.</li>
+<li><b>Conspiración de Querétaro</b>: <b>Josefa Ortiz de Domínguez</b> («la Corregidora»), Miguel Domínguez, Ignacio Allende, Juan Aldama.</li>
+<li><b>16 de septiembre de 1810</b>: <b>Grito de Dolores</b>, cura <b>Miguel Hidalgo y Costilla</b>; estandarte de la Virgen de Guadalupe. Toma de la <b>Alhóndiga de Granaditas</b> (Guanajuato), «El Pípila». Hidalgo, fusilado en Chihuahua en 1811.</li>
+<li><b>José María Morelos</b>: <i>Sentimientos de la Nación</i> (1813), Congreso de Chilpancingo, Constitución de Apatzingán (1814); fusilado en 1815. <b>Leona Vicario</b>, insurgente.</li>
+<li><b>Vicente Guerrero</b> mantiene la resistencia. <b>Agustín de Iturbide</b> y Guerrero: <b>Abrazo de Acatempan</b>; <b>Plan de Iguala</b> (24 feb 1821), tres garantías: <b>religión, independencia y unión</b>. <b>Tratados de Córdoba</b> (Iturbide–O'Donojú). <b>27 sept 1821</b>: el Ejército Trigarante entra a la Ciudad de México.</li>
+<li>1822–1823: Iturbide emperador. <b>1824</b>: primera Constitución federal; primer presidente <b>Guadalupe Victoria</b>.</li></ul>`,
+c:[["1810","Grito de Dolores (16 sept)"],["1811","Muerte de Hidalgo"],["1813","Sentimientos de la Nación"],["1815","Muerte de Morelos"],["1821","Plan de Iguala; consumación (27 sept)"],["1824","Constitución federal"]]},
+{id:"xix",t:"Siglo XIX",eje:"Historia",
+f:`<ul><li><b>Antonio López de Santa Anna</b> ocupó la presidencia en once ocasiones.</li>
+<li><b>1836</b>: independencia de Texas. <b>1838–1839</b>: Guerra de los Pasteles contra Francia.</li>
+<li><b>Guerra con Estados Unidos (1846–1848)</b>: <b>Niños Héroes</b> en el Castillo de <b>Chapultepec</b> (13 sept 1847). <b>Tratado de Guadalupe Hidalgo</b> (1848): México pierde casi la mitad de su territorio. 1853: venta de <b>La Mesilla</b>.</li>
+<li>Revolución de Ayutla (1854). <b>Constitución de 1857</b>. <b>Leyes de Reforma</b>: separación Iglesia–Estado, nacionalización de bienes eclesiásticos, registro civil. <b>Guerra de Reforma</b> (1858–1861): liberales contra conservadores.</li>
+<li><b>Benito Juárez</b>, zapoteco de Guelatao (Oaxaca): «Entre los individuos, como entre las naciones, el respeto al derecho ajeno es la paz».</li>
+<li>Intervención francesa: <b>5 de mayo de 1862</b>, Batalla de Puebla, general <b>Ignacio Zaragoza</b>. Segundo Imperio: <b>Maximiliano de Habsburgo</b> (1864–1867), fusilado en el <b>Cerro de las Campanas</b>, Querétaro. República Restaurada (1867–1876).</li></ul>`,
+c:[["1836","Independencia de Texas"],["1847","Niños Héroes (13 sept)"],["1848","Tratado de Guadalupe Hidalgo"],["1857","Constitución liberal"],["1862","Batalla de Puebla (5 mayo)"],["1867","Fin del Segundo Imperio"]]},
+{id:"rev",t:"Porfiriato y Revolución",eje:"Historia",
+f:`<ul><li><b>Porfirio Díaz</b> llega al poder con el <b>Plan de Tuxtepec</b> (1876) y gobierna hasta 1911: ferrocarriles, inversión extranjera, «orden y progreso». Huelgas de <b>Cananea</b> (1906) y <b>Río Blanco</b> (1907).</li>
+<li><b>Francisco I. Madero</b>: «<b>Sufragio efectivo, no reelección</b>»; <b>Plan de San Luis</b>; la Revolución inicia el <b>20 de noviembre de 1910</b>. Díaz renuncia en 1911.</li>
+<li><b>Emiliano Zapata</b> (Morelos): <b>Plan de Ayala</b> (1911), «<b>Tierra y libertad</b>». <b>Francisco Villa</b>: División del Norte (Chihuahua), toma de Zacatecas (1914).</li>
+<li><b>Decena Trágica</b> (febrero 1913): golpe de <b>Victoriano Huerta</b>, asesinato de Madero y Pino Suárez. <b>Venustiano Carranza</b>: Plan de Guadalupe, ejército constitucionalista. Soldaderas o «adelitas».</li>
+<li><b>Constitución del 5 de febrero de 1917</b> (Querétaro), vigente: artículos <b>3</b> (educación), <b>27</b> (tierras y aguas), <b>123</b> (trabajo).</li>
+<li><b>Álvaro Obregón</b>: en su gobierno se funda la <b>SEP</b> (1921, José Vasconcelos).</li></ul>`,
+c:[["1876","Plan de Tuxtepec"],["1910","Inicio de la Revolución (20 nov)"],["1911","Plan de Ayala"],["1913","Decena Trágica"],["1917","Constitución (5 feb)"],["1921","Fundación de la SEP"]]},
+{id:"xx",t:"Siglo XX y actualidad",eje:"Historia",
+f:`<ul><li><b>1926–1929</b>: Guerra Cristera. <b>1929</b>: Plutarco Elías Calles funda el <b>PNR</b> (después PRM y PRI); autonomía de la UNAM.</li>
+<li><b>Lázaro Cárdenas</b> (1934–1940): <b>expropiación petrolera</b> el <b>18 de marzo de 1938</b>, creación de <b>Pemex</b>; reforma agraria; asilo a republicanos españoles.</li>
+<li>Segunda Guerra Mundial: México declara la guerra en 1942; <b>Escuadrón 201</b> de la Fuerza Aérea en Filipinas.</li>
+<li><b>1953</b>: voto de la mujer a nivel federal. <b>1968</b>: Juegos Olímpicos y represión del 2 de octubre en Tlatelolco. Copas del Mundo de futbol: <b>1970, 1986 y 2026</b>. <b>19 sept 1985</b>: sismo de la Ciudad de México.</li>
+<li><b>1 de enero de 1994</b>: entra en vigor el <b>TLCAN</b> y se levanta el <b>EZLN</b> en Chiapas. 2020: <b>T-MEC</b>.</li>
+<li><b>2000</b>: alternancia; gana <b>Vicente Fox</b> (PAN) frente a Francisco Labastida (PRI) y Cuauhtémoc Cárdenas (PRD). Después: Calderón (2006), Peña Nieto (2012), López Obrador (2018) y <b>Claudia Sheinbaum</b> (2024), primera presidenta.</li>
+<li>Siga la prensa nacional: la guía oficial lo recomienda, y pueden preguntar por hechos recientes.</li></ul>`,
+c:[["1938","Expropiación petrolera"],["1953","Voto femenino"],["1968","Olímpicos"],["1994","TLCAN y EZLN"],["2000","Alternancia"],["2024","Primera presidenta"]]},
+{id:"civ",t:"Civismo y gobierno",eje:"Civismo, población y geografía",
+f:`<ul><li>Nombre oficial: <b>Estados Unidos Mexicanos</b>. Art. 40: república <b>representativa, democrática, laica y federal</b>. <b>32 entidades federativas</b>: 31 estados y la Ciudad de México.</li>
+<li><b>Poder Ejecutivo</b>: Presidente(a), sexenio sin reelección, toma posesión el <b>1 de octubre</b>; debe ser mexicano por nacimiento.</li>
+<li><b>Poder Legislativo</b>: Congreso de la Unión = <b>Cámara de Diputados (500)</b> + <b>Senado (128)</b>. Diputados: 3 años; senadores: 6 años.</li>
+<li><b>Poder Judicial</b>: Suprema Corte de Justicia de la Nación; desde septiembre de 2025, <b>9 ministros</b> electos por voto popular.</li>
+<li>Ciudadanía (art. 34): <b>18 años</b> y modo honesto de vivir. Elecciones federales: <b>INE</b>.</li>
+<li><b>Símbolos patrios</b> (Ley sobre el Escudo, la Bandera y el Himno Nacionales, 1984): Escudo, Bandera, Himno. Escudo: <b>águila</b> posada sobre un <b>nopal</b> devorando una <b>serpiente</b>. Bandera: franjas verticales <b>verde, blanco y rojo</b>; Día de la Bandera: <b>24 de febrero</b>. Himno: letra de <b>Francisco González Bocanegra</b>, música de <b>Jaime Nunó</b>, estrenado en 1854.</li>
+<li>Fechas cívicas: 5 feb (Constitución), 21 mar (natalicio de Juárez), 16 sept (Independencia), 20 nov (Revolución).</li></ul>`,
+c:[["1854","Estreno del Himno"],["1917","Constitución vigente"],["1984","Ley de símbolos patrios"],["2025","SCJN con 9 ministros"]]},
+{id:"geo",t:"Geografía y población",eje:"Civismo, población y geografía",
+f:`<ul><li>Superficie aproximada: casi 2 millones de km². Población (Censo INEGI 2020): <b>126 millones</b>.</li>
+<li>Fronteras: <b>Estados Unidos</b> al norte (6 estados fronterizos: Baja California, Sonora, Chihuahua, Coahuila, Nuevo León, Tamaulipas); <b>Guatemala y Belice</b> al sur. Litorales: océano Pacífico, golfo de California (mar de Cortés), golfo de México, mar Caribe.</li>
+<li>Relieve: Sierra Madre Occidental, Oriental y del Sur; Eje Neovolcánico. Cumbre más alta: <b>Pico de Orizaba (Citlaltépetl)</b>; Popocatépetl e Iztaccíhuatl; el <b>Paricutín</b> nació en 1943 (Michoacán).</li>
+<li>Ríos: <b>Bravo</b> (frontera con EUA), <b>Usumacinta</b> (frontera con Guatemala, de los más caudalosos), Lerma-Santiago, Balsas, Grijalva. Lago más grande: <b>Chapala</b> (Jalisco).</li>
+<li>Estado más extenso: <b>Chihuahua</b>; el más pequeño: <b>Tlaxcala</b>. Penínsulas: Baja California y Yucatán. Lugares: Cerro de la Silla (Nuevo León), Barranca del Cobre (Chihuahua), santuarios de la mariposa monarca (Michoacán y Estado de México).</li>
+<li>Repase también los 31 estados y sus capitales en la pestaña «Capitales».</li></ul>`,
+c:[["1943","Nace el Paricutín"],["2020","Censo: 126 millones"]]},
+{id:"trad",t:"Tradiciones y pueblos indígenas",eje:"Tradiciones, cultura y gastronomía",
+f:`<ul><li><b>Día de Muertos</b> (1 y 2 de noviembre): ofrenda, flor de <b>cempasúchil</b>, pan de muerto, calaveritas; Patrimonio Cultural Inmaterial de la UNESCO.</li>
+<li>Calendario festivo: 6 ene <b>Día de Reyes</b> (rosca); 2 feb <b>Candelaria</b> (tamales); <b>10 de mayo</b> Día de las Madres; noche del 15 sept, el Grito; <b>12 dic</b> Virgen de Guadalupe; <b>Posadas</b> del 16 al 24 dic.</li>
+<li><b>Guelaguetza</b> (Oaxaca, julio). <b>Voladores de Papantla</b> (totonacos, Veracruz). <b>Mariachi</b> (Jalisco). <b>Charrería</b>, deporte nacional. Jarabe tapatío. <b>Alebrijes</b>. Talavera de Puebla y Tlaxcala.</li>
+<li><b>68</b> lenguas indígenas nacionales (agrupaciones del INALI); la más hablada es el <b>náhuatl</b>, luego el maya. Palabras de origen náhuatl: chocolate, tomate, aguacate, chile.</li>
+<li>Pueblos: <b>wixárika (huicholes)</b>, arte de chaquira y estambre (Jalisco, Nayarit); <b>rarámuri (tarahumaras)</b>, corredores (Chihuahua); zapotecos y mixtecos (Oaxaca); mayas (península de Yucatán, Chiapas).</li></ul>`,
+c:[["6 ene","Reyes"],["2 feb","Candelaria"],["10 may","Día de las Madres"],["1–2 nov","Día de Muertos"],["12 dic","Guadalupe"],["16–24 dic","Posadas"]]},
+{id:"gastro",t:"Gastronomía",eje:"Tradiciones, cultura y gastronomía",
+f:`<ul><li>La cocina tradicional mexicana es Patrimonio Cultural Inmaterial de la UNESCO desde <b>2010</b>.</li>
+<li>Base: el <b>maíz</b>, preparado por <b>nixtamalización</b> (cocción con cal); la <b>milpa</b> asocia maíz, frijol, calabaza y chile. <b>Huitlacoche</b>: hongo del maíz.</li>
+<li>Platillos y regiones: <b>mole poblano</b> y <b>chiles en nogada</b> (Puebla); <b>cochinita pibil</b> (Yucatán, achiote); Oaxaca, «tierra de los siete moles», tlayudas y <b>chapulines</b>; birria y <b>torta ahogada</b> (Jalisco); <b>cabrito</b> (Nuevo León); pozole; tamales; tacos al pastor.</li>
+<li>Bebidas: <b>tequila</b> (agave azul, Jalisco), mezcal (Oaxaca), <b>pulque</b> (maguey, prehispánico), atole y <b>champurrado</b> (atole con chocolate).</li>
+<li>Aportes de México al mundo: maíz, cacao, <b>vainilla</b> (Papantla, Veracruz), jitomate, aguacate, chile, guajolote.</li></ul>`,
+c:[["2010","Cocina mexicana, UNESCO"]]},
+{id:"arte",t:"Arte, letras y ciencia",eje:"Tradiciones, cultura y gastronomía",
+f:`<ul><li><b>Muralismo</b>: Diego Rivera, José Clemente Orozco y David Alfaro Siqueiros («los tres grandes»). Rufino Tamayo. <b>Frida Kahlo</b> (Casa Azul, Coyoacán). <b>José Guadalupe Posada</b>, grabador de la calavera que Rivera llamó «Catrina».</li>
+<li>Letras: Sor Juana Inés de la Cruz; <b>Octavio Paz</b>, premio Nobel de Literatura 1990 (<i>El laberinto de la soledad</i>); <b>Juan Rulfo</b> (<i>Pedro Páramo</i>, <i>El llano en llamas</i>); Carlos Fuentes; <b>Mariano Azuela</b> (<i>Los de abajo</i>, novela de la Revolución); <b>Elena Poniatowska</b> (<i>La noche de Tlatelolco</i>, premio Cervantes 2013); Rosario Castellanos.</li>
+<li>Música: José Pablo Moncayo (<i>Huapango</i>), Juventino Rosas (<i>Sobre las olas</i>), Agustín Lara, José Alfredo Jiménez. Cine de la Época de Oro: Pedro Infante, Jorge Negrete, María Félix, Dolores del Río, Cantinflas (Mario Moreno).</li>
+<li>Espacios: <b>Palacio de Bellas Artes</b> (1934), <b>Museo Nacional de Antropología</b> (Piedra del Sol), campus central de <b>Ciudad Universitaria</b> (UNESCO, 2007). Luis Barragán, premio Pritzker 1980.</li>
+<li>Ciencia y paz: <b>Mario Molina</b>, Nobel de Química 1995 (capa de ozono); <b>Alfonso García Robles</b>, Nobel de la Paz 1982 (Tratado de Tlatelolco); <b>Guillermo González Camarena</b>, televisión a color.</li></ul>`,
+c:[["1934","Bellas Artes"],["1982","Nobel de la Paz"],["1990","Nobel de Literatura"],["1995","Nobel de Química"],["2007","CU, UNESCO"]]}
+];
+
+const RAW={
+meso:[
+["¿Qué cultura es considerada la «cultura madre» de Mesoamérica?","Olmeca","Maya","Mexica","Tolteca","Los olmecas (c. 1200 a.C.) influyeron en las culturas posteriores."],
+["¿A qué cultura pertenecen las cabezas colosales?","Olmeca","Zapoteca","Teotihuacana","Purépecha","Esculpidas en basalto; sitios de San Lorenzo y La Venta."],
+["Ciudad que floreció en el Valle de México tras el abandono de Cuicuilco:","Teotihuacan","Tula","Tenochtitlan","Cholula","Cuicuilco fue abandonado tras la erupción del Xitle."],
+["Según la tradición, ¿en qué año se fundó Tenochtitlan?","1325","1521","1428","1492","Sobre un islote del lago de Texcoco."],
+["Tenochtitlan se fundó sobre un islote del lago de:","Texcoco","Chapala","Pátzcuaro","Xochimilco","Señal: águila sobre un nopal devorando una serpiente."],
+["¿Qué ciudades formaban la Triple Alianza?","Tenochtitlan, Texcoco y Tlacopan","Tula, Cholula y Tlaxcala","Teotihuacan, Tula y Tenochtitlan","Texcoco, Tlaxcala y Cholula","Alianza de 1428."],
+["La división básica de la sociedad nahua era:","Pipiltin y macehualtin","Tlatoani y tecuhtli","Calpulli y tianguis","Pochtecas y tamemes","Pipiltin: nobles; macehualtin: gente común."],
+["Monte Albán fue la capital de los:","Zapotecas","Mayas","Olmecas","Mexicas","Se ubica en Oaxaca."],
+["Palenque es una ciudad de la cultura:","Maya","Tolteca","Totonaca","Mexica","Se encuentra en Chiapas."],
+["Los «atlantes» de Tula pertenecen a la cultura:","Tolteca","Olmeca","Zapoteca","Mixteca","Tula, en el actual Hidalgo."],
+["¿En qué estado se encuentra Chichén Itzá?","Yucatán","Quintana Roo","Chiapas","Campeche","Ciudad maya del Posclásico."],
+["La «serpiente emplumada» es el dios:","Quetzalcóatl","Tláloc","Huitzilopochtli","Tezcatlipoca","Venerado en varias culturas mesoamericanas."],
+["Dios mexica de la guerra y el sol:","Huitzilopochtli","Tláloc","Quetzalcóatl","Xipe Tótec","Su templo estaba en el Templo Mayor."],
+["Sistema agrícola de islotes artificiales en los lagos:","Chinampas","Terrazas","Milpa de roza","Bancales","Todavía se usan en Xochimilco."],
+["El calendario ritual mesoamericano de 260 días se llama:","Tonalpohualli","Xiuhpohualli","Xiuhmolpilli","Tzolkin-mexica","El de 365 días es el xiuhpohualli."],
+["Gobernante-poeta de Texcoco:","Nezahualcóyotl","Moctezuma","Cuitláhuac","Ahuízotl","Tlatoani de Texcoco en el siglo XV."],
+["Las pirámides del Sol y de la Luna están en:","Teotihuacan","Tula","Monte Albán","Tajín","Unidas por la Calzada de los Muertos."],
+["Cultura mesoamericana que usó el concepto del cero:","Maya","Mexica","Tolteca","Purépecha","Lo emplearon en su numeración y calendarios."]],
+colonia:[
+["¿Qué conquistador llegó a las costas de México en 1519?","Hernán Cortés","Francisco Pizarro","Pedro de Alvarado","Cristóbal Colón","Desembarcó en Veracruz."],
+["Fecha de la caída de Tenochtitlan:","13 de agosto de 1521","12 de octubre de 1492","16 de septiembre de 1521","30 de junio de 1520","Fin del dominio mexica."],
+["Último tlatoani mexica:","Cuauhtémoc","Moctezuma Xocoyotzin","Cuitláhuac","Nezahualpilli","Defendió Tenochtitlan en 1521."],
+["Intérprete indígena de Hernán Cortés:","Malintzin (la Malinche)","Leona Vicario","Xochitl","Tecuichpo","Hablaba náhuatl y maya."],
+["Pueblo indígena aliado de los españoles contra los mexicas:","Tlaxcaltecas","Purépechas","Mayas","Zapotecas","Tlaxcala era enemiga de Tenochtitlan."],
+["La «Noche Triste» (1520) fue:","La derrota de los españoles al huir de Tenochtitlan","La caída de Tenochtitlan","La muerte de Cuauhtémoc","La llegada de Cortés","Cortés huyó con grandes pérdidas."],
+["Nombre de México durante el periodo colonial:","Nueva España","Nueva Granada","Nueva Galicia","Anáhuac","Virreinato de la Nueva España (1535–1821)."],
+["Primer virrey de la Nueva España:","Antonio de Mendoza","Juan de Zumárraga","Luis de Velasco","Hernán Cortés","Llegó en 1535."],
+["Monja escritora llamada «la Décima Musa»:","Sor Juana Inés de la Cruz","Santa Teresa de Ávila","Leona Vicario","Josefa Ortiz","Autora de «Hombres necios»."],
+["Ruta comercial entre Acapulco y Manila:","Galeón de Manila (Nao de China)","Flota de Indias","Camino Real","Ruta de la Plata","Unió Asia y América por más de dos siglos."],
+["Universidad fundada en 1551:","Real y Pontificia Universidad de México","Universidad de Guadalajara","Colegio de San Ildefonso","Colegio de Tlatelolco","Antecedente de la UNAM."],
+["Hijos de españoles nacidos en América:","Criollos","Mestizos","Peninsulares","Mulatos","Encabezaron el movimiento de independencia."],
+["Según la tradición, la Virgen de Guadalupe se apareció en 1531 a:","Juan Diego","Fray Juan de Zumárraga","Hernán Cortés","Cuauhtémoc","En el cerro del Tepeyac."],
+["Fraile defensor de los indígenas, autor de la «Brevísima relación»:","Bartolomé de las Casas","Bernardino de Sahagún","Toribio de Benavente","Pedro de Gante","Dominico del siglo XVI."],
+["Principal producto minero de la Nueva España:","Plata","Oro","Cobre","Estaño","Zacatecas y Guanajuato."],
+["Autor de la «Historia general de las cosas de la Nueva España»:","Bernardino de Sahagún","Bartolomé de las Casas","Bernal Díaz del Castillo","Hernán Cortés","Conocida como Códice Florentino."]],
+indep:[
+["¿En qué fecha inició la guerra de Independencia?","16 de septiembre de 1810","27 de septiembre de 1821","20 de noviembre de 1810","5 de mayo de 1810","Grito de Dolores, de madrugada."],
+["¿Quién dio el Grito de Dolores?","Miguel Hidalgo y Costilla","José María Morelos","Ignacio Allende","Vicente Guerrero","Cura de Dolores, Guanajuato."],
+["Josefa Ortiz de Domínguez es conocida como:","La Corregidora","La Malinche","La Adelita","La Décima Musa","Avisó a los conspiradores de que habían sido descubiertos."],
+["La conspiración que precedió al Grito se organizó en:","Querétaro","Valladolid","Puebla","Zacatecas","Conspiración de Querétaro, 1810."],
+["Documento de José María Morelos (1813):","Sentimientos de la Nación","Plan de Iguala","Acta de Independencia","Plan de Ayala","Presentado en el Congreso de Chilpancingo."],
+["Plan que consumó la Independencia en 1821:","Plan de Iguala","Plan de San Luis","Plan de Ayutla","Plan de Tuxtepec","Firmado el 24 de febrero de 1821."],
+["Las tres garantías del Plan de Iguala:","Religión, independencia y unión","Libertad, igualdad y fraternidad","Tierra, libertad y justicia","Orden, paz y progreso","Por ello: Ejército Trigarante."],
+["El Ejército Trigarante entró a la Ciudad de México el:","27 de septiembre de 1821","16 de septiembre de 1810","24 de febrero de 1821","28 de agosto de 1821","Consumación de la Independencia."],
+["Protagonistas del Abrazo de Acatempan:","Agustín de Iturbide y Vicente Guerrero","Hidalgo y Allende","Morelos y Matamoros","Iturbide y O'Donojú","1821."],
+["Primer presidente de México:","Guadalupe Victoria","Agustín de Iturbide","Vicente Guerrero","Benito Juárez","Gobernó de 1824 a 1829."],
+["Primer emperador del México independiente:","Agustín de Iturbide","Maximiliano de Habsburgo","Antonio López de Santa Anna","Guadalupe Victoria","1822–1823."],
+["Edificio tomado por los insurgentes en Guanajuato en 1810:","Alhóndiga de Granaditas","Castillo de Chapultepec","Palacio Nacional","Fuerte de San Juan de Ulúa","Hazaña atribuida a «El Pípila»."],
+["Héroe popular de la toma de la Alhóndiga:","El Pípila","El Nigromante","El Chato","El Tigre de Santa Julia","Juan José de los Reyes Martínez."],
+["Insurgente que apoyó con recursos e información a la causa:","Leona Vicario","Sor Juana Inés de la Cruz","Carmen Serdán","Elvia Carrillo Puerto","Es Benemérita de la Patria."],
+["Primera Constitución federal del México independiente:","1824","1814","1857","1917","La de Apatzingán (1814) no llegó a regir."],
+["Tratados firmados por Iturbide y Juan O'Donojú en 1821:","Tratados de Córdoba","Tratados de Bucareli","Tratado de Guadalupe Hidalgo","Tratados de Velasco","Reconocían la independencia del Imperio Mexicano."]],
+xix:[
+["¿Contra quién se libró la Batalla de Puebla del 5 de mayo de 1862?","Francia","Estados Unidos","España","Inglaterra","Victoria mexicana."],
+["General vencedor del 5 de mayo de 1862:","Ignacio Zaragoza","Porfirio Díaz","Mariano Escobedo","Santa Anna","Por ello la ciudad se llama Puebla de Zaragoza."],
+["Los Niños Héroes defendieron en 1847:","El Castillo de Chapultepec","La Alhóndiga de Granaditas","El fuerte de Loreto","San Juan de Ulúa","Contra el ejército de Estados Unidos."],
+["Tratado por el que México perdió casi la mitad de su territorio:","Tratado de Guadalupe Hidalgo","Tratados de Córdoba","Tratado de La Mesilla","Tratados de Bucareli","1848, fin de la guerra con EUA."],
+["Año de la independencia de Texas:","1836","1821","1848","1810","Siguió la anexión a EUA en 1845."],
+["Presidente zapoteco nacido en Guelatao, Oaxaca:","Benito Juárez","Porfirio Díaz","Ignacio Comonfort","Sebastián Lerdo de Tejada","Líder liberal de la Reforma."],
+["«El respeto al derecho ajeno es la paz» es una frase de:","Benito Juárez","Miguel Hidalgo","Francisco I. Madero","Lázaro Cárdenas","Pronunciada en 1867."],
+["Leyes que separaron a la Iglesia del Estado:","Leyes de Reforma","Leyes de Indias","Leyes Nuevas","Siete Leyes","Expedidas entre 1855 y 1863."],
+["Emperador del Segundo Imperio Mexicano:","Maximiliano de Habsburgo","Agustín de Iturbide","Napoleón III","Carlos IV","Gobernó de 1864 a 1867."],
+["¿Dónde fue fusilado Maximiliano?","Cerro de las Campanas, Querétaro","Castillo de Chapultepec","Cuernavaca","Puebla","19 de junio de 1867."],
+["La Guerra de los Pasteles (1838) fue contra:","Francia","Estados Unidos","España","Inglaterra","Por reclamaciones de ciudadanos franceses."],
+["Político que ocupó la presidencia en once ocasiones:","Antonio López de Santa Anna","Porfirio Díaz","Benito Juárez","Anastasio Bustamante","Entre 1833 y 1855."],
+["Constitución liberal promulgada en 1857:","Constitución de 1857","Constitución de Apatzingán","Constitución de 1824","Siete Leyes","Detonó la Guerra de Reforma."],
+["La Guerra de Reforma enfrentó a:","Liberales y conservadores","Federalistas e imperialistas","Insurgentes y realistas","Villistas y carrancistas","1858–1861."],
+["Territorio vendido a Estados Unidos en 1853:","La Mesilla","Texas","Alta California","Nuevo México","Venta realizada por Santa Anna."]],
+rev:[
+["Plan con el que Porfirio Díaz llegó al poder:","Plan de Tuxtepec","Plan de Iguala","Plan de Ayala","Plan de Guadalupe","1876, contra la reelección de Lerdo."],
+["Lema de Francisco I. Madero:","Sufragio efectivo, no reelección","Tierra y libertad","Orden y progreso","Religión, independencia y unión","Contra la reelección de Díaz."],
+["Fecha de inicio de la Revolución mexicana:","20 de noviembre de 1910","16 de septiembre de 1910","5 de febrero de 1917","5 de mayo de 1910","Convocada en el Plan de San Luis."],
+["Plan de Madero que convocó a la Revolución:","Plan de San Luis","Plan de Ayala","Plan de Guadalupe","Plan de Agua Prieta","Fechado en 1910."],
+["Autor del Plan de Ayala:","Emiliano Zapata","Francisco Villa","Venustiano Carranza","Álvaro Obregón","1911, reforma agraria."],
+["Lema zapatista:","Tierra y libertad","Sufragio efectivo, no reelección","Patria y libertad","Paz y progreso","Exigía la restitución de tierras."],
+["Jefe de la División del Norte:","Francisco Villa","Emiliano Zapata","Pascual Orozco","Felipe Ángeles","Originario de Durango, operaba en Chihuahua."],
+["La Decena Trágica (1913) fue:","El golpe de Victoriano Huerta contra Madero","El asesinato de Zapata","La toma de Zacatecas","La renuncia de Porfirio Díaz","Madero y Pino Suárez fueron asesinados."],
+["La Constitución vigente se promulgó el:","5 de febrero de 1917","20 de noviembre de 1910","5 de mayo de 1857","1 de diciembre de 1917","En Querétaro."],
+["Artículo de la Constitución que regula el trabajo:","123","27","3","130","Jornada, salario mínimo, sindicatos."],
+["Artículo de la Constitución sobre la propiedad de tierras y aguas:","27","123","3","40","Base de la reforma agraria."],
+["Artículo de la Constitución sobre la educación:","3","27","123","1","Educación laica y gratuita."],
+["Venustiano Carranza encabezó al ejército:","Constitucionalista","Libertador del Sur","Federal","Trigarante","Plan de Guadalupe, 1913."],
+["Huelgas obreras del Porfiriato:","Cananea y Río Blanco","Tlatelolco y Chapultepec","Monterrey y Puebla","Zacatecas y Torreón","1906 y 1907."],
+["Mujeres que participaron en la Revolución:","Soldaderas o «adelitas»","Corregidoras","Malinches","Catrinas","Acompañaban y combatían en los ejércitos."],
+["Presidente durante cuyo gobierno se fundó la SEP:","Álvaro Obregón","Plutarco Elías Calles","Venustiano Carranza","Lázaro Cárdenas","1921, con José Vasconcelos."]],
+xx:[
+["Presidente que decretó la expropiación petrolera:","Lázaro Cárdenas","Plutarco Elías Calles","Miguel Alemán","Adolfo López Mateos","18 de marzo de 1938."],
+["Empresa creada tras la expropiación petrolera:","Pemex","CFE","Telmex","Banxico","Petróleos Mexicanos, 1938."],
+["El Escuadrón 201 fue:","Una unidad de la Fuerza Aérea en la Segunda Guerra Mundial","Un grupo revolucionario","Un batallón de los Niños Héroes","Un regimiento de la Reforma","Combatió en Filipinas en 1945."],
+["Año en que las mujeres obtuvieron el voto a nivel federal:","1953","1917","1968","1934","Votaron por primera vez en 1955."],
+["Año de los Juegos Olímpicos en México:","1968","1970","1986","1956","Ciudad de México."],
+["Tratado comercial que entró en vigor el 1 de enero de 1994:","TLCAN","T-MEC","GATT","Tratado de Tlatelolco","Ese mismo día se levantó el EZLN en Chiapas."],
+["Principales candidatos a la presidencia en el año 2000:","Vicente Fox, Francisco Labastida y Cuauhtémoc Cárdenas","Calderón, López Obrador y Madrazo","Zedillo, Fernández de Cevallos y Cárdenas","Peña Nieto, López Obrador y Vázquez Mota","Ganó Vicente Fox (PAN)."],
+["Primera presidenta de México:","Claudia Sheinbaum","Xóchitl Gálvez","Rosario Ibarra","Beatriz Paredes","Tomó posesión el 1 de octubre de 2024."],
+["Fecha del gran sismo de la Ciudad de México:","19 de septiembre de 1985","2 de octubre de 1968","1 de enero de 1994","20 de noviembre de 1985","Otro sismo ocurrió el mismo día de 2017."],
+["La Guerra Cristera (1926–1929) enfrentó al gobierno con:","Grupos católicos","Los villistas","Estados Unidos","Los zapatistas","Durante el gobierno de Calles."],
+["Partido fundado en 1929 por Plutarco Elías Calles:","PNR","PAN","PRD","PRM","Antecesor del PRI."],
+["Años en que México fue sede de la Copa Mundial de futbol:","1970, 1986 y 2026","1968 y 1986","1970 y 1994","1986 y 2002","En 2026, junto con EUA y Canadá."],
+["Tratado comercial vigente con Estados Unidos y Canadá:","T-MEC","TLCAN","ALCA","Mercosur","En vigor desde 2020."],
+["Grupo que se levantó en Chiapas el 1 de enero de 1994:","EZLN","Liga 23 de Septiembre","Ejército Trigarante","División del Norte","Ejército Zapatista de Liberación Nacional."]],
+civ:[
+["Nombre oficial de México:","Estados Unidos Mexicanos","República Mexicana","Estados Mexicanos Unidos","Federación Mexicana","Art. 40 y siguientes de la Constitución."],
+["¿Cuántas entidades federativas tiene México?","32","31","30","33","31 estados y la Ciudad de México."],
+["¿Cuál es el número total de senadores?","128","500","96","300","Duran 6 años en el cargo."],
+["¿Cuántos diputados federales hay?","500","128","300","400","300 de mayoría y 200 plurinominales."],
+["Duración del mandato presidencial:","6 años, sin reelección","4 años, con una reelección","5 años","6 años, con una reelección","El sexenio."],
+["Los tres Poderes de la Unión son:","Ejecutivo, Legislativo y Judicial","Federal, Estatal y Municipal","Presidencia, Congreso y Ejército","Ejecutivo, Electoral y Judicial","División de poderes."],
+["El Congreso de la Unión está formado por:","La Cámara de Diputados y el Senado","El Senado y la Suprema Corte","Los gobernadores y el Senado","La Cámara de Diputados y el INE","Poder Legislativo federal."],
+["Máximo tribunal del país:","Suprema Corte de Justicia de la Nación","Tribunal Electoral","Consejo de la Judicatura","Fiscalía General de la República","Encabeza el Poder Judicial."],
+["Autores del Himno Nacional:","Francisco González Bocanegra (letra) y Jaime Nunó (música)","Juventino Rosas y Agustín Lara","Amado Nervo y Manuel M. Ponce","Guillermo Prieto y Carlos Chávez","Estrenado en 1854."],
+["Día de la Bandera:","24 de febrero","16 de septiembre","5 de febrero","20 de noviembre","Fecha cívica nacional."],
+["Ley que regula los símbolos patrios:","Ley sobre el Escudo, la Bandera y el Himno Nacionales","Ley de Nacionalidad","Ley General de Educación","Ley de Símbolos de la Federación","Publicada en 1984."],
+["¿Qué representa el Escudo Nacional?","Un águila posada sobre un nopal devorando una serpiente","Un águila con las alas cerradas sobre un volcán","Un jaguar sobre una pirámide","Una serpiente emplumada","Evoca la fundación de Tenochtitlan."],
+["Colores de la Bandera, desde el asta:","Verde, blanco y rojo","Rojo, blanco y verde","Blanco, verde y rojo","Verde, rojo y blanco","Franjas verticales."],
+["Edad para ser ciudadano mexicano:","18 años","16 años","21 años","20 años","Además, tener un modo honesto de vivir (art. 34)."],
+["Según el art. 40, México es una república:","Representativa, democrática, laica y federal","Presidencial, centralista y laica","Parlamentaria y federal","Democrática, unitaria y social","Forma de gobierno."],
+["Requisito para ser Presidente de la República:","Ser mexicano por nacimiento","Tener 25 años","Ser mexicano por naturalización","Haber sido senador","Un mexicano naturalizado no puede ser presidente."],
+["Organismo que organiza las elecciones federales:","INE","INEGI","SEGOB","TEPJF","Instituto Nacional Electoral (antes IFE)."],
+["¿En qué fecha toma posesión el titular del Ejecutivo?","1 de octubre","1 de diciembre","16 de septiembre","1 de enero","Desde 2024 (antes el 1 de diciembre)."],
+["¿Cuántos ministros integran la Suprema Corte desde 2025?","9","11","7","21","Electos por voto popular en 2025."],
+["Duración del cargo de un diputado federal:","3 años","6 años","4 años","2 años","Los senadores duran 6."]],
+geo:[
+["Montaña más alta de México:","Pico de Orizaba (Citlaltépetl)","Popocatépetl","Iztaccíhuatl","Nevado de Toluca","Entre Puebla y Veracruz."],
+["Volcán que nació en 1943 en Michoacán:","Paricutín","Jorullo","Volcán de Fuego","Xitle","Surgió en un campo de cultivo."],
+["Río que marca la frontera con Estados Unidos:","Río Bravo","Río Colorado","Río Lerma","Río Balsas","En EUA se llama Río Grande."],
+["Lago más grande de México:","Chapala","Pátzcuaro","Texcoco","Catemaco","En Jalisco y Michoacán."],
+["Estado más extenso de la República:","Chihuahua","Sonora","Coahuila","Durango","Casi 250 mil km²."],
+["Estado más pequeño (sin contar la Ciudad de México):","Tlaxcala","Morelos","Colima","Aguascalientes","Unos 4 mil km²."],
+["Países con los que México tiene frontera:","Estados Unidos, Guatemala y Belice","Estados Unidos y Guatemala","Guatemala, Belice y Honduras","Estados Unidos, Belice y Cuba","Norte y sur."],
+["¿En qué estado se encuentra el Cerro de la Silla?","Nuevo León","Coahuila","Chihuahua","Tamaulipas","Símbolo de Monterrey."],
+["¿En qué estado está la Barranca del Cobre?","Chihuahua","Sonora","Durango","Sinaloa","Sierra Tarahumara."],
+["Población de México según el Censo 2020:","Unos 126 millones","Unos 100 millones","Unos 150 millones","Unos 80 millones","126 014 024 habitantes (INEGI)."],
+["Otro nombre del golfo de California:","Mar de Cortés","Mar Caribe","Golfo de Tehuantepec","Mar de las Antillas","Entre la península de Baja California y Sonora."],
+["¿Cuántos estados mexicanos tienen frontera con EUA?","6","4","5","8","BC, Sonora, Chihuahua, Coahuila, NL y Tamaulipas."],
+["Península donde se encuentra Mérida:","Yucatán","Baja California","Florida","Tehuantepec","Mérida es la capital de Yucatán."],
+["Estados con santuarios de la mariposa monarca:","Michoacán y Estado de México","Jalisco y Nayarit","Chiapas y Oaxaca","Sonora y Sinaloa","Llega en invierno desde Canadá y EUA."],
+["Río que forma parte de la frontera con Guatemala:","Usumacinta","Bravo","Pánuco","Lerma","Uno de los más caudalosos del país."],
+["Cadenas montañosas paralelas a las costas:","Sierra Madre Occidental y Sierra Madre Oriental","Andes y Rocosas","Sierra Nevada y Sierra Gorda","Eje Neovolcánico y Sierra Maestra","Enmarcan el Altiplano."]],
+trad:[
+["Fecha del Día de las Madres en México:","10 de mayo","Segundo domingo de mayo","15 de mayo","1 de mayo","Fecha fija."],
+["Fechas del Día de Muertos:","1 y 2 de noviembre","31 de octubre","2 y 3 de noviembre","12 de diciembre","Patrimonio Inmaterial de la UNESCO."],
+["Flor típica de las ofrendas de Día de Muertos:","Cempasúchil","Nochebuena","Dalia","Bugambilia","Flor anaranjada, de origen náhuatl."],
+["Fiesta de Oaxaca celebrada en julio:","Guelaguetza","Carnaval","Feria de San Marcos","Fiestas de Octubre","«Lunes del Cerro»."],
+["Los Voladores de Papantla son tradición de:","Totonacos de Veracruz","Mayas de Yucatán","Huicholes de Nayarit","Yaquis de Sonora","Patrimonio de la UNESCO desde 2009."],
+["Fechas de las Posadas:","Del 16 al 24 de diciembre","Del 1 al 9 de diciembre","Del 24 al 31 de diciembre","Del 12 al 20 de diciembre","Nueve días antes de Navidad."],
+["La rosca se comparte el:","6 de enero, Día de Reyes","2 de febrero","24 de diciembre","2 de noviembre","Quien encuentra el muñeco invita los tamales."],
+["El 2 de febrero (Candelaria) se acostumbra comer:","Tamales","Rosca","Pan de muerto","Buñuelos","Los paga quien encontró el muñeco de la rosca."],
+["Deporte nacional de México:","Charrería","Futbol","Juego de pelota","Lucha libre","Patrimonio de la UNESCO desde 2016."],
+["Lengua indígena más hablada en México:","Náhuatl","Maya","Zapoteco","Mixteco","Seguida del maya."],
+["Número de lenguas indígenas nacionales (agrupaciones del INALI):","68","32","120","12","Con 364 variantes."],
+["Pueblo famoso por su arte de chaquira y estambre:","Wixárika (huichol)","Rarámuri","Seri","Otomí","Jalisco y Nayarit."],
+["Los rarámuri (tarahumaras), famosos corredores, viven en:","Chihuahua","Oaxaca","Chiapas","Yucatán","Sierra Tarahumara."],
+["Fiesta religiosa del 12 de diciembre:","Virgen de Guadalupe","Día de Reyes","Corpus Christi","Candelaria","Peregrinación a la Basílica."],
+["El mariachi es originario de:","Jalisco","Veracruz","Oaxaca","Michoacán","Patrimonio de la UNESCO desde 2011."],
+["Figuras fantásticas de papel maché o madera de colores:","Alebrijes","Catrinas","Judas","Piñatas","Creadas por Pedro Linares (CDMX); también tallados en Oaxaca."],
+["¿Cuál de estas palabras viene del náhuatl?","Aguacate","Hamaca","Canoa","Huracán","También chocolate, tomate y chile."]],
+gastro:[
+["Ingrediente base de la cocina mexicana:","Maíz","Trigo","Arroz","Papa","Base de tortillas, tamales y atoles."],
+["Proceso de cocer el maíz con cal:","Nixtamalización","Fermentación","Germinación","Tostado","Mejora su valor nutritivo."],
+["Año en que la cocina tradicional mexicana se volvió Patrimonio de la UNESCO:","2010","2003","2015","1998","Patrimonio Cultural Inmaterial."],
+["Estado de origen de los chiles en nogada:","Puebla","Oaxaca","Jalisco","Querétaro","Con los colores de la bandera; temporada agosto–septiembre."],
+["La cochinita pibil es típica de:","Yucatán","Puebla","Sonora","Guerrero","Carne de cerdo con achiote."],
+["El tequila se elabora con:","Agave azul","Maguey pulquero","Caña de azúcar","Maíz","Denominación de origen, Jalisco."],
+["El mole poblano es originario de:","Puebla","Oaxaca","Tlaxcala","Michoacán","Lleva chiles, especias y chocolate."],
+["Bebida fermentada prehispánica obtenida del maguey:","Pulque","Tequila","Tepache","Mezcal","Aguamiel fermentado."],
+["Estado conocido como «tierra de los siete moles»:","Oaxaca","Puebla","Veracruz","Guerrero","Negro, rojo, amarillo, verde, coloradito, chichilo y manchamanteles."],
+["Los chapulines son:","Saltamontes comestibles","Hongos de maíz","Larvas de hormiga","Flores de calabaza","Típicos de Oaxaca."],
+["La vainilla es originaria de la región de:","Papantla, Veracruz","Uruapan, Michoacán","Tequila, Jalisco","Mérida, Yucatán","Cultivada por los totonacos."],
+["El huitlacoche es:","Un hongo del maíz","Una flor","Un chile seco","Un insecto","Manjar de temporada de lluvias."],
+["La milpa asocia principalmente:","Maíz, frijol y calabaza","Trigo, arroz y papa","Café, cacao y vainilla","Agave, nopal y maguey","Sistema agrícola mesoamericano."],
+["El cabrito es un platillo típico de:","Nuevo León","Yucatán","Oaxaca","Puebla","Monterrey."],
+["La torta ahogada es típica de:","Guadalajara","Puebla","Monterrey","Mérida","Bañada en salsa de jitomate y chile."],
+["Bebida caliente de maíz con chocolate:","Champurrado","Tejate","Pozol","Horchata","Una variedad de atole."]],
+arte:[
+["Mexicano que recibió el Premio Nobel de Literatura:","Octavio Paz","Carlos Fuentes","Juan Rulfo","Alfonso Reyes","En 1990."],
+["Autor de «Pedro Páramo»:","Juan Rulfo","Carlos Fuentes","Octavio Paz","Juan José Arreola","Publicada en 1955."],
+["«Los tres grandes» del muralismo mexicano:","Diego Rivera, José Clemente Orozco y David Alfaro Siqueiros","Frida Kahlo, Diego Rivera y Rufino Tamayo","Orozco, Tamayo y Dr. Atl","Rivera, Siqueiros y Posada","Muralismo posrevolucionario."],
+["Pintora cuya casa es la «Casa Azul» de Coyoacán:","Frida Kahlo","María Izquierdo","Leonora Carrington","Remedios Varo","Hoy es museo."],
+["Grabador que creó la calavera que Diego Rivera llamaría «Catrina»:","José Guadalupe Posada","Diego Rivera","Rufino Tamayo","Francisco Toledo","Original: «La Calavera Garbancera»."],
+["Teatro de mayor prestigio de la Ciudad de México:","Palacio de Bellas Artes","Teatro Juárez","Auditorio Nacional","Teatro de la Ciudad","Inaugurado en 1934."],
+["Mexicano que recibió el Nobel de Química en 1995:","Mario Molina","Rodolfo Neri Vela","Guillermo Haro","Ignacio Chávez","Por su trabajo sobre la capa de ozono."],
+["Mexicano que recibió el Nobel de la Paz en 1982:","Alfonso García Robles","Octavio Paz","Jaime Torres Bodet","Lázaro Cárdenas","Impulsó el Tratado de Tlatelolco."],
+["Autor de «Los de abajo», novela de la Revolución:","Mariano Azuela","Martín Luis Guzmán","Juan Rulfo","Nellie Campobello","Publicada en 1915."],
+["Autor de «El laberinto de la soledad»:","Octavio Paz","Carlos Fuentes","Carlos Monsiváis","José Vasconcelos","Ensayo de 1950."],
+["El campus central de Ciudad Universitaria (UNAM) es:","Patrimonio Mundial de la UNESCO","Zona arqueológica","Sede del Senado","Un museo de arte prehispánico","Inscrito en 2007."],
+["Museo donde se exhibe la Piedra del Sol:","Museo Nacional de Antropología","Museo del Templo Mayor","Palacio Nacional","Museo Soumaya","En Chapultepec."],
+["Arquitecto mexicano ganador del Premio Pritzker (1980):","Luis Barragán","Pedro Ramírez Vázquez","Juan O'Gorman","Ricardo Legorreta","Casa-estudio en Tacubaya."],
+["Cómico conocido como «Cantinflas»:","Mario Moreno","Germán Valdés","Pedro Infante","Roberto Gómez Bolaños","Estrella de la Época de Oro."],
+["Inventor mexicano de un sistema de televisión a color:","Guillermo González Camarena","Mario Molina","Luis E. Miramontes","Manuel Sandoval Vallarta","Patentado en 1940."],
+["Compositor de «Huapango»:","José Pablo Moncayo","Carlos Chávez","Silvestre Revueltas","Agustín Lara","Estrenado en 1941."],
+["Autora de «La noche de Tlatelolco», premio Cervantes 2013:","Elena Poniatowska","Rosario Castellanos","Ángeles Mastretta","Laura Esquivel","Crónica del 2 de octubre de 1968."]]
+};
+
+const CAPS=[["Aguascalientes","Aguascalientes"],["Baja California","Mexicali"],["Baja California Sur","La Paz"],["Campeche","San Francisco de Campeche"],["Chiapas","Tuxtla Gutiérrez"],["Chihuahua","Chihuahua"],["Coahuila","Saltillo"],["Colima","Colima"],["Durango","Victoria de Durango"],["Guanajuato","Guanajuato"],["Guerrero","Chilpancingo"],["Hidalgo","Pachuca"],["Jalisco","Guadalajara"],["Estado de México","Toluca"],["Michoacán","Morelia"],["Morelos","Cuernavaca"],["Nayarit","Tepic"],["Nuevo León","Monterrey"],["Oaxaca","Oaxaca de Juárez"],["Puebla","Puebla de Zaragoza"],["Querétaro","Santiago de Querétaro"],["Quintana Roo","Chetumal"],["San Luis Potosí","San Luis Potosí"],["Sinaloa","Culiacán"],["Sonora","Hermosillo"],["Tabasco","Villahermosa"],["Tamaulipas","Ciudad Victoria"],["Tlaxcala","Tlaxcala"],["Veracruz","Xalapa"],["Yucatán","Mérida"],["Zacatecas","Zacatecas"]];
+
+const h=s=>{let x=5381;for(const ch of s)x=(x*33+ch.charCodeAt(0))>>>0;return x.toString(36)};
+const Q=[];
+for(const m of MODS)for(const r of RAW[m.id])Q.push({id:h(r[0]),m:m.id,q:r[0],a:r[1],d:[r[2],r[3],r[4]],e:r[5]});
+CAPS.forEach(([e,c],i)=>{const others=CAPS.filter((_,j)=>j!==i).map(x=>x[1]);Q.push({id:h("cap"+e),m:"cap",q:"Capital del estado de "+e+":",a:c,dpool:others,e:e+" → "+c+"."})});
+const MODN=Object.fromEntries(MODS.map(m=>[m.id,m.t]));MODN.cap="Capitales";
+const MODICON={meso:"pyr",colonia:"barco",indep:"campana",xix:"castillo",rev:"tren",xx:"torre",civ:"colum",geo:"volc",trad:"flor",gastro:"maiz",arte:"pincel",cap:"mapa",pers:"grupo"};
+const ic=(n,cls)=>n?`<svg class="ic ${cls||""}" aria-hidden="true"><use href="#i-${n}"/></svg>`:"";
+
+
+const KEY="naturalizacion-historia-v1";
+let S={st:{},log:[],sims:[],plan:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.st)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.st[id]||(S.st[id]={n:0,c:0,s:0,b:1,l:-1});
+function record(q,ok){const r=st(q.id);r.n++;if(ok){r.c++;r.s++;r.b=Math.min(5,r.b+1)}else{r.s=0;r.b=1}r.l=ok?1:0;S.log.push(ok?1:0);if(S.log.length>300)S.log.shift();save()}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const optsOf=q=>shuf([q.a,...(q.d||shuf(q.dpool).slice(0,3))]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mast=q=>{const r=S.st[q.id];if(!r||!r.n)return .35;const base=(r.c+1)/(r.n+2);return r.l===0?Math.min(base,.5):base};
+const binom=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const pPass=p=>{let s=0;for(let k=8;k<=10;k++)s+=binom(10,k)*p**k*(1-p)**(10-k);return s};
+const pct=x=>(100*x).toFixed(x>.995&&x<1?1:0)+" %";
+
+/* Navegación */
+const VIEWS=[["inicio","Inicio"],["fichas","Fichas"],["personajes","Personajes"],["linea","Línea del tiempo"],["cifras","Cifras clave"],["glosario","Glosario"],["practica","Práctica"],["tarjetas","Tarjetas"],["ordenar","Ordenar"],["simulador","Simulacro"],["capitales","Capitales"],["errores","Mis errores"],["imprimir","Imprimir"]];
+const nav=document.getElementById("nav");
+nav.innerHTML=VIEWS.map(([k,t])=>`<button role="tab" data-v="${k}" aria-selected="false">${t}</button>`).join("");
+function show(v){if(!VIEWS.some(x=>x[0]===v))v="inicio";for(const b of nav.children)b.setAttribute("aria-selected",b.dataset.v===v);for(const [k] of VIEWS)document.getElementById("v-"+k).classList.toggle("on",k===v);
+if(v==="inicio")renderHome();if(v==="errores")renderErr();if(v==="tarjetas")nextCard();if(v==="capitales")renderCapTable();if(v==="simulador"&&!sim)simIntro();if(v==="practica"&&!cur)nextQ();if(v==="personajes")renderPers();if(v==="linea")renderLinea();if(v==="cifras")renderCif();if(v==="glosario")renderGlos();if(v==="ordenar"&&!ord)ordNew();if(v==="imprimir"){buildPrint();document.getElementById("pview").innerHTML=document.getElementById("printzone").innerHTML}}
+nav.addEventListener("click",e=>{const b=e.target.closest("button");if(b){location.hash=b.dataset.v}});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* Inicio */
+const PLAN=[["Semana 1","Mesoamérica y Conquista y Virreinato: leer fichas, practicar hasta 80 % en cada módulo; capitales de Aguascalientes a Guerrero."],["Semana 2","Independencia y Siglo XIX; capitales de Hidalgo a Zacatecas. Tarjetas 10 min diarios."],["Semana 3","Porfiriato y Revolución, Siglo XX y actualidad. Primer simulacro al final de la semana (diagnóstico)."],["Semana 4","Civismo y gobierno; Geografía y población. Repaso de «Mis errores» cada dos días."],["Semana 5","Tradiciones, Gastronomía, Arte y letras. Dos simulacros. Leer la prensa nacional 10 min diarios."],["Semana 6","Solo repaso: «Mis errores», tarjetas en cajas 1–2 y un simulacro diario. Meta: 9/10 en tres simulacros seguidos."]];
+function renderHome(){
+const p=Q.reduce((s,q)=>s+mast(q),0)/Q.length,P=pPass(p),P2=1-(1-P)**2;
+document.getElementById("pbig").textContent=pct(P);
+document.getElementById("pgauge").style.width=(100*P).toFixed(1)+"%";
+const seen=Q.filter(q=>S.st[q.id]&&S.st[q.id].n).length;
+const recent=S.log.slice(-50),racc=recent.length?recent.reduce((a,b)=>a+b,0)/recent.length:null;
+document.getElementById("pdesc").innerHTML=`Con dos intentos: <b>${pct(P2)}</b>. Preguntas vistas: ${seen} de ${Q.length}.`+(racc!==null?` Aciertos en sus últimas ${recent.length} respuestas: ${pct(racc)}.`:" Empiece por las fichas y la práctica para que la estimación sea útil.");
+document.getElementById("pform").innerHTML=`Modelo: el examen extrae 10 preguntas del banco. Con un dominio medio <b>p = ${p.toFixed(3)}</b> y X ~ B(10, p):<br>P(aprobar) = P(X ≥ 8) = Σ<sub>k=8</sub><sup>10</sup> C(10,k)·p<sup>k</sup>(1−p)<sup>10−k</sup> = <b>${P.toFixed(3)}</b>`;
+const ids=[...MODS.map(m=>m.id),"pers","cap"];
+document.getElementById("bars").innerHTML=ids.map(id=>{const qs=Q.filter(q=>q.m===id),v=qs.reduce((s,q)=>s+mast(q),0)/qs.length;return `<div class="bar"><span>${esc(MODN[id])}</span><span class="t"><i style="width:${(100*v).toFixed(0)}%"></i></span><b>${(100*v).toFixed(0)} %</b></div>`}).join("");
+document.getElementById("plan").innerHTML=PLAN.map(([w,t],i)=>`<label><input type="checkbox" data-i="${i}" ${S.plan[i]?"checked":""}><span><b>${w}.</b> ${t}</span></label>`).join("");
+}
+document.getElementById("plan").addEventListener("change",e=>{S.plan[e.target.dataset.i]=e.target.checked;save()});
+let armed=false;
+document.getElementById("reset").addEventListener("click",()=>{const m=document.getElementById("resetmsg");if(!armed){armed=true;m.textContent="Pulse de nuevo para confirmar.";setTimeout(()=>{armed=false;m.textContent=""},4000);return}S={st:{},log:[],sims:[],plan:{}};save();armed=false;m.textContent="Avance borrado.";renderHome()});
+
+/* Fichas */
+document.getElementById("modgrid").innerHTML=MODS.map(m=>{const n=RAW[m.id].length;return `<button class="card mod" data-m="${m.id}">${ic(MODICON[m.id],"big-ic")}<span class="pill">${esc(m.eje)}</span><h3 style="margin-top:8px">${esc(m.t)}</h3><span class="small mut">${n} preguntas</span></button>`}).join("");
+document.getElementById("modgrid").addEventListener("click",e=>{const b=e.target.closest(".mod");if(!b)return;const m=MODS.find(x=>x.id===b.dataset.m);
+const fb=document.getElementById("fichabox");
+fb.innerHTML=`<div class="card ficha"><span class="pill">${esc(m.eje)}</span><h2 style="margin-top:8px">${esc(m.t)}</h2><div class="row" style="gap:14px;align-items:flex-start">${ic(MODICON[m.id],"big-ic")}<div style="flex:1">${m.f}</div></div><div class="links"><h3>Para profundizar</h3><ul>${[...(LINKS[m.id]||[]),SRELINK].map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul><p class="small mut">Los enlaces requieren conexión a internet.</p></div><div class="row" style="margin-top:16px"><button class="b" id="goprac">Practicar este módulo</button>${MODPER[m.id]?`<button class="b alt" id="golinea">Ver en la línea del tiempo</button>`:""}</div></div>`;
+document.getElementById("goprac").onclick=()=>{psel.value=m.id;cur=null;sess=[0,0];location.hash="practica";nextQ()};
+const gl=document.getElementById("golinea");if(gl)gl.onclick=()=>{location.hash="linea";setTimeout(()=>{const t=document.getElementById("per-"+MODPER[m.id][0]);if(t)t.scrollIntoView()},60)};
+fb.scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* Práctica */
+const OPTS=`<option value="all">Todos los módulos</option><option value="weak">Mis puntos débiles</option>`+MODS.map(m=>`<option value="${m.id}">${esc(m.t)}</option>`).join("")+`<option value="pers">Personajes</option><option value="cap">Capitales</option>`;
+const psel=document.getElementById("pmod"),tsel=document.getElementById("tmod");
+psel.innerHTML=OPTS;tsel.innerHTML=OPTS;
+let cur=null,sess=[0,0],drillIds=null;
+function pool(v){if(v==="drill"&&drillIds)return Q.filter(q=>drillIds.includes(q.id));if(v==="all"||v==="weak")return Q;return Q.filter(q=>q.m===v)}
+function pickW(arr){const w=arr.map(q=>1.05-mast(q));let t=w.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<arr.length;i++){t-=w[i];if(t<=0)return arr[i]}return arr[arr.length-1]}
+function nextQ(){const v=psel.value,P=pool(v).filter(q=>!cur||q.id!==cur.q.id||pool(v).length===1);if(!P.length)return;
+const q=(v==="weak"||v==="drill")?pickW(P):(Math.random()<.6?pickW(P):P[Math.floor(Math.random()*P.length)]);
+cur={q,o:optsOf(q),done:false};drawQ()}
+function drawQ(){const {q,o}=cur;document.getElementById("pscore").textContent=sess[0]+" / "+sess[1];
+document.getElementById("pbox").innerHTML=`<span class="pill">${esc(MODN[q.m])}</span><p class="q">${esc(q.q)}</p><div class="opts">${o.map((t,i)=>`<button class="opt" data-i="${i}">${esc(t)}</button>`).join("")}</div><div id="pfb"></div>`}
+document.getElementById("pbox").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&cur&&!cur.done){cur.done=true;const ok=cur.o[b.dataset.i]===cur.q.a;record(cur.q,ok);sess[1]++;if(ok)sess[0]++;
+for(const x of document.querySelectorAll("#pbox .opt")){x.disabled=true;if(cur.o[x.dataset.i]===cur.q.a)x.classList.add("ok")}if(!ok)b.classList.add("ko");
+document.getElementById("pscore").textContent=sess[0]+" / "+sess[1];
+document.getElementById("pfb").innerHTML=`<div class="exp"><b>${ok?"Correcto.":"Respuesta correcta: "+esc(cur.q.a)+"."}</b> ${esc(cur.q.e)}</div>${extraHTML(cur.q,!ok)}<div class="row" style="margin-top:14px"><button class="b" id="pnext">Siguiente</button></div>`;
+document.getElementById("pnext").focus()}
+if(e.target.id==="pnext")nextQ()});
+psel.addEventListener("change",()=>{if(psel.value!=="drill")drillIds=null;sess=[0,0];cur=null;nextQ()});
+
+/* Tarjetas */
+let card=null;
+function nextCard(){let P=pool(tsel.value);if(!P.length)return;const mb=Math.min(...P.map(q=>st(q.id).b));let C=P.filter(q=>st(q.id).b===mb&&(!card||q.id!==card.id));if(!C.length)C=P;card=C[Math.floor(Math.random()*C.length)];
+document.getElementById("tbox").innerHTML=`<span class="pill">${esc(MODN[card.m])} · caja ${st(card.id).b}</span><p class="q">${esc(card.q)}</p><div id="tback"><button class="b" id="tshow">Mostrar respuesta</button></div>`;drawBoxes()}
+function drawBoxes(){const P=pool(tsel.value),n=[0,0,0,0,0];for(const q of P)n[st(q.id).b-1]++;document.getElementById("boxes").innerHTML=n.map((c,i)=>`<div class="bar"><span>Caja ${i+1}</span><span class="t"><i style="width:${(100*c/P.length).toFixed(0)}%"></i></span><b>${c}</b></div>`).join("")}
+document.getElementById("tbox").addEventListener("click",e=>{if(e.target.id==="tshow"){document.getElementById("tback").innerHTML=`<div class="exp"><b>${esc(card.a)}</b><br>${esc(card.e)}</div>${extraHTML(card,true)}<div class="row" style="margin-top:14px"><button class="b" id="tyes">Lo sabía</button><button class="b alt" id="tno">No lo sabía</button></div>`;document.getElementById("tyes").focus()}
+if(e.target.id==="tyes"||e.target.id==="tno"){record(card,e.target.id==="tyes");nextCard()}});
+tsel.addEventListener("change",()=>{card=null;nextCard()});
+
+/* Simulacro */
+let sim=null,tick=null;
+function simIntro(){document.getElementById("sbox").innerHTML=`<p>10 preguntas al azar de todo el banco, <b>10 minutos</b>, sin retroalimentación hasta el final. Se aprueba con <b>8 aciertos</b>, como en la SRE.</p><button class="b" id="sgo">Comenzar simulacro</button>`;drawHist()}
+function drawHist(){const H=S.sims.slice(-12).reverse();document.getElementById("shist").innerHTML=H.length?H.map(s=>`<div class="review"><b style="color:${s.k>=8?"var(--ok)":"var(--bad)"}">${s.k}/10</b> · ${esc(s.d)} · ${Math.floor(s.t/60)} min ${s.t%60} s</div>`).join(""):"Todavía no hay simulacros."}
+function simStart(){const qs=shuf(Q).slice(0,10);sim={qs:qs.map(q=>({q,o:optsOf(q),a:null})),i:0,t0:Date.now()};clearInterval(tick);tick=setInterval(simTick,500);simDraw()}
+function simTick(){if(!sim)return;const left=600-Math.floor((Date.now()-sim.t0)/1000);const el=document.getElementById("stime");if(el)el.textContent=Math.max(0,Math.floor(left/60))+":"+String(Math.max(0,left%60)).padStart(2,"0");if(left<=0)simEnd()}
+function simDraw(){const it=sim.qs[sim.i];document.getElementById("sbox").innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">Pregunta ${sim.i+1} de 10</span><span class="timer" id="stime">10:00</span></div><p class="q">${esc(it.q.q)}</p><div class="opts">${it.o.map((t,j)=>`<button class="opt${it.a===j?" pick":""}" data-j="${j}">${esc(t)}</button>`).join("")}</div><div class="row" style="margin-top:16px;justify-content:space-between"><button class="b alt" id="sprev" ${sim.i?"":"disabled"}>Anterior</button>${sim.i<9?`<button class="b" id="snext">Siguiente</button>`:`<button class="b" id="send">Entregar examen</button>`}</div>`;simTick()}
+function simEnd(){if(!sim)return;clearInterval(tick);const t=Math.min(600,Math.round((Date.now()-sim.t0)/1000));let k=0;
+for(const it of sim.qs){const ok=it.a!==null&&it.o[it.a]===it.q.a;if(ok)k++;record(it.q,ok)}
+S.sims.push({k,t,d:new Date().toLocaleDateString("es-MX",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})});save();
+const pass=k>=8;
+document.getElementById("sbox").innerHTML=`<div class="row" style="justify-content:space-between"><div><div class="big" style="color:${pass?"var(--ok)":"var(--bad)"}">${k}/10</div><p class="mut">Tiempo: ${Math.floor(t/60)} min ${t%60} s</p></div><span class="stamp" style="color:${pass?"var(--ok)":"var(--bad)"}">${pass?"Aprobado":"No aprobado"}</span></div>`+
+sim.qs.map((it,j)=>{const ok=it.a!==null&&it.o[it.a]===it.q.a;return `<div class="review"><b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✓":"✗"}</b> ${j+1}. ${esc(it.q.q)}<br><span class="small">${ok?"":"Su respuesta: "+esc(it.a===null?"(sin respuesta)":it.o[it.a])+" · "}Correcta: <b>${esc(it.q.a)}</b>. ${esc(it.q.e)}</span>${ok?"":extraHTML(it.q,true)}</div>`}).join("")+
+`<div class="row" style="margin-top:16px"><button class="b" id="sgo">Nuevo simulacro</button></div>`;sim=null;drawHist()}
+document.getElementById("sbox").addEventListener("click",e=>{const id=e.target.id;
+if(id==="sgo")return simStart();if(!sim)return;
+const o=e.target.closest(".opt");if(o){sim.qs[sim.i].a=+o.dataset.j;simDraw();return}
+if(id==="snext"){sim.i++;simDraw()}if(id==="sprev"){sim.i--;simDraw()}if(id==="send")simEnd()});
+
+/* Capitales */
+let ccur=null;
+function capQ(){const C=Q.filter(q=>q.m==="cap");const q=pickW(C.filter(x=>!ccur||x.id!==ccur.q.id));ccur={q,o:optsOf(q),done:false};
+const m=C.filter(x=>mast(x)>=.75).length;document.getElementById("cscore").textContent=m+" de 31 dominadas";
+document.getElementById("cbox").innerHTML=`<p class="q">${esc(q.q)}</p><div class="opts">${ccur.o.map((t,i)=>`<button class="opt" data-i="${i}">${esc(t)}</button>`).join("")}</div><div id="cfb"></div>`}
+document.getElementById("cbox").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!ccur.done){ccur.done=true;const ok=ccur.o[b.dataset.i]===ccur.q.a;record(ccur.q,ok);for(const x of document.querySelectorAll("#cbox .opt")){x.disabled=true;if(ccur.o[x.dataset.i]===ccur.q.a)x.classList.add("ok")}if(!ok)b.classList.add("ko");
+document.getElementById("cfb").innerHTML=`<div class="row" style="margin-top:14px"><button class="b" id="cnext">Siguiente</button></div>`;document.getElementById("cnext").focus()}
+if(e.target.id==="cnext")capQ()});
+function renderCapTable(){if(!ccur)capQ();document.getElementById("ctab").innerHTML=`<tr><th style="text-align:left">Estado</th><th style="text-align:left">Capital</th></tr>`+CAPS.map(([e,c])=>`<tr><td style="padding:4px 8px 4px 0;border-top:1px solid var(--line)">${esc(e)}</td><td style="padding:4px 0;border-top:1px solid var(--line)">${esc(c)}</td></tr>`).join("")}
+
+/* Errores */
+const errs=()=>Q.filter(q=>{const r=S.st[q.id];return r&&r.n&&(r.l===0||r.c/r.n<.75)});
+function renderErr(){const E=errs();document.getElementById("drill").disabled=!E.length;
+document.getElementById("elist").innerHTML=E.length?E.map(q=>{const r=S.st[q.id];return `<div class="review"><span class="pill">${esc(MODN[q.m])}</span> ${esc(q.q)}<br><span class="small">Respuesta: <b>${esc(q.a)}</b> · aciertos ${r.c}/${r.n}</span></div>`}).join(""):`<p class="mut">No hay errores registrados por ahora.</p>`}
+document.getElementById("drill").addEventListener("click",()=>{drillIds=errs().map(q=>q.id);if(!drillIds.length)return;
+if(![...psel.options].some(o=>o.value==="drill"))psel.insertAdjacentHTML("beforeend",`<option value="drill">Mis errores</option>`);psel.value="drill";sess=[0,0];cur=null;location.hash="practica";nextQ()});
+
+/* v1.1 */
+/* ===== v1.1: datos de estudio ===== */
+MODN.pers="Personajes";
+
+const LINKS={
+meso:[["Nueva historia mínima de México (El Colegio de México, libro gratuito)","https://libros.colmex.mx/"],["Museo Nacional de Antropología","https://www.mna.inah.gob.mx/"]],
+colonia:[["Nueva historia mínima de México (El Colegio de México)","https://libros.colmex.mx/"],["Instituto Nacional de Antropología e Historia","https://www.inah.gob.mx/"]],
+indep:[["Nueva historia mínima de México (El Colegio de México)","https://libros.colmex.mx/"]],
+xix:[["Nueva historia mínima de México (El Colegio de México)","https://libros.colmex.mx/"]],
+rev:[["Nueva historia mínima de México (El Colegio de México)","https://libros.colmex.mx/"],["Constitución Política vigente (Cámara de Diputados, PDF)","https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"]],
+xx:[["Nueva historia mínima de México (El Colegio de México)","https://libros.colmex.mx/"]],
+civ:[["Constitución Política vigente (PDF)","https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"],["Leyes federales vigentes, incluida la de símbolos patrios","https://www.diputados.gob.mx/LeyesBiblio/index.htm"],["Instituto Nacional Electoral","https://www.ine.mx/"]],
+geo:[["Cuéntame de México (INEGI)","https://cuentame.inegi.org.mx/"]],
+trad:[["Instituto Nacional de Lenguas Indígenas (INALI)","https://www.inali.gob.mx/"],["Patrimonio cultural inmaterial (UNESCO)","https://ich.unesco.org/es/"]],
+gastro:[["Patrimonio cultural inmaterial (UNESCO)","https://ich.unesco.org/es/"]],
+arte:[["Premios Nobel (sitio oficial)","https://www.nobelprize.org/"],["Instituto Nacional de Bellas Artes y Literatura","https://inba.gob.mx/"]]
+};
+const SRELINK=["Bibliografía oficial de la SRE para el examen","https://portales.sre.gob.mx/tramites-dgaj/naturalizacion/guia-de-estudios"];
+
+/* Glosario: [término, pronunciación aproximada, categoría, significado, ícono, módulo] */
+const GLOS=[
+["Tenochtitlan","te-noch-TI-tlan","Náhuatl","«Lugar del nopal de tunas sobre la piedra» (tetl, piedra; nochtli, tuna). Capital mexica, fundada en 1325.","nopal","meso"],
+["Teotihuacan","te-o-ti-hua-KÁN","Náhuatl","«Lugar donde se hacen los dioses»: nombre que le dieron los mexicas siglos después de su abandono.","pyr","meso"],
+["Popocatépetl","po-po-ka-TÉ-petl","Náhuatl","«Cerro que humea» (popoca, humear; tepetl, cerro). Volcán activo entre Puebla, Morelos y el Estado de México.","volc","geo"],
+["Iztaccíhuatl","is-tak-SÍ-huatl","Náhuatl","«Mujer blanca» (iztac, blanco; cihuatl, mujer). Su silueta nevada recuerda a una mujer recostada.","volc","geo"],
+["Citlaltépetl","sit-lal-TÉ-petl","Náhuatl","«Cerro de la estrella»: nombre náhuatl del Pico de Orizaba, la cumbre más alta de México.","estrella","geo"],
+["Quetzalcóatl","ket-sal-KÓ-atl","Náhuatl","«Serpiente emplumada» (quetzalli, pluma preciosa; cóatl, serpiente).","serp","meso"],
+["Huitzilopochtli","huit-si-lo-POCH-tli","Náhuatl","«Colibrí zurdo» o «colibrí del sur» (huitzilin, colibrí). Dios mexica de la guerra y el sol.","colib","meso"],
+["Coatlicue","ko-at-LI-kue","Náhuatl","«La de la falda de serpientes»: diosa madre de Huitzilopochtli.","serp","meso"],
+["Tláloc","TLA-lok","Náhuatl","Dios de la lluvia, venerado en el Templo Mayor junto a Huitzilopochtli.","gota","meso"],
+["Mictlán","MIK-tlan","Náhuatl","«Lugar de los muertos»: el inframundo mexica.","calav","meso"],
+["tlatoani","tla-to-A-ni","Náhuatl","«El que habla»: gobernante de una ciudad-Estado nahua. El de Tenochtitlan era el huey tlatoani («gran orador»).","corona","meso"],
+["altépetl","al-TÉ-petl","Náhuatl","«Agua-cerro» (atl, agua; tepetl, cerro): la ciudad-Estado nahua, con su territorio y su gobierno.","pyr","meso"],
+["calpulli","kal-PU-li","Náhuatl","«Casa grande»: barrio formado por familias emparentadas, con tierras comunes.","grupo","meso"],
+["pipiltin","pi-PIL-tin","Náhuatl","Los nobles (plural de pilli). En náhuatl, -tin y -meh forman plurales.","corona","meso"],
+["macehualtin","ma-se-HUAL-tin","Náhuatl","La gente común: campesinos y artesanos (plural de macehualli).","grupo","meso"],
+["pochteca","poch-TE-ka","Náhuatl","Comerciantes de larga distancia, que también servían como informantes.","mundo","meso"],
+["tianguis","TIAN-gis","Náhuatl","Mercado (de tianquiztli). La palabra se usa todavía en todo México.","grupo","trad"],
+["chinampa","chi-NAM-pa","Náhuatl","Islote artificial de cultivo sobre el lago (de chinamitl, cerca de cañas). Siguen en uso en Xochimilco.","chin","meso"],
+["tonalpohualli","to-nal-po-HUA-li","Náhuatl","«Cuenta de los días»: calendario ritual de 260 días (20 signos × 13 números).","cal","meso"],
+["xiuhpohualli","shiu-po-HUA-li","Náhuatl","«Cuenta de los años»: calendario solar de 365 días (18 meses de 20 días + 5).","cal","meso"],
+["Nezahualcóyotl","ne-sa-hual-KÓ-yotl","Náhuatl","«Coyote que ayuna»: tlatoani y poeta de Texcoco (siglo XV).","pluma","meso"],
+["Moctezuma","mok-te-SU-ma","Náhuatl","Motecuhzoma, «señor que se muestra enojado». Moctezuma Xocoyotzin recibió a Cortés en 1519.","corona","colonia"],
+["Cuauhtémoc","kuau-TÉ-mok","Náhuatl","«Águila que desciende»: último tlatoani mexica (1521).","ave","colonia"],
+["Malintzin","ma-LIN-tsin","Náhuatl","De Malinalli más -tzin, sufijo de respeto. Los españoles la llamaron doña Marina; de ahí «Malinche».","voz","colonia"],
+["Chapultepec","cha-pul-te-PEK","Náhuatl","«En el cerro del chapulín». Allí está el castillo que defendieron los Niños Héroes en 1847.","castillo","xix"],
+["Xochimilco","so-chi-MIL-ko","Náhuatl","«En la sementera de flores» (xóchitl, flor; milli, campo cultivado).","chin","geo"],
+["Coyoacán","ko-yo-a-KÁN","Náhuatl","«Lugar de coyotes». Barrio de la Casa Azul de Frida Kahlo.","mapa","arte"],
+["Michoacán","mi-cho-a-KÁN","Náhuatl","«Lugar de pescadores» (michin, pez).","pez","geo"],
+["cempasúchil","sem-pa-SU-chil","Náhuatl","«Veinte flores» (cempohualli, veinte; xóchitl, flor): la flor naranja del Día de Muertos.","flor","trad"],
+["nixtamal","nish-ta-MAL","Náhuatl","De nextli (ceniza, cal) y tamalli (masa): maíz cocido con cal, base de la tortilla.","maiz","gastro"],
+["tamal","ta-MAL","Náhuatl","De tamalli: masa de maíz rellena, envuelta en hoja y cocida al vapor.","maiz","gastro"],
+["mezcal","mes-KAL","Náhuatl","De mexcalli, «maguey cocido» (metl, maguey).","agave","gastro"],
+["molcajete","mol-ka-HE-te","Náhuatl","De molcaxitl: mortero de piedra volcánica para preparar salsas.","chile","gastro"],
+["comal","ko-MAL","Náhuatl","De comalli: disco de barro o metal para cocer tortillas.","maiz","gastro"],
+["chile","CHI-le","Náhuatl","De chilli. También vienen del náhuatl tomate (tomatl), aguacate (ahuacatl) y chapulín (chapolin).","chile","gastro"],
+["huipil","hui-PIL","Náhuatl","De huipilli: blusa tradicional de las mujeres indígenas.","flor","trad"],
+["Chichén Itzá","chi-CHÉN it-SÁ","Maya","«Boca del pozo de los itzáes»: la ciudad se construyó junto a un gran cenote.","pyr","meso"],
+["cenote","se-NO-te","Maya","Del maya dz'onot: pozo natural de agua en la península de Yucatán.","gota","geo"],
+["criollo","","Historia","Hijo de españoles nacido en América. Los criollos encabezaron la Independencia.","grupo","colonia"],
+["mestizo","","Historia","Persona con ascendencia indígena y española.","grupo","colonia"],
+["peninsular","","Historia","Español nacido en la península ibérica; ocupaba los cargos altos del Virreinato.","barco","colonia"],
+["virrey","","Historia","Representante del rey de España en la Nueva España. El primero fue Antonio de Mendoza (1535).","corona","colonia"],
+["encomienda","","Historia","Grupo de indígenas «encomendados» a un español, que cobraba su tributo y debía evangelizarlos.","grupo","colonia"],
+["insurgente","","Historia","Combatiente por la Independencia; sus enemigos eran los realistas, fieles a la Corona.","espada","indep"],
+["Trigarante","","Historia","«De las tres garantías» del Plan de Iguala: religión, independencia y unión.","bandera","indep"],
+["Reforma","","Historia","Leyes liberales de 1855–1863 que separaron la Iglesia del Estado, y la guerra que provocaron (1858–1861).","perg","xix"],
+["Porfiriato","","Historia","Periodo de gobierno de Porfirio Díaz (1876–1911).","tren","rev"],
+["ejido","","Historia","Tierra de propiedad social entregada a comunidades campesinas a partir del artículo 27 de 1917.","maiz","rev"],
+["cristero","","Historia","Católico levantado en armas contra el gobierno en la Guerra Cristera (1926–1929).","iglesia","xx"],
+["sexenio","","Civismo","Periodo de 6 años de la presidencia, sin reelección.","reloj","civ"],
+["plurinominal","","Civismo","Legislador electo por lista, según el porcentaje de votos de su partido (200 diputados y 32 senadores).","urna","civ"],
+["entidad federativa","","Civismo","Cada uno de los 31 estados y la Ciudad de México: 32 en total.","mapa","civ"],
+["Congreso de la Unión","","Civismo","El Poder Legislativo federal: Cámara de Diputados (500) y Senado (128).","colum","civ"]
+];
+
+/* Personajes: [nombre, fechas, módulo, rol, dato, ícono, grupos] */
+const PERS=[
+["Nezahualcóyotl","1402–1472","meso","Tlatoani y poeta de Texcoco","Impulsó la Triple Alianza con Tenochtitlan y Tlacopan (1428).","pluma",["letras"]],
+["Moctezuma Xocoyotzin","c. 1466–1520","meso","Huey tlatoani mexica que recibió a Hernán Cortés","Murió en 1520, durante la ocupación española de Tenochtitlan.","corona",[]],
+["Cuitláhuac","†1520","meso","Tlatoani que expulsó a los españoles de Tenochtitlan en la Noche Triste","Murió de viruela a los pocos meses.","espada",[]],
+["Cuauhtémoc","c. 1500–1525","meso","Último tlatoani mexica, defensor de Tenochtitlan en 1521","Su nombre significa «águila que desciende».","ave",[]],
+["Malintzin (la Malinche)","c. 1500–c. 1529","colonia","Intérprete y consejera de Hernán Cortés","Hablaba náhuatl y maya; los españoles la llamaron doña Marina.","voz",["mujeres"]],
+["Hernán Cortés","1485–1547","colonia","Conquistador que llegó en 1519 y tomó Tenochtitlan en 1521","Fundó la Villa Rica de la Vera Cruz.","barco",[]],
+["Antonio de Mendoza","c. 1490–1552","colonia","Primer virrey de la Nueva España (1535)","En su gobierno llegó la primera imprenta de América (1539).","corona",[]],
+["Bartolomé de las Casas","1484–1566","colonia","Fraile dominico defensor de los indígenas","Autor de la «Brevísima relación de la destrucción de las Indias».","pluma",[]],
+["Bernardino de Sahagún","c. 1499–1590","colonia","Franciscano autor de la «Historia general de las cosas de la Nueva España»","La obra, en náhuatl y español, se conoce como Códice Florentino.","libro",["letras"]],
+["Juan Diego Cuauhtlatoatzin","1474–1548","colonia","Indígena a quien, según la tradición, se apareció la Virgen de Guadalupe (1531)","Fue canonizado en 2002.","iglesia",[]],
+["Sor Juana Inés de la Cruz","1648 o 1651–1695","colonia","Monja y escritora llamada «la Décima Musa»","Autora de «Hombres necios que acusáis» y «Primero sueño».","libro",["mujeres","letras"]],
+["Miguel Hidalgo y Costilla","1753–1811","indep","Cura de Dolores que inició la Independencia (16 de septiembre de 1810)","Llamado «Padre de la Patria»; fusilado en Chihuahua en 1811.","campana",[]],
+["Josefa Ortiz de Domínguez","1768–1829","indep","«La Corregidora», conspiradora de Querétaro","Avisó a los insurgentes de que la conspiración había sido descubierta.","voz",["mujeres"]],
+["Ignacio Allende","1769–1811","indep","Capitán criollo, jefe militar de los primeros insurgentes","Fusilado en Chihuahua en 1811, con Aldama y Jiménez.","espada",[]],
+["El Pípila","1782–1863","indep","Minero que, según la tradición, incendió la puerta de la Alhóndiga de Granaditas","Su nombre era Juan José de los Reyes Martínez; su monumento domina Guanajuato.","castillo",[]],
+["José María Morelos y Pavón","1765–1815","indep","Cura y estratega, autor de los «Sentimientos de la Nación»","Se llamó a sí mismo «Siervo de la Nación»; fusilado en 1815.","perg",[]],
+["Leona Vicario","1789–1842","indep","Insurgente que financió e informó a la causa","Declarada Benemérita de la Patria.","pluma",["mujeres"]],
+["Vicente Guerrero","1782–1831","indep","Jefe insurgente del sur que firmó el Abrazo de Acatempan","Como presidente decretó la abolición de la esclavitud (1829).","espada",["presidentes"]],
+["Agustín de Iturbide","1783–1824","indep","Militar que consumó la Independencia con el Plan de Iguala","Fue emperador de 1822 a 1823.","corona",["planes"]],
+["Guadalupe Victoria","1786–1843","indep","Primer presidente de México (1824–1829)","Su nombre de nacimiento era José Miguel Ramón Adaucto Fernández y Félix.","colum",["presidentes"]],
+["Antonio López de Santa Anna","1794–1876","xix","Militar que ocupó la presidencia en once ocasiones","Encabezaba el gobierno cuando se perdió Texas (1836) y durante la guerra con EUA.","espada",["presidentes"]],
+["Los Niños Héroes","1847","xix","Seis cadetes del Colegio Militar muertos en la defensa de Chapultepec","Juan de la Barrera, Juan Escutia, Agustín Melgar, Fernando Montes de Oca, Vicente Suárez y Francisco Márquez.","castillo",[]],
+["Benito Juárez","1806–1872","xix","Presidente zapoteco que encabezó la Reforma y la lucha contra el Segundo Imperio","«El respeto al derecho ajeno es la paz»; nació en Guelatao, Oaxaca.","perg",["presidentes"]],
+["Ignacio Zaragoza","1829–1862","xix","General vencedor de la Batalla de Puebla (5 de mayo de 1862)","Nació en Bahía del Espíritu Santo, Texas, cuando era territorio mexicano.","espada",[]],
+["Maximiliano de Habsburgo","1832–1867","xix","Emperador del Segundo Imperio Mexicano (1864–1867)","Fusilado en el Cerro de las Campanas, Querétaro.","corona",[]],
+["Francisco González Bocanegra","1824–1861","civ","Autor de la letra del Himno Nacional","El Himno se estrenó el 15 de septiembre de 1854.","pluma",["letras"]],
+["Jaime Nunó","1824–1908","civ","Compositor catalán de la música del Himno Nacional","Ganó el concurso convocado en 1854.","nota",[]],
+["Porfirio Díaz","1830–1915","rev","Presidente que gobernó de 1876 a 1911 (Porfiriato)","Llegó al poder con el Plan de Tuxtepec; murió exiliado en París.","tren",["planes","presidentes"]],
+["Francisco I. Madero","1873–1913","rev","Iniciador de la Revolución con el Plan de San Luis","Lema: «Sufragio efectivo, no reelección»; asesinado en la Decena Trágica.","urna",["planes","presidentes"]],
+["Emiliano Zapata","1879–1919","rev","Caudillo del sur, autor del Plan de Ayala","Lema: «Tierra y libertad»; asesinado en Chinameca, Morelos.","maiz",["planes"]],
+["Francisco Villa","1878–1923","rev","Jefe de la División del Norte","Su nombre de nacimiento era Doroteo Arango.","espada",[]],
+["Venustiano Carranza","1859–1920","rev","Jefe constitucionalista (Plan de Guadalupe) que convocó al Congreso Constituyente de 1917","Fue presidente de 1917 a 1920.","perg",["planes","presidentes"]],
+["Victoriano Huerta","1850–1916","rev","General que dio el golpe de la Decena Trágica (1913)","Ocupó la presidencia hasta 1914.","espada",[]],
+["Carmen Serdán","1875–1948","rev","Revolucionaria maderista de Puebla","Resistió en su casa el ataque federal del 18 de noviembre de 1910.","pluma",["mujeres"]],
+["Álvaro Obregón","1880–1928","rev","Presidente (1920–1924) en cuyo gobierno se fundó la SEP","Fue asesinado en 1928, siendo presidente electo.","colum",["presidentes"]],
+["José Vasconcelos","1882–1959","rev","Primer titular de la Secretaría de Educación Pública (1921)","Impulsó el muralismo y las campañas de alfabetización.","libro",["letras"]],
+["Plutarco Elías Calles","1877–1945","xx","Presidente (1924–1928) y «Jefe Máximo» que fundó el PNR en 1929","Su gobierno enfrentó la Guerra Cristera.","colum",["presidentes"]],
+["Lázaro Cárdenas","1895–1970","xx","Presidente que decretó la expropiación petrolera (1938)","También impulsó la reforma agraria y dio asilo a republicanos españoles.","torre",["presidentes"]],
+["Vicente Fox","n. 1942","xx","Primer presidente de un partido distinto al PRI en 71 años (2000)","Fue candidato del PAN.","urna",["presidentes"]],
+["Claudia Sheinbaum","n. 1962","xx","Primera presidenta de México (desde 2024)","Científica de formación; antes fue jefa de Gobierno de la Ciudad de México.","urna",["mujeres","presidentes"]],
+["Diego Rivera","1886–1957","arte","Muralista de Palacio Nacional y de la SEP","Llamó «Catrina» a la calavera de Posada; esposo de Frida Kahlo.","pincel",["muralistas"]],
+["José Clemente Orozco","1883–1949","arte","Muralista del Hospicio Cabañas de Guadalajara","Perdió la mano izquierda en un accidente de juventud.","pincel",["muralistas"]],
+["David Alfaro Siqueiros","1896–1974","arte","Muralista del Polyforum Cultural Siqueiros","Experimentó con pinturas industriales y pistolas de aire.","pincel",["muralistas"]],
+["Frida Kahlo","1907–1954","arte","Pintora de autorretratos cuya Casa Azul está en Coyoacán","Pintó buena parte de su obra tras un grave accidente en 1925.","pincel",["mujeres"]],
+["José Guadalupe Posada","1852–1913","arte","Grabador creador de «La Calavera Garbancera», la futura Catrina","Nació en Aguascalientes.","calav",[]],
+["Rufino Tamayo","1899–1991","arte","Pintor oaxaqueño de color intenso","Tiene un museo de arte contemporáneo en el bosque de Chapultepec.","pincel",[]],
+["Octavio Paz","1914–1998","arte","Poeta y ensayista, Premio Nobel de Literatura 1990","Autor de «El laberinto de la soledad».","medalla",["nobel","letras"]],
+["Juan Rulfo","1917–1986","arte","Autor de «Pedro Páramo» y «El llano en llamas»","También fue fotógrafo.","libro",["letras"]],
+["Mariano Azuela","1873–1952","arte","Médico y autor de «Los de abajo», novela de la Revolución","La novela se publicó en 1915.","libro",["letras"]],
+["Rosario Castellanos","1925–1974","arte","Escritora chiapaneca de «Balún Canán»","Fue embajadora de México en Israel.","libro",["mujeres","letras"]],
+["Elena Poniatowska","n. 1932","arte","Periodista y autora de «La noche de Tlatelolco»","Recibió el Premio Cervantes en 2013.","libro",["mujeres","letras"]],
+["Mario Molina","1943–2020","arte","Químico, Premio Nobel de Química 1995","Advirtió del daño de los CFC a la capa de ozono.","ciencia",["nobel"]],
+["Alfonso García Robles","1911–1991","arte","Diplomático, Premio Nobel de la Paz 1982","Impulsó el Tratado de Tlatelolco contra las armas nucleares en América Latina.","medalla",["nobel"]],
+["Luis Barragán","1902–1988","arte","Arquitecto, Premio Pritzker 1980","Su casa-estudio en Tacubaya es Patrimonio Mundial.","colum",[]],
+["Mario Moreno «Cantinflas»","1911–1993","arte","Comediante de la Época de Oro del cine mexicano","Su manera de hablar dio origen al verbo «cantinflear».","camara",[]],
+["Pedro Infante","1917–1957","arte","Actor y cantante de la Época de Oro, ídolo de la ranchera","Murió en un accidente de avión en Mérida.","nota",[]],
+["María Félix","1914–2002","arte","Actriz de la Época de Oro apodada «La Doña»","Protagonizó «Doña Bárbara» (1943), de donde viene su apodo.","camara",["mujeres"]],
+["José Pablo Moncayo","1912–1958","arte","Compositor de «Huapango»","La obra se basa en sones de Veracruz.","nota",[]],
+["Guillermo González Camarena","1917–1965","arte","Inventor de un sistema de televisión a color","Lo patentó en 1940, a los 23 años.","ciencia",[]],
+["Pedro Linares","1906–1992","arte","Cartonero creador de los alebrijes","Contaba que los vio en un sueño durante una enfermedad.","mascara",[]]
+];
+const GRUPOS={todos:"Todos",mujeres:"Mujeres",planes:"Autores de planes",presidentes:"Presidentes",muralistas:"Muralistas",nobel:"Premios Nobel",letras:"Letras"};
+
+/* Periodos y eventos: [año para ordenar, etiqueta, hecho, ícono, fecha exacta 1/0] */
+const PER=[
+{n:"Preclásico",r:"c. 2500 a.C. – 200 d.C.",c:"#a0621a",f:"Nacen las aldeas agrícolas y la primera gran cultura: los olmecas.",i:"pyr",e:[[-1200,"c. 1200 a.C.","Auge olmeca en San Lorenzo: cabezas colosales","pyr",0],[-500,"c. 500 a.C.","Se funda Monte Albán, futura capital zapoteca","pyr",0],[100,"fin del periodo","Cuicuilco decae (el Xitle lo sepulta); Teotihuacan se vuelve el gran centro del Valle","volc",0]]},
+{n:"Clásico",r:"200 – 900",c:"#0f7b6c",f:"Grandes ciudades: Teotihuacan, Monte Albán y las ciudades mayas.",i:"pyr",e:[[300,"s. I–VI","Esplendor de Teotihuacan: pirámides del Sol y de la Luna","pyr",0],[615,"615","Pakal el Grande asume el poder en Palenque","pyr",0],[600,"c. 550–650","Teotihuacan es incendiada y abandonada","volc",0]]},
+{n:"Posclásico",r:"900 – 1521",c:"#6d4bb3",f:"Toltecas, mayas de Yucatán y, al final, el dominio mexica.",i:"nopal",e:[[950,"c. 950","Auge de Tula, capital tolteca (los atlantes)","pyr",0],[1000,"c. 1000","Esplendor de Chichén Itzá","pyr",0],[1325,"1325","Fundación de Tenochtitlan","nopal",1],[1428,"1428","Triple Alianza: Tenochtitlan, Texcoco y Tlacopan","grupo",1],[1492,"1492","Colón llega a América","barco",1]]},
+{n:"Conquista y Virreinato",r:"1519 – 1810",c:"#8f6a00",f:"La Nueva España: evangelización, plata y sociedad de castas.",i:"barco",e:[[1519,"1519","Hernán Cortés llega a Veracruz","barco",1],[1520,"1520","La Noche Triste","espada",1],[1521,"1521","Caída de Tenochtitlan (13 de agosto)","espada",1],[1531,"1531","Apariciones guadalupanas, según la tradición","iglesia",1],[1535,"1535","Llega el primer virrey, Antonio de Mendoza","corona",1],[1539,"1539","Primera imprenta de América","libro",1],[1551,"1551","Real y Pontificia Universidad de México","libro",1],[1565,"1565","Comienza la ruta del Galeón de Manila","barco",1],[1767,"1767","Expulsión de los jesuitas","iglesia",1]]},
+{n:"Independencia",r:"1810 – 1821",c:"#00613f",f:"Once años de guerra, de Dolores al Ejército Trigarante.",i:"campana",e:[[1808,"1808","Napoleón invade España: crisis de la Corona","corona",1],[1810,"1810","Grito de Dolores (16 de septiembre)","campana",1],[1811,"1811","Hidalgo es fusilado en Chihuahua","espada",1],[1813,"1813","Sentimientos de la Nación (Morelos)","perg",1],[1815,"1815","Morelos es fusilado","espada",1],[1821,"1821","Plan de Iguala y consumación (27 de septiembre)","bandera",1]]},
+{n:"Primeras décadas",r:"1821 – 1855",c:"#1f5fa8",f:"Inestabilidad, Santa Anna y la pérdida de la mitad del territorio.",i:"mapa",e:[[1822,"1822","Iturbide se proclama emperador","corona",1],[1824,"1824","Primera Constitución federal; presidente Guadalupe Victoria","perg",1],[1829,"1829","Vicente Guerrero decreta la abolición de la esclavitud","perg",1],[1836,"1836","Independencia de Texas","mapa",1],[1838,"1838","Guerra de los Pasteles contra Francia","espada",1],[1847,"1847","Niños Héroes en Chapultepec (13 de septiembre)","castillo",1],[1848,"1848","Tratado de Guadalupe Hidalgo","mapa",1],[1853,"1853","Venta de La Mesilla","mapa",1],[1854,"1854","Estreno del Himno Nacional","nota",1]]},
+{n:"Reforma e Intervención",r:"1855 – 1876",c:"#b0003a",f:"Juárez y los liberales: Estado laico y victoria sobre el Imperio.",i:"perg",e:[[1857,"1857","Constitución liberal (5 de febrero)","perg",1],[1858,"1858","Comienza la Guerra de Reforma","espada",1],[1859,"1859","Leyes de Reforma","perg",1],[1862,"1862","Batalla de Puebla (5 de mayo)","espada",1],[1864,"1864","Llega Maximiliano: Segundo Imperio","corona",1],[1867,"1867","Maximiliano es fusilado; República Restaurada","corona",1]]},
+{n:"Porfiriato",r:"1876 – 1911",c:"#5b6770",f:"«Orden y progreso»: ferrocarriles, inversión extranjera y desigualdad.",i:"tren",e:[[1876,"1876","Plan de Tuxtepec: Porfirio Díaz llega al poder","perg",1],[1906,"1906","Huelga de Cananea","grupo",1],[1907,"1907","Huelga de Río Blanco","grupo",1]]},
+{n:"Revolución",r:"1910 – 1920",c:"#c1121f",f:"Madero, Zapata, Villa y Carranza; nace la Constitución vigente.",i:"espada",e:[[1910,"1910","Inicio de la Revolución (20 de noviembre)","espada",1],[1911,"1911","Renuncia de Díaz; Plan de Ayala","perg",1],[1913,"1913","Decena Trágica","espada",1],[1914,"1914","Convención de Aguascalientes","grupo",1],[1917,"1917","Constitución vigente (5 de febrero)","perg",1],[1919,"1919","Asesinato de Zapata","espada",1]]},
+{n:"Estado posrevolucionario",r:"1920 – 1940",c:"#2f7d32",f:"Instituciones nuevas: SEP, partido oficial y nacionalización del petróleo.",i:"torre",e:[[1921,"1921","Se funda la SEP","libro",1],[1926,"1926","Comienza la Guerra Cristera","iglesia",1],[1929,"1929","Fundación del PNR; autonomía de la UNAM","urna",1],[1934,"1934","Inauguración del Palacio de Bellas Artes","colum",1],[1938,"1938","Expropiación petrolera (18 de marzo)","torre",1]]},
+{n:"México moderno",r:"1940 – 2000",c:"#4a5fb0",f:"Industrialización, crecimiento urbano y apertura económica.",i:"avion",e:[[1942,"1942","México entra a la Segunda Guerra Mundial","avion",1],[1943,"1943","Nace el volcán Paricutín","volc",1],[1953,"1953","Voto de la mujer a nivel federal","urna",1],[1968,"1968","Juegos Olímpicos; represión del 2 de octubre","medalla",1],[1970,"1970","Primer Mundial de futbol en México","balon",1],[1982,"1982","Nobel de la Paz a Alfonso García Robles","medalla",1],[1985,"1985","Sismo del 19 de septiembre","ola",1],[1986,"1986","Segundo Mundial en México","balon",1],[1990,"1990","Nobel de Literatura a Octavio Paz","medalla",1],[1994,"1994","Entra en vigor el TLCAN; levantamiento del EZLN","mundo",1],[1995,"1995","Nobel de Química a Mario Molina","ciencia",1]]},
+{n:"Alternancia",r:"2000 – hoy",c:"#a0621a",f:"Gobiernan distintos partidos; nuevas instituciones.",i:"urna",e:[[2000,"2000","Vicente Fox (PAN) gana la presidencia","urna",1],[2010,"2010","La cocina mexicana, Patrimonio de la UNESCO","maiz",1],[2017,"2017","Otro sismo el 19 de septiembre","ola",1],[2020,"2020","Entra en vigor el T-MEC","mundo",1],[2024,"2024","Claudia Sheinbaum, primera presidenta","urna",1],[2025,"2025","Suprema Corte de 9 ministros electos","colum",1],[2026,"2026","Tercer Mundial en México","balon",1]]}
+];
+const MODPER={meso:[0,1,2],colonia:[3],indep:[4],xix:[5,6],rev:[7,8],xx:[9,10,11],arte:[10,11]};
+
+/* Cifras clave: [cifra, qué es, truco, ícono] */
+const CIF=[
+["32","entidades federativas","31 estados + la Ciudad de México.","mapa"],
+["500","diputados federales","300 de mayoría + 200 plurinominales; duran 3 años.","colum"],
+["128","senadores","4 por cada entidad: 4 × 32 = 128; duran 6 años.","colum"],
+["6","años de un sexenio","Sin reelección; toma de posesión el 1 de octubre.","reloj"],
+["9","ministros de la Suprema Corte","Electos por voto popular desde 2025.","colum"],
+["18","años para ser ciudadano","Y tener un modo honesto de vivir (art. 34).","urna"],
+["126 millones","habitantes (Censo 2020)","Exactamente 126 014 024.","grupo"],
+["68","lenguas indígenas nacionales","La más hablada es el náhuatl; le sigue el maya.","voz"],
+["3","países vecinos","Estados Unidos al norte; Guatemala y Belice al sur.","mapa"],
+["6","estados en la frontera con EUA","Baja California, Sonora, Chihuahua, Coahuila, Nuevo León y Tamaulipas.","mapa"],
+["1325","fundación de Tenochtitlan","1521 − 1325 = 196 años de ciudad mexica.","nopal"],
+["1521","caída de Tenochtitlan","13 de agosto. Sume 300 años de Virreinato: 1821, la consumación.","espada"],
+["1810","inicio de la Independencia","16 de septiembre. Sume 100 años: 1910, la Revolución.","campana"],
+["1821","consumación de la Independencia","27 de septiembre: 11 años de guerra que empiezan y terminan en septiembre.","bandera"],
+["3","garantías del Plan de Iguala","Religión, Independencia, Unión: de ahí «Trigarante».","perg"],
+["6","Niños Héroes","Chapultepec, 13 de septiembre de 1847, contra EUA.","castillo"],
+["11","veces presidente: Santa Anna","Entre 1833 y 1855.","espada"],
+["1917","Constitución vigente","Promulgada el 5 de febrero, el mismo día y mes que la de 1857.","perg"],
+["3 · 27 · 123","artículos clave de 1917","Educación · tierras y aguas · trabajo.","perg"],
+["1938","expropiación petrolera","18 de marzo, Lázaro Cárdenas; nace Pemex.","torre"],
+["1953","voto de la mujer","Primera votación federal de las mujeres en 1955.","urna"],
+["3","Copas del Mundo en México","1970, 1986 y 2026: el primer país sede de tres.","balon"],
+["3","premios Nobel mexicanos","Paz 1982 (García Robles), Literatura 1990 (Octavio Paz), Química 1995 (Mario Molina).","medalla"],
+["8 de 10","aciertos para aprobar","Y 5 de 6 en español; dos intentos.","estrella"]
+];
+
+/* Trucos que aparecen después de un error */
+const TIPS={
+"Las tres garantías del Plan de Iguala:":"RIU: Religión, Independencia, Unión. Por eso el ejército se llamó «Trigarante».",
+"¿Cuál es el número total de senadores?":"4 por cada una de las 32 entidades: 4 × 32 = 128.",
+"¿Cuántos diputados federales hay?":"500 = 300 de mayoría + 200 plurinominales.",
+"Autores del Himno Nacional:":"Bocanegra pone la «boca» (la letra); Nunó, la música.",
+"Día de la Bandera:":"24 de febrero, como el Plan de Iguala (24 de febrero de 1821), que creó la bandera trigarante.",
+"La división básica de la sociedad nahua era:":"En náhuatl, -tin marca plural: pipil-tin (nobles), macehual-tin (gente común).",
+"Según la tradición, ¿en qué año se fundó Tenochtitlan?":"1521 − 1325 = 196 años de ciudad mexica.",
+"La Constitución vigente se promulgó el:":"5 de febrero, igual que la Constitución de 1857.",
+"¿En qué fecha inició la guerra de Independencia?":"Empieza (1810) y termina (1821) en septiembre: 11 años.",
+"El Ejército Trigarante entró a la Ciudad de México el:":"1521 + 300 años de Virreinato = 1821.",
+"Fecha de inicio de la Revolución mexicana:":"Cien años después de la Independencia: 1810 → 1910.",
+"Año en que las mujeres obtuvieron el voto a nivel federal:":"1953, con la reforma; votaron por primera vez en 1955.",
+"Montaña más alta de México:":"Citlaltépetl, «cerro de la estrella»: la estrella está en lo más alto.",
+"Estado de origen de los chiles en nogada:":"Los colores de la bandera (perejil, nogada, granada) y Puebla, como la batalla del 5 de mayo.",
+"Autor del Plan de Ayala:":"A–Z: Ayala → Zapata.",
+"Plan que consumó la Independencia en 1821:":"I–I: Iguala → Iturbide.",
+"Plan con el que Porfirio Díaz llegó al poder:":"Cuatro planes: Iguala–Iturbide, Tuxtepec–Díaz, San Luis–Madero, Ayala–Zapata.",
+"Plan de Madero que convocó a la Revolución:":"Cuatro planes: Iguala–Iturbide, Tuxtepec–Díaz, San Luis–Madero, Ayala–Zapata.",
+"«Los tres grandes» del muralismo mexicano:":"R-O-S: Rivera, Orozco, Siqueiros.",
+"Mexicano que recibió el Premio Nobel de Literatura:":"Paz ganó Literatura; García Robles ganó el de la Paz: no confundir.",
+"Mexicano que recibió el Nobel de la Paz en 1982:":"Paz ganó Literatura; García Robles ganó el de la Paz: no confundir.",
+"Mexicano que recibió el Nobel de Química en 1995:":"Molina → ozono → Química.",
+"El calendario ritual mesoamericano de 260 días se llama:":"tonal = día: 20 signos × 13 números = 260. El xiuh-pohualli cuenta años (365).",
+"La «serpiente emplumada» es el dios:":"quetzal (pluma preciosa) + cóatl (serpiente).",
+"Dios mexica de la guerra y el sol:":"huitzil = colibrí: el colibrí guerrero.",
+"Flor típica de las ofrendas de Día de Muertos:":"cempohual (veinte) + xóchitl (flor): «veinte flores», por sus muchos pétalos.",
+"Fechas de las Posadas:":"Nueve posadas, del 16 al 24 de diciembre.",
+"Monte Albán fue la capital de los:":"Monte Albán está en Oaxaca, tierra zapoteca.",
+"Los «atlantes» de Tula pertenecen a la cultura:":"T–T: Tula → tolteca.",
+"Ciudad que floreció en el Valle de México tras el abandono de Cuicuilco:":"Teotihuacan, «donde se hacen los dioses»: la gran ciudad del Clásico.",
+"¿Dónde fue fusilado Maximiliano?":"Querétaro aparece tres veces: conspiración (1810), fin del Imperio (1867) y Constitución (1917).",
+"La conspiración que precedió al Grito se organizó en:":"Querétaro aparece tres veces: conspiración (1810), fin del Imperio (1867) y Constitución (1917).",
+"La Guerra de los Pasteles (1838) fue contra:":"Francia dos veces: Pasteles (1838) e Intervención (1862).",
+"Los Niños Héroes defendieron en 1847:":"Chapultepec, «cerro del chapulín»; contra Estados Unidos.",
+"Tratado comercial que entró en vigor el 1 de enero de 1994:":"Mismo día: TLCAN y levantamiento zapatista en Chiapas.",
+"Años en que México fue sede de la Copa Mundial de futbol:":"Cada 16 años las dos primeras: 1970 → 1986; luego 2026.",
+"Primer virrey de la Nueva España:":"Mendoza llegó en 1535, catorce años después de la caída de Tenochtitlan.",
+"¿Cuántas entidades federativas tiene México?":"31 estados + la Ciudad de México = 32.",
+"Presidente que decretó la expropiación petrolera:":"Cárdenas, 18 de marzo de 1938: nace Pemex.",
+"Población de México según el Censo 2020:":"«Uno-dos-seis»: 126 millones."
+};
+
+/* Preguntas generadas desde los personajes */
+PERS.forEach((p,i)=>{const pool=PERS.filter((x,j)=>j!==i&&(x[2]===p[2]||x[6].some(g=>p[6].includes(g)))).map(x=>x[0]);
+const alt=pool.length>=3?pool:PERS.filter((x,j)=>j!==i).map(x=>x[0]);
+Q.push({id:h("per"+p[0]),m:"pers",q:"¿Quién fue: "+p[3].charAt(0).toLowerCase()+p[3].slice(1)+"?",a:p[0],dpool:alt,e:p[0]+" ("+p[1]+"). "+p[4]})});
+
+/* Detección de términos del glosario en una pregunta */
+const GN=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function glosFor(q){const t=GN(q.q+" "+q.a+" "+(q.e||""));return GLOS.filter(g=>{const k=GN(g[0]);return new RegExp("(^|[^a-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z])").test(t)}).slice(0,3)}
+function extraHTML(q,wrong){let x="";const tip=TIPS[q.q];if(tip&&wrong)x+=`<div class="tip">${ic("estrella")}<span><b>Truco:</b> ${esc(tip)}</span></div>`;
+const g=glosFor(q);if(g.length)x+=`<div class="glin">${g.map(e=>`<span>${ic(e[4])}<b>${esc(e[0])}</b>${e[1]?` <i>[${esc(e[1])}]</i>`:""}: ${esc(e[3])}</span>`).join("")}</div>`;return x}
+
+/* ===== Vistas nuevas ===== */
+let pg="todos";
+function renderPers(){const chips=document.getElementById("pchips");chips.innerHTML=Object.entries(GRUPOS).map(([k,t])=>`<button class="chip" aria-pressed="${k===pg}" data-g="${k}">${t}</button>`).join("");
+const L=PERS.filter(p=>pg==="todos"||p[6].includes(pg));
+document.getElementById("plist").innerHTML=L.map(p=>{const ini=p[0].replace(/^(El|Los|Sor) /,"").split(/\s+/).filter(w=>/^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0,2).map(w=>w[0]).join("");const col=(PER.find((_,i)=>(MODPER[p[2]]||[]).includes(i))||{c:"var(--g)"}).c;
+return `<article class="card pcard"><div class="mono" style="--c:${col}"><span>${esc(ini)}</span>${ic(p[5],"badge")}</div><div><h3>${esc(p[0])}</h3><p class="small mut">${esc(p[1])} · ${esc(MODN[p[2]])}</p><p>${esc(p[3])}.</p><p class="small">${esc(p[4])}</p></div></article>`}).join("")}
+document.getElementById("pchips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){pg=b.dataset.g;renderPers()}});
+
+function renderLinea(){document.getElementById("tl").innerHTML=PER.map((p,k)=>`<section class="per" id="per-${k}" style="--c:${p.c}"><header>${ic(p.i,"big-ic")}<div><h3>${esc(p.n)}</h3><p class="small"><b>${esc(p.r)}</b> · ${esc(p.f)}</p></div></header><ol>${p.e.slice().sort((a,b)=>a[0]-b[0]).map(e=>`<li>${ic(e[3])}<b>${esc(e[1])}</b><span>${esc(e[2])}</span></li>`).join("")}</ol></section>`).join("")}
+
+function renderCif(){document.getElementById("cif").innerHTML=CIF.map(c=>`<article class="card cifra">${ic(c[3],"big-ic")}<div class="num">${esc(c[0])}</div><p><b>${esc(c[1])}</b></p><p class="small mut">${esc(c[2])}</p></article>`).join("")}
+
+let gcat="Todas";
+function renderGlos(){const qv=GN(document.getElementById("gq").value||"");const cats=["Todas","Náhuatl","Maya","Historia","Civismo"];
+document.getElementById("gchips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===gcat}" data-c="${c}">${c}</button>`).join("");
+const L=GLOS.filter(g=>(gcat==="Todas"||g[2]===gcat)&&(!qv||GN(g[0]+" "+g[3]).includes(qv))).sort((a,b)=>GN(a[0]).localeCompare(GN(b[0])));
+document.getElementById("glist").innerHTML=L.length?L.map(g=>`<article class="gl">${ic(g[4],"big-ic")}<div><h3>${esc(g[0])} ${g[1]?`<span class="pron">[${esc(g[1])}]</span>`:""}</h3><p>${esc(g[3])}</p><p class="small mut">${esc(g[2])} · ${esc(MODN[g[5]])}</p></div></article>`).join(""):`<p class="mut">Ningún término coincide.</p>`;
+document.getElementById("gcount").textContent=L.length+" términos"}
+document.getElementById("gq").addEventListener("input",renderGlos);
+document.getElementById("gchips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){gcat=b.dataset.c;renderGlos()}});
+
+/* Juego: ordenar eventos */
+const EXACT=PER.flatMap(p=>p.e.filter(e=>e[4]));
+let ord=null;
+function ordNew(){const pick=[],yrs=new Set();for(const e of shuf(EXACT)){if(!yrs.has(e[0])){yrs.add(e[0]);pick.push(e)}if(pick.length===5)break}
+ord={items:shuf(pick),seq:[],done:false};ordDraw()}
+function ordDraw(){const o=ord;const tot=S.ordn||0,ok=S.ordok||0;
+document.getElementById("obox").innerHTML=`<p class="mut">Toque los eventos del <b>más antiguo al más reciente</b>. Toque de nuevo para quitar.</p><div class="opts">${o.items.map((e,i)=>{const pos=o.seq.indexOf(i);const cls=o.done?(e===o.sorted[pos]?" ok":" ko"):(pos>=0?" pick":"");return `<button class="opt ordo${cls}" data-i="${i}" ${o.done?"disabled":""}><span class="onum">${pos>=0?pos+1:""}</span>${ic(e[3])}<span>${esc(e[2])}${o.done?` <b>(${esc(e[1])})</b>`:""}</span></button>`}).join("")}</div>
+<div class="row" style="margin-top:16px">${o.done?`<button class="b" id="onew">Otra ronda</button>`:`<button class="b" id="ochk" ${o.seq.length<5?"disabled":""}>Comprobar</button>`}<span class="small mut">Rondas perfectas: ${ok} de ${tot}</span></div>${o.done?`<div class="exp">${o.sorted.map(e=>`<b>${esc(e[1])}</b> ${esc(e[2])}`).join("<br>")}</div>`:""}`}
+document.getElementById("obox").addEventListener("click",e=>{const b=e.target.closest(".ordo");if(b&&!ord.done){const i=+b.dataset.i,p=ord.seq.indexOf(i);if(p>=0)ord.seq.splice(p,1);else ord.seq.push(i);ordDraw();return}
+if(e.target.id==="ochk"){ord.sorted=ord.items.slice().sort((a,b)=>a[0]-b[0]);ord.done=true;const perfect=ord.seq.every((i,k)=>ord.items[i]===ord.sorted[k]);S.ordn=(S.ordn||0)+1;if(perfect)S.ordok=(S.ordok||0)+1;save();
+const it=ord.items;ord.items=ord.seq.map(i=>it[i]);ord.seq=ord.items.map((_,k)=>k);ordDraw()}
+if(e.target.id==="onew")ordNew()});
+
+/* Impresión recto-verso */
+function printItems(set){if(set==="pers")return PERS.map(p=>({f:"¿Quién fue?",q:p[3]+".",a:p[0],b:p[1]+". "+p[4],i:p[5]}));
+if(set==="glos")return GLOS.map(g=>({f:g[2],q:g[0]+(g[1]?" ["+g[1]+"]":""),a:"",b:g[3],i:g[4]}));
+if(set==="cif")return CIF.map(c=>({f:"Cifra clave",q:c[0],a:c[1],b:c[2],i:c[3]}));
+return Q.filter(q=>set==="all"||q.m===set).map(q=>({f:MODN[q.m],q:q.q,a:q.a,b:q.e+(TIPS[q.q]?" Truco: "+TIPS[q.q]:""),i:MODICON[q.m]}))}
+function buildPrint(){const set=document.getElementById("pset").value,items=printItems(set),pages=[];
+for(let k=0;k<items.length;k+=8){const ch=items.slice(k,k+8);while(ch.length<8)ch.push(null);
+pages.push(`<div class="sheet front">${ch.map(c=>`<div class="pc">${c?`<span class="pk">${ic(c.i)} ${esc(c.f)}</span><p class="pq${c.q.length<14?" big":""}">${esc(c.q)}</p>`:""}</div>`).join("")}</div>`);
+const back=[];for(let r=0;r<4;r++){back.push(ch[r*2+1],ch[r*2])}
+pages.push(`<div class="sheet back">${back.map(c=>`<div class="pc">${c?`${c.a?`<p class="pa">${esc(c.a)}</p>`:""}<p class="pb">${esc(c.b)}</p>`:""}</div>`).join("")}</div>`)}
+document.getElementById("printzone").innerHTML=pages.join("");
+document.getElementById("pinfo").textContent=items.length+" tarjetas · "+pages.length+" páginas ("+pages.length/2+" hojas recto-verso)";
+document.getElementById("ppaper").dataset.sz=document.getElementById("ppaper").value;
+document.getElementById("pagesz").textContent="@page{size:"+(document.getElementById("ppaper").value==="a4"?"A4":"letter")+" portrait;margin:10mm}"}
+document.getElementById("pset").innerHTML=`<option value="all">Todas las preguntas</option>`+MODS.map(m=>`<option value="${m.id}">Preguntas: ${esc(m.t)}</option>`).join("")+`<option value="cap">Preguntas: capitales</option><option value="pers">Personajes</option><option value="glos">Glosario</option><option value="cif">Cifras clave</option>`;
+document.getElementById("pset").addEventListener("change",buildPrint);document.getElementById("ppaper").addEventListener("change",buildPrint);
+document.getElementById("pgo").addEventListener("click",()=>{buildPrint();try{window.print()}catch(e){}});
+
+show(location.hash.slice(1)||"inicio");
+if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+}
+</script>
+</body>
+</html>

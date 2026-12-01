@@ -1,0 +1,17 @@
+{
+ "name": "Historia y cultura de México: repaso para la naturalización",
+ "short_name": "Naturalización MX",
+ "description": "Repaso gratuito y sin anuncios para el examen de historia y cultura de México de la carta de naturalización. No es una app oficial de la SRE.",
+ "lang": "es-MX",
+ "start_url": "index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffffff",
+ "theme_color": "#004a30",
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

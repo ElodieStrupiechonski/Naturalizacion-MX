@@ -1,0 +1,11 @@
+{
+  "appId": "com.delunaapps.naturalizacion",
+  "appName": "Naturalización MX",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}
