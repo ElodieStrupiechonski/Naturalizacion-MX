@@ -423,6 +423,10 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 </section>
 <section class="view" id="v-imprimir">
 <h2>Imprimir</h2>
+<div class="card" style="margin-bottom:20px"><h3 style="margin-top:0">Cuadernillo de bolsillo (PDF)</h3>
+<p class="small">Todo el contenido para repasar leyendo, en 104 páginas de 10.8 × 14 cm: fichas, línea del tiempo, personajes, cifras, mapa, 181 preguntas con respuestas y glosario. En el PDF para pantalla, el índice, las referencias y las palabras del glosario se pueden tocar.</p>
+<div class="row"><a class="b" style="text-decoration:none" href="https://elodiestrupiechonski.github.io/Naturalizacion-MX/cuadernillo/cuadernillo-bolsillo.pdf">Para leer en pantalla</a><a class="b alt" style="text-decoration:none" href="https://elodiestrupiechonski.github.io/Naturalizacion-MX/cuadernillo/cuadernillo-imprimir-carta.pdf">Para imprimir (carta)</a><a class="b alt" style="text-decoration:none" href="https://elodiestrupiechonski.github.io/Naturalizacion-MX/cuadernillo/cuadernillo-imprimir-a4.pdf">Para imprimir (A4)</a></div>
+<p class="small mut">Versión para imprimir: dos tomos (estudio y práctica). Cada hoja da dos ejemplares: imprima a doble cara volteando por el borde largo, al 100 %, corte por la línea punteada, doble y engrape. Instrucciones en <a href="https://github.com/ElodieStrupiechonski/Naturalizacion-MX/tree/main/cuadernillo">GitHub</a>. Requiere internet para descargar.</p></div>
 <p class="mut" id="pdesc2">Tarjetas: 8 por hoja. Las páginas alternan anverso (pregunta) y reverso (respuesta); el reverso está en espejo para que cada respuesta quede detrás de su pregunta al imprimir a doble cara <b>volteando por el borde largo</b>. Después, recortar por las líneas punteadas.</p>
 <div class="row"><select id="pkind" aria-label="Tipo"><option value="tarjetas">Tarjetas recto-verso</option><option value="mapas">Mapas</option><option value="flechas">Flechas del tiempo</option></select><select id="pset" aria-label="Qué imprimir"></select><select id="ppaper" aria-label="Papel"><option value="letter">Carta</option><option value="a4">A4</option></select><button class="b" id="pgo">Imprimir</button></div>
 <p class="small mut" id="pinfo"></p>
@@ -1400,6 +1404,8 @@ for(const p of ROOT.perfiles){p.S=Object.assign(blankS(),p.S||{});if(!p.S.first)
 ROOT.cfg=ROOT.cfg||{};document.getElementById("tmode").value=ROOT.cfg.tmode||"escribir";
 PR=ROOT.perfiles.find(p=>p.id===ROOT.activo)||ROOT.perfiles[0];S=PR.S;ROOT.activo=PR.id;save();renderWho();
 show(location.hash.slice(1)||"inicio");
+/* datos para el generador del cuadernillo (cuadernillo/generar.py) */
+window.NMX={MODS,RAW,PERS,GLOS,CIF,PER,CAPS,TIPS,GRUPOS,MODN,ERA,PERA,PLATES,XPL,MODPLATE,MODICON,LINKS,mapEstados:()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MXV.join(" ")}">${MAPS[0].draw("ref").map}</svg>`};
 dailyPopup();scheduleFacts();
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 }

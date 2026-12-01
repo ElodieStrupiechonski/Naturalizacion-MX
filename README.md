@@ -31,6 +31,10 @@ Herramienta gratuita, sin anuncios y sin recopilación de datos para preparar el
 
 El avance se guarda solo en el navegador o el teléfono (almacenamiento local). Ver [privacidad](privacidad.html).
 
+## Cuadernillo de bolsillo
+
+En la carpeta [`cuadernillo/`](cuadernillo/) hay un cuadernillo de 104 páginas (10.8 × 14 cm) con todo el contenido para repasar leyendo: [PDF para pantalla](https://elodiestrupiechonski.github.io/Naturalizacion-MX/cuadernillo/cuadernillo-bolsillo.pdf), con índice, referencias cruzadas y glosario enlazados, y versiones para imprimir y engrapar en [carta](https://elodiestrupiechonski.github.io/Naturalizacion-MX/cuadernillo/cuadernillo-imprimir-carta.pdf) y [A4](https://elodiestrupiechonski.github.io/Naturalizacion-MX/cuadernillo/cuadernillo-imprimir-a4.pdf). Lleva un código QR a la versión interactiva. Instrucciones en [`cuadernillo/LEEME.md`](cuadernillo/LEEME.md).
+
 ## Modelo de probabilidad
 
 Si $p$ es el dominio medio estimado sobre el banco de preguntas y el examen extrae 10 preguntas, $X\sim\mathcal{B}(10,p)$ y

@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           cd app-android
           rm -rf www && mkdir www
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'app-android' --exclude 'ficha-play' --exclude 'sw.js' --exclude '*.md' --exclude 'CITATION.cff' --exclude '.zenodo.json' --exclude '.gitignore' ../ www/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'app-android' --exclude 'ficha-play' --exclude 'cuadernillo' --exclude 'sw.js' --exclude '*.md' --exclude 'CITATION.cff' --exclude '.zenodo.json' --exclude '.gitignore' ../ www/
           test -f www/index.html
           grep -q "navigator.serviceWorker.register('sw.js')" www/index.html
           sed -i "s/navigator.serviceWorker.register('sw.js')/0/" www/index.html
