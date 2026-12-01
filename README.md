@@ -58,9 +58,9 @@ Para cada pregunta se usa la media posterior $(c+1)/(n+2)$ (aciertos $c$ en $n$ 
 
 ## Cómo citar
 
-> Strupiechonski, E. (2026). *Historia y cultura de México: repaso para la naturalización (Naturalización MX)* (versión 1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24726485
+> Strupiechonski, E. (2026). *Historia y cultura de México: repaso para la naturalización (Naturalización MX)* [Software]. Zenodo. https://doi.org/10.5281/zenodo.24726485
 
-Este DOI corresponde a la versión 1.2.0 (la 1.1.0 tiene el DOI 10.5281/zenodo.24725722). En la página de Zenodo, la opción «Cite all versions» da el DOI de concepto, que siempre apunta a la versión más reciente.
+Este es el DOI de concepto («Cite all versions»): siempre apunta a la versión más reciente. Para citar una versión concreta, use el DOI que Zenodo muestra en esa versión (por ejemplo, la 1.1.0: 10.5281/zenodo.24725722).
 
 ## Zenodo (DOI)
 
@@ -72,7 +72,7 @@ Una sola vez:
 Cada versión:
 
 3. En GitHub: **Releases → Draft a new release**, etiqueta `v1.1.0`, título «Versión 1.1.0», y publicar. Zenodo archiva esa versión y le asigna un DOI en unos minutos. Los metadatos salen de `.zenodo.json`.
-4. Actualizar el DOI y la versión en `CITATION.cff`, en el distintivo del inicio y en la sección «Cómo citar».
+4. El distintivo y la cita usan el DOI de concepto, que no cambia; solo hay que actualizar `version` y `date-released` en `CITATION.cff`.
 
 ## Uso de inteligencia artificial
 
