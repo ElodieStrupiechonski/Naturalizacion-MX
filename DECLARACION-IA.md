@@ -1,6 +1,6 @@
 # Declaración de uso de inteligencia artificial
 
-**Obra:** Historia y cultura de México: repaso para la naturalización (Naturalización MX), versión 1.2.0
+**Obra:** Historia y cultura de México: repaso para la naturalización (Naturalización MX), versión 1.3.0
 **Autora y responsable:** Elodie Strupiechonski (de luna apps)
 **Fecha:** 1 de diciembre de 2026
 
@@ -17,6 +17,7 @@ Claude (modelo Claude Opus 5.5, de Anthropic), un modelo de lenguaje usado como 
 | Fichas de estudio, preguntas de práctica (272), personajes, glosario, cronología, cifras clave y trucos mnemotécnicos | Redactó el contenido a partir de los cuatro ejes de la bibliografía oficial de la SRE y de conocimiento general | Revisa el contenido; las correcciones se integran en versiones nuevas |
 | Mapas temáticos y flechas del tiempo (versión 1.2) | Escribió el código que proyecta y simplifica los límites de Natural Earth (dominio público), eligió las ubicaciones aproximadas y redactó las leyendas | Revisa los mapas antes de publicarlos |
 | Perfiles, tablero y plan tipo Gantt (versión 1.2) | Escribió el código, siguiendo el modelo de Talleres del Ajolote que la autora indicó | Definió la función |
+| Menú, mapas interactivos, dato del día, recordatorio diario y modelo de dominio (versión 1.3) | Escribió el código y propuso el modelo estadístico | Pidió las funciones y revisa el resultado |
 | Íconos, ícono de la app, gráfico de Google Play y capturas | Los generó mediante código (dibujos vectoriales originales, sin imágenes de terceros) | Aprobó el diseño |
 | Textos de la ficha de Google Play, política de privacidad, README | Los redactó | Los revisa y decide su publicación |
 

@@ -88,7 +88,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--rosa);outline-
 .per li .ic{color:var(--c)}.per li b{font-variant-numeric:tabular-nums}
 @media(max-width:520px){.per li{grid-template-columns:24px minmax(0,1fr)}.per li span{grid-column:2}}
 .cifra .num{font:800 clamp(30px,5vw,42px)/1.1 system-ui,sans-serif;color:var(--rosa);margin:6px 0}.cifra p{margin:.2em 0}
-.gl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}.gl h3{margin:0}.gl p{margin:.25em 0}
+.gl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}.gl h3{margin:0}.gl p{margin:.25em 0}
 .pron{font:400 15px system-ui,sans-serif;color:var(--mut)}
 input[type=search]{font:16px system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(420px,100%)}
 .tip{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--rosa) 10%,transparent)}.tip .ic{color:var(--rosa)}
@@ -103,8 +103,44 @@ input[type=search]{font:16px system-ui,sans-serif;min-height:44px;padding:8px 14
 .pk{font-size:9pt;color:#00613f;display:flex;gap:4px;align-items:center}.pk .ic{width:14px;height:14px}
 .pq{font-weight:700;font-size:13pt;margin:0}.pq.big{font-size:30pt;color:#d1006f;text-align:center}.pa{font-weight:800;color:#00613f;margin:0}.pb{margin:0;font-size:10.5pt}
 .pvwrap{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px;max-height:70vh;overflow-y:auto}
+.sheet,.pc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pc{position:relative}.pc>*{position:relative;z-index:1}.pc>.mask{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.back .pa{color:#5f7a6c}.back .pb{color:#777}.back .pa,.back .pb{background:#fff;padding:.6mm 1.2mm;border-radius:1mm}
+.front .pq,.front .pk{background:#fff;padding:1mm 1.5mm;border-radius:1mm}
 @media print{body>*:not(#printzone){display:none!important}#printzone{display:block!important}.sheet{box-shadow:none;margin:0;break-after:page}.lpage{margin:0}}
 
+
+/* v1.3: navegación, diálogos, avisos */
+.top{padding:18px max(5vw,16px) 8px}.top h1{font-size:clamp(22px,3.4vw,34px);margin:0}
+.top .disc{margin:.35em 0 .2em;font-size:15px;color:#cfe6da;max-width:none}
+.navwrap{position:sticky;top:0;z-index:20;background:var(--gd);padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:12px}
+.groups{display:flex;gap:4px;flex-wrap:wrap}
+.groups button{display:flex;gap:8px;align-items:center;background:transparent;border:0;color:#d8ece2;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px 12px 0 0;min-height:48px;cursor:pointer}
+.groups button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.groups button[aria-current=page]{background:var(--bg);color:var(--g)}
+.groups .ic{width:22px;height:22px}
+.navwrap .whochip{margin:0 0 6px;align-self:center}
+.navwrap .gband{grid-column:1/-1;margin:0 calc(-1*max(5vw,16px))}
+.subnav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);margin:0 calc(-1*max(5vw,16px));padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.subnav:empty{display:none}
+.subnav button{font:600 15px system-ui,sans-serif;min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.subnav button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+@media(max-width:700px){
+.groups{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--gd);flex-wrap:nowrap;justify-content:space-around;padding:4px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.25)}
+.groups button{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;min-height:56px}
+.groups button[aria-current=page]{background:rgba(255,255,255,.16);color:#fff}
+.navwrap{grid-template-columns:minmax(0,1fr);padding-top:6px}.navwrap .whochip{justify-self:start}
+body{padding-bottom:84px}.top .disc{font-size:14px}}
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--gd);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:40;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.pbar .dates{align-self:flex-start}.tog{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px;cursor:pointer}.tog input{width:22px;height:22px;accent-color:var(--g)}
+.dato{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--soft)}.dato p{margin:.2em 0}
+.minfo{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--soft);min-height:48px}
+#mview [data-st]{cursor:pointer}#mview [data-st]:hover{fill:#f3d9a8}#mview [data-pin]{cursor:pointer}
+#mview.gaming .leg{visibility:hidden}
+.mod .plate{width:100%}
 /* v1.2: greca, esquinas, estilos por época */
 .card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M1.5 20.5V1.5h19M5.5 20.5V5.5h15M9.5 20.5v-7h4v-4h7' fill='none' stroke='%2300613f' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath transform='rotate(180 11 11)' d='M1.5 20.5V1.5h19M5.5 20.5V5.5h15M9.5 20.5v-7h4v-4h7' fill='none' stroke='%2300613f' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:top 7px left 7px,bottom 7px right 7px;background-size:18px 18px}
 .pc{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M1.5 20.5V1.5h19M5.5 20.5V5.5h15M9.5 20.5v-7h4v-4h7' fill='none' stroke='%23555' stroke-opacity='.8' stroke-width='1.6'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath transform='rotate(180 11 11)' d='M1.5 20.5V1.5h19M5.5 20.5V5.5h15M9.5 20.5v-7h4v-4h7' fill='none' stroke='%23555' stroke-opacity='.8' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:top 2mm left 2mm,bottom 2mm right 2mm;background-size:5mm 5mm}
@@ -215,17 +251,36 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 </svg>
 
 <header class="top">
-<button class="whochip" id="whochip"></button>
 <h1>Examen de historia y cultura de México</h1>
-<p>Programa completo de preparación para la carta de naturalización: 10 preguntas, se aprueba con 8 aciertos. <b>Herramienta independiente: no es una app oficial de la Secretaría de Relaciones Exteriores.</b></p>
-<nav role="tablist" id="nav"></nav>
+<p class="disc">Repaso para la carta de naturalización: 10 preguntas, se aprueba con 8. Gratis y sin anuncios. <b>No es una app oficial de la SRE.</b></p>
 </header>
+<div class="navwrap" id="navwrap">
+<nav class="groups" id="groups" aria-label="Secciones"></nav>
+<button class="whochip" id="whochip" aria-haspopup="dialog"></button>
 <div class="gband" aria-hidden="true"></div>
+<div class="subnav" id="subnav" role="tablist"></div>
+</div>
+<dialog id="dlg" aria-labelledby="dlgt"><div id="dlgbody"></div><div class="row" style="margin-top:16px;justify-content:flex-end" id="dlgbtns"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 <main>
 
 <section class="view" id="v-inicio">
-<h2 id="hello" style="display:flex;align-items:center"></h2>
-<div class="hero">
+<div class="card pbar" id="perfiles">
+<div class="row" style="justify-content:space-between;align-items:flex-start;gap:18px">
+<div><p class="small mut" style="margin:0">Trabajando como</p><h2 id="hello" style="display:flex;align-items:center;margin:.1em 0 .2em"></h2><p class="small" id="streak" style="margin:0"></p></div>
+<div class="dates"><label>Inicio del estudio<input type="date" id="fi"></label><label>Fecha de la cita en la SRE<input type="date" id="fc"></label></div>
+</div>
+<p class="small mut" id="fnote"></p>
+<p class="small" style="margin:.6em 0 0"><b>Cambiar de perfil:</b></p>
+<div class="chips" id="pswitch"></div>
+<div class="row"><input id="pname" maxlength="24" placeholder="Nombre o apodo" aria-label="Nombre del perfil nuevo"><button class="b" id="padd">Crear perfil</button><span class="small mut" id="pmsg"></span></div>
+<details style="margin-top:12px"><summary>Administrar perfiles y avisos</summary>
+<div id="proflist"></div>
+<label class="tog"><input type="checkbox" id="dtog"> Mostrar el dato del día al abrir la app</label>
+<div id="notifbox" class="small"></div>
+</details>
+</div>
+<div class="hero" style="margin-top:24px">
 <div class="card">
 <h2>Probabilidad estimada de aprobar</h2>
 <div class="big" id="pbig">–</div>
@@ -236,9 +291,8 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 <div class="card">
 <h2>Siguiente paso</h2>
 <div id="next"></div>
-<h3 style="margin-top:18px">Fechas del plan</h3>
-<div class="dates"><label>Inicio del estudio<input type="date" id="fi"></label><label>Fecha de la cita en la SRE<input type="date" id="fc"></label></div>
-<p class="small mut" id="fnote"></p>
+<h3 style="margin-top:18px">Dato del día</h3>
+<div id="dato"></div>
 </div>
 </div>
 <div class="card" style="margin-top:24px">
@@ -250,7 +304,7 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 <div class="card">
 <h2>Dominio por módulo</h2>
 <div class="bars" id="bars"></div>
-<p class="small mut" style="margin-top:12px">Dominio = media de los aciertos estimados en cada pregunta del módulo (las no vistas cuentan como 35 %).</p>
+<p class="small mut" style="margin-top:12px" id="domnote"></p>
 </div>
 <div class="card">
 <h2>Mi actividad</h2>
@@ -259,15 +313,7 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 <div id="simchart"></div>
 </div>
 </div>
-<div class="hero" style="margin-top:24px">
-<div class="card" id="perfiles">
-<h2>Perfiles</h2>
-<p class="small mut">Cada persona lleva su propio avance en este dispositivo (máximo 8). Nada sale del dispositivo.</p>
-<div id="proflist"></div>
-<div class="row" style="margin-top:12px"><input id="pname" maxlength="24" placeholder="Nombre o apodo" aria-label="Nombre del perfil nuevo"><button class="b" id="padd">Crear perfil</button></div>
-<p class="small mut" id="pmsg"></p>
-</div>
-<div class="card">
+<div class="card" style="margin-top:24px">
 <h2>Cómo es el examen</h2>
 <ul>
 <li>10 preguntas de opción múltiple sobre historia, civismo, geografía, tradiciones y gastronomía; se aprueba con <b>8 de 10</b>.</li>
@@ -278,7 +324,6 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 </ul>
 <p class="small mut">Criterio para pedir la cita: al menos 9/10 en tres simulacros seguidos y probabilidad estimada ≥ 95 %.</p>
 <div class="row"><button class="b alt" id="reset">Borrar el avance de este perfil</button><span id="resetmsg" class="small mut"></span></div>
-</div>
 </div>
 </section>
 
@@ -306,9 +351,10 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 
 <section class="view" id="v-mapas">
 <h2>Mapas</h2>
-<p class="mut">Siete mapas temáticos para estudiar y para imprimir en hoja horizontal. El de estados tiene una versión para practicar.</p>
+<p class="mut">Siete mapas temáticos. Toque un estado o un número para ver qué es, juegue a encontrar estados y lugares, o imprímalos en hoja horizontal.</p>
 <div class="chips" id="mchips"></div>
-<div class="row"><select id="mvar" aria-label="Versión"><option value="ref">Con nombres (referencia)</option><option value="practica">Para practicar (en blanco)</option></select><button class="b" id="mprint">Imprimir este mapa</button></div>
+<div class="row"><select id="mvar" aria-label="Versión"><option value="ref">Con nombres (referencia)</option><option value="practica">Para practicar (en blanco)</option></select><button class="b" id="mgame1">Jugar: encuentra el estado</button><button class="b" id="mgame2">Jugar: ¿dónde fue?</button><button class="b alt" id="mprint">Imprimir este mapa</button></div>
+<div class="minfo" id="minfo"></div>
 <div class="mapwrap" id="mview" style="margin-top:12px"></div>
 </section>
 
@@ -387,7 +433,7 @@ input[type=date]{font:16px system-ui,sans-serif;min-height:44px;padding:6px 10px
 <div id="printzone"></div><style id="pagesz"></style>
 <footer style="max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--mut)">
 <p>Herramienta gratuita, sin anuncios y sin recopilación de datos; el avance se guarda solo en este dispositivo. No está afiliada a la Secretaría de Relaciones Exteriores (SRE) ni a ninguna dependencia del gobierno de México; las preguntas son de práctica, elaboradas a partir de los ejes de la bibliografía oficial, y no son las del examen. Requisitos y bibliografía oficiales: <a href="https://portales.sre.gob.mx/tramites-dgaj/naturalizacion/guia-de-estudios">portales.sre.gob.mx</a>.</p>
-<p>© 2026 Elodie Strupiechonski · de luna apps · versión 1.2 · <a href="privacidad.html">Privacidad</a> · <a href="https://github.com/ElodieStrupiechonski/Naturalizacion-MX/blob/main/DECLARACION-IA.md">Elaborada con asistencia de IA</a> · Licencia CC BY-NC-SA 4.0 · Contacto: deluna.dev.apps@gmail.com</p>
+<p>© 2026 Elodie Strupiechonski · de luna apps · versión 1.3 · <a href="privacidad.html">Privacidad</a> · <a href="https://github.com/ElodieStrupiechonski/Naturalizacion-MX/blob/main/DECLARACION-IA.md">Elaborada con asistencia de IA</a> · Licencia CC BY-NC-SA 4.0 · Contacto: deluna.dev.apps@gmail.com</p>
 </footer>
 
 <script>
@@ -692,7 +738,9 @@ const PLATES=[["pyr","cabeza","maiz"],["sol","pyr","cal"],["canoa","nopal","serp
 const MODPLATE={meso:2,colonia:3,indep:4,xix:6,rev:8,xx:10};
 const tile=(n,era,big)=>`<span class="tile t-${era}${big?" tbig":""}" title="${ERAN[era]}">${ic(n,"st-"+era)}</span>`;
 const plate=k=>{const e=PERA[k],[a,b,c]=PLATES[k];return `<div class="plate t-${e}" role="img" aria-label="Ilustración, ${ERAN[e]}">${ic(a,"st-"+e+" ps")}${ic(b,"st-"+e+" pc2")}${ic(c,"st-"+e+" ps")}<i class="gstrip"></i></div>`};
-const modArt=(id,big)=>MODPLATE[id]!=null?plate(MODPLATE[id]):tile(MODICON[id],ERA[id],big);
+const XPL={civ:["linea",["bandera","colum","urna"]],geo:["linea",["ola","volc","mapa"]],trad:["codex",["calav","flor","mascara"]],gastro:["codex",["chile","maiz","agave"]],arte:["mural",["pincel","libro","nota"]],cap:["linea",["estrella","mapa","colum"]],pers:["linea",["voz","grupo","pluma"]]};
+const plateOf=(e,[a,b,c])=>`<div class="plate t-${e}" role="img" aria-label="Ilustración, ${ERAN[e]}">${ic(a,"st-"+e+" ps")}${ic(b,"st-"+e+" pc2")}${ic(c,"st-"+e+" ps")}<i class="gstrip"></i></div>`;
+const modArt=(id,big)=>MODPLATE[id]!=null?plate(MODPLATE[id]):XPL[id]?plateOf(...XPL[id]):tile(MODICON[id],ERA[id],big);
 
 
 const KEY="naturalizacion-historia-v1",KEY2="naturalizacion-perfiles-v1";
@@ -700,22 +748,30 @@ let ROOT={activo:null,perfiles:[]};
 const save=()=>{try{localStorage.setItem(KEY2,JSON.stringify(ROOT))}catch(e){}};
 let PR=null,S=null;
 const st=id=>S.st[id]||(S.st[id]={n:0,c:0,s:0,b:1,l:-1});
-function record(q,ok){const td=today();S.days=S.days||{};S.days[td]=(S.days[td]||0)+1;const r=st(q.id);r.n++;if(ok){r.c++;r.s++;r.b=Math.min(5,r.b+1)}else{r.s=0;r.b=1}r.l=ok?1:0;S.log.push(ok?1:0);if(S.log.length>300)S.log.shift();save()}
+function record(q,ok){const td=today();S.days=S.days||{};S.days[td]=(S.days[td]||0)+1;if(S.days[td]===GOAL)toast("¡Meta del día cumplida: "+GOAL+" respuestas! Siga así.");const r=st(q.id);if(!r.n){S.first=S.first||{n:0,c:0};S.first.n++;if(ok)S.first.c++}r.n++;if(ok){r.c++;r.s++;r.b=Math.min(5,r.b+1)}else{r.s=0;r.b=1}r.l=ok?1:0;S.log.push(ok?1:0);if(S.log.length>300)S.log.shift();save()}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const optsOf=q=>shuf([q.a,...(q.d||shuf(q.dpool).slice(0,3))]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mast=q=>{const r=S.st[q.id];if(!r||!r.n)return .35;const base=(r.c+1)/(r.n+2);return r.l===0?Math.min(base,.5):base};
+/* Dominio de una pregunta: media posterior Beta con un prior centrado en su tasa de aciertos al primer intento
+   (empieza en 25 %, el azar con 4 opciones, con peso de 4 respuestas, y se ajusta con sus primeros intentos) */
+function prior(){const f=S.first||{n:0,c:0};return (f.c+0.25*4)/(f.n+4)}
+const mast=q=>{const r=S.st[q.id],p0=prior();if(!r||!r.n)return p0;const base=(r.c+2*p0)/(r.n+2);return r.l===0?Math.min(base,.5):base};
 const binom=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
 const pPass=p=>{let s=0;for(let k=8;k<=10;k++)s+=binom(10,k)*p**k*(1-p)**(10-k);return s};
 const pct=x=>(100*x).toFixed(x>.995&&x<1?1:0)+" %";
 
 /* Navegación */
 const VIEWS=[["inicio","Mi avance"],["fichas","Fichas"],["personajes","Personajes"],["linea","Línea del tiempo"],["mapas","Mapas"],["cifras","Cifras clave"],["glosario","Glosario"],["practica","Práctica"],["tarjetas","Tarjetas"],["ordenar","Ordenar"],["simulador","Simulacro"],["capitales","Capitales"],["errores","Mis errores"],["imprimir","Imprimir"]];
-const nav=document.getElementById("nav");
-nav.innerHTML=VIEWS.map(([k,t])=>`<button role="tab" data-v="${k}" aria-selected="false">${t}</button>`).join("");
-function show(v){if(!VIEWS.some(x=>x[0]===v))v="inicio";for(const b of nav.children)b.setAttribute("aria-selected",b.dataset.v===v);for(const [k] of VIEWS)document.getElementById("v-"+k).classList.toggle("on",k===v);
+const GROUPS=[["avance","Mi avance","estrella",["inicio"]],["estudiar","Estudiar","libro",["fichas","personajes","linea","mapas","cifras","glosario"]],["practicar","Practicar","medalla",["practica","tarjetas","ordenar","simulador","capitales","errores"]],["imprimir","Imprimir","perg",["imprimir"]]];
+const VNAME=Object.fromEntries(VIEWS);const LASTV={};
+const grpEl=document.getElementById("groups"),subEl=document.getElementById("subnav");
+grpEl.innerHTML=GROUPS.map(([k,t,i])=>`<button data-g="${k}" aria-current="false">${ic(i)}<span>${t}</span></button>`).join("");
+function navMark(v){const g=GROUPS.find(x=>x[3].includes(v));LASTV[g[0]]=v;for(const b of grpEl.children)b.setAttribute("aria-current",b.dataset.g===g[0]?"page":"false");
+subEl.innerHTML=g[3].length>1?g[3].map(k=>`<button role="tab" data-v="${k}" aria-selected="${k===v}">${esc(VNAME[k])}</button>`).join(""):""}
+grpEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=GROUPS.find(x=>x[0]===b.dataset.g);location.hash=LASTV[g[0]]||g[3][0]});
+subEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.v});
+function show(v){if(!VIEWS.some(x=>x[0]===v))v="inicio";navMark(v);window.scrollTo(0,0);for(const [k] of VIEWS)document.getElementById("v-"+k).classList.toggle("on",k===v);
 if(v==="inicio")renderHome();if(v==="errores")renderErr();if(v==="tarjetas")nextCard();if(v==="capitales")renderCapTable();if(v==="simulador"&&!sim)simIntro();if(v==="practica"&&!cur)nextQ();if(v==="personajes")renderPers();if(v==="linea")renderLinea();if(v==="cifras")renderCif();if(v==="glosario")renderGlos();if(v==="ordenar"&&!ord)ordNew();if(v==="imprimir")buildPrint();if(v==="mapas")renderMapas()}
-nav.addEventListener("click",e=>{const b=e.target.closest("button");if(b){location.hash=b.dataset.v}});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 /* Fichas */
@@ -1043,13 +1099,13 @@ document.getElementById("pchips").addEventListener("click",e=>{const b=e.target.
 
 function renderLinea(){document.getElementById("tl").innerHTML=PER.map((p,k)=>`<section class="per" id="per-${k}" style="--c:${p.c}"><header>${plate(k)}<div><h3>${esc(p.n)}</h3><p class="small"><b>${esc(p.r)}</b> · ${esc(p.f)}</p></div></header><ol>${p.e.slice().sort((a,b)=>a[0]-b[0]).map(e=>`<li>${ic(e[3])}<b>${esc(e[1])}</b><span>${esc(e[2])}</span></li>`).join("")}</ol></section>`).join("")}
 
-function renderCif(){document.getElementById("cif").innerHTML=CIF.map(c=>`<article class="card cifra">${ic(c[3],"big-ic")}<div class="num">${esc(c[0])}</div><p><b>${esc(c[1])}</b></p><p class="small mut">${esc(c[2])}</p></article>`).join("")}
+function renderCif(){document.getElementById("cif").innerHTML=CIF.map(c=>`<article class="card cifra">${tile(c[3],"linea",true)}<div class="num">${esc(c[0])}</div><p><b>${esc(c[1])}</b></p><p class="small mut">${esc(c[2])}</p></article>`).join("")}
 
 let gcat="Todas";
 function renderGlos(){const qv=GN(document.getElementById("gq").value||"");const cats=["Todas","Náhuatl","Maya","Historia","Civismo"];
 document.getElementById("gchips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===gcat}" data-c="${c}">${c}</button>`).join("");
 const L=GLOS.filter(g=>(gcat==="Todas"||g[2]===gcat)&&(!qv||GN(g[0]+" "+g[3]).includes(qv))).sort((a,b)=>GN(a[0]).localeCompare(GN(b[0])));
-document.getElementById("glist").innerHTML=L.length?L.map(g=>`<article class="gl">${ic(g[4],"big-ic")}<div><h3>${esc(g[0])} ${g[1]?`<span class="pron">[${esc(g[1])}]</span>`:""}</h3><p>${esc(g[3])}</p><p class="small mut">${esc(g[2])} · ${esc(MODN[g[5]])}</p></div></article>`).join(""):`<p class="mut">Ningún término coincide.</p>`;
+document.getElementById("glist").innerHTML=L.length?L.map(g=>`<article class="gl">${tile(g[4],ERA[g[5]]||"linea",true)}<div><h3>${esc(g[0])} ${g[1]?`<span class="pron">[${esc(g[1])}]</span>`:""}</h3><p>${esc(g[3])}</p><p class="small mut">${esc(g[2])} · ${esc(MODN[g[5]])}</p></div></article>`).join(""):`<p class="mut">Ningún término coincide.</p>`;
 document.getElementById("gcount").textContent=L.length+" términos"}
 document.getElementById("gq").addEventListener("input",renderGlos);
 document.getElementById("gchips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){gcat=b.dataset.c;renderGlos()}});
@@ -1090,7 +1146,7 @@ function blankS(){return {st:{},log:[],sims:[],plan:{},days:{},ordn:0,ordok:0}}
 function newProfile(n){return {id:Math.random().toString(36).slice(2,8),nombre:n,color:COLORS[ROOT.perfiles.length%COLORS.length],inicio:today(),cita:"",S:blankS()}}
 function useProfile(id){const p=ROOT.perfiles.find(x=>x.id===id);if(!p)return;PR=p;S=p.S;ROOT.activo=p.id;save();cur=null;card=null;sim=null;clearInterval(tick);ord=null;sess=[0,0];ccur=null;renderWho()}
 function renderWho(){const c=document.getElementById("whochip");c.innerHTML=`<i style="background:${PR.color}"></i>${esc(PR.nombre)}`;c.title="Perfil activo: "+PR.nombre+". Cambiar de perfil"}
-document.getElementById("whochip").addEventListener("click",()=>{location.hash="inicio";setTimeout(()=>document.getElementById("perfiles").scrollIntoView(),60)});
+
 const ORDER=["meso","colonia","indep","xix","rev","xx","pers","civ","geo","cap","trad","gastro","arte"];
 const modMast=id=>{const qs=Q.filter(q=>q.m===id);return qs.reduce((s,q)=>s+mast(q),0)/qs.length};
 function planWeeks(){let W=6;if(PR.cita){W=Math.round((parseD(PR.cita)-parseD(PR.inicio))/(7*864e5))}return Math.max(2,Math.min(26,W||6))}
@@ -1104,6 +1160,11 @@ const recent=S.log.slice(-50),racc=recent.length?recent.reduce((a,b)=>a+b,0)/rec
 document.getElementById("pdesc").innerHTML=`Con dos intentos: <b>${pct(P2)}</b>. Preguntas vistas: ${seen} de ${Q.length}.`+(racc!==null?` Aciertos en las últimas ${recent.length} respuestas: ${pct(racc)}.`:" Empiece por las fichas y la práctica para que la estimación sea útil.");
 document.getElementById("pform").innerHTML=`Modelo: el examen extrae 10 preguntas del banco. Con un dominio medio <b>p = ${p.toFixed(3)}</b> y X ~ B(10, p):<br>P(aprobar) = P(X ≥ 8) = Σ<sub>k=8</sub><sup>10</sup> C(10,k)·p<sup>k</sup>(1−p)<sup>10−k</sup> = <b>${P.toFixed(3)}</b>`;
 document.getElementById("hello").innerHTML=`<span class="dot" style="background:${PR.color}"></span>${esc(PR.nombre)}`;
+const td=today(),dd=S.days||{},hoyN=dd[td]||0;let k2=0;for(let i=dd[td]?0:1;;i++){const d=iso(new Date(parseD(td).getTime()-i*864e5));if(dd[d])k2++;else break}
+document.getElementById("streak").innerHTML=`Racha: <b>${k2} ${k2===1?"día":"días"}</b> · Hoy: <b>${Math.min(hoyN,GOAL)} de ${GOAL}</b> respuestas${hoyN>=GOAL?" ✓":""}`;
+document.getElementById("domnote").textContent=`Dominio = media de los aciertos estimados en cada pregunta del módulo. Una pregunta aún no vista cuenta con su tasa de aciertos al primer intento (hoy ${pct(prior())}); al principio vale 25 %, lo que se acierta al azar con 4 opciones.`;
+const f=factFor(td);document.getElementById("dato").innerHTML=factHTML(f);
+document.getElementById("dtog").checked=ROOT.cfg.dato!==false;renderNotif();
 /* fechas y siguiente paso */
 const W=planWeeks(),now=parseD(today()),start=parseD(PR.inicio);
 const left=PR.cita?Math.round((parseD(PR.cita)-now)/864e5):null;
@@ -1132,7 +1193,7 @@ document.getElementById("v-inicio").addEventListener("click",e=>{const g=e.targe
 document.getElementById("v-inicio").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".grow[data-go]")){e.preventDefault();e.target.click()}});
 document.getElementById("fi").addEventListener("change",e=>{if(e.target.value){PR.inicio=e.target.value;save();renderHome()}});
 document.getElementById("fc").addEventListener("change",e=>{PR.cita=e.target.value||"";save();renderHome()});
-function renderProfiles(){document.getElementById("proflist").innerHTML=ROOT.perfiles.map(p=>`<div class="prow"><span class="dot" style="background:${p.color}"></span><b>${esc(p.nombre)}</b>${p.id===PR.id?`<span class="pill">activo</span>`:`<button class="b alt sm" data-use="${p.id}">Usar</button>`}<button class="b alt sm" data-ren="${p.id}">Renombrar</button>${ROOT.perfiles.length>1?`<button class="b alt sm dng" data-del="${p.id}">Eliminar</button>`:""}</div>`).join("");
+function renderProfiles(){document.getElementById("pswitch").innerHTML=ROOT.perfiles.map(p=>`<button class="chip" aria-pressed="${p.id===PR.id}" data-sw="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.nombre)}</button>`).join("");document.getElementById("proflist").innerHTML=ROOT.perfiles.map(p=>`<div class="prow"><span class="dot" style="background:${p.color}"></span><b>${esc(p.nombre)}</b>${p.id===PR.id?`<span class="pill">activo</span>`:`<button class="b alt sm" data-use="${p.id}">Usar</button>`}<button class="b alt sm" data-ren="${p.id}">Renombrar</button>${ROOT.perfiles.length>1?`<button class="b alt sm dng" data-del="${p.id}">Eliminar</button>`:""}</div>`).join("");
 document.getElementById("padd").disabled=ROOT.perfiles.length>=8}
 document.getElementById("proflist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const msg=document.getElementById("pmsg");
 if(b.dataset.use){useProfile(b.dataset.use);renderHome();msg.textContent="";return}
@@ -1147,55 +1208,57 @@ document.getElementById("reset").addEventListener("click",()=>{const m=document.
 /* ---------- Mapas ---------- */
 const MXV=(()=>{const a=PJ(-118.6,33.0),b=PJ(-85.0,14.2);return [a[0],a[1],b[0]-a[0],b[1]-a[1]].map(v=>+v.toFixed(1))})(),TV=GEO.view.terr;
 const pt=(lon,lat)=>PJ(lon,lat).map(v=>+v.toFixed(1));
-const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||3.4}"${o.a?` text-anchor="${o.a}"`:""}${o.i?' font-style="italic"':""}${o.w?` font-weight="${o.w}"`:""}${o.c?` fill="${o.c}"`:""}${o.r?` transform="rotate(${o.r} ${x} ${y})"`:""} class="mt">${esc(t)}</text>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||4.4}" stroke="#fff" stroke-width="${((o.s||4.4)*.3).toFixed(2)}" paint-order="stroke" stroke-linejoin="round"${o.a?` text-anchor="${o.a}"`:""}${o.i?' font-style="italic"':""}${o.w?` font-weight="${o.w}"`:""}${o.c?` fill="${o.c}"`:""}${o.r?` transform="rotate(${o.r} ${x} ${y})"`:""} class="mt">${esc(t)}</text>`;
 function base(states,opt={}){const nb=["USA","GTM","BLZ","HND","SLV","CUB"].map(k=>`<path d="${GEO.countries[k]}"/>`).join("");
 return `<rect x="${MXV[0]-200}" y="${MXV[1]-200}" width="${MXV[2]+400}" height="${MXV[3]+400}" fill="#e9f2f6"/><g fill="#f1efe9" stroke="#9aa3a8" stroke-width=".35">${nb}</g><g fill="${opt.fill||"#fbf6ea"}" stroke="${opt.stroke||"#4a4038"}" stroke-width="${opt.sw||.45}" stroke-linejoin="round">${states}</g>`}
-const allStates=()=>GEO.states.map(s=>`<path d="${s[1]}"/>`).join("");
+const allStates=()=>GEO.states.map((s,i)=>`<path data-st="${i}" d="${s[1]}"/>`).join("");
 const riversSVG=(w=.6)=>`<g fill="none" stroke="#2a7ab0" stroke-width="${w}" stroke-linecap="round">${["Río Bravo","Usumacinta","Grijalva","Balsas","Lerma","Santiago","Pánuco","Papaloapan","Conchos","Yaqui","Coatzacoalcos","Fuerte","Colorado"].map(k=>GEO.rivers[k]?`<path d="${GEO.rivers[k]}"/>`:"").join("")}</g><path d="${GEO.lakes}" fill="#2a7ab0"/>`;
-const SEAS=()=>[T(...pt(-109.5,16.6),"Océano Pacífico",{s:6,i:1,c:"#3a6f8f",a:"middle"}),T(...pt(-93.2,23.6),"Golfo de México",{s:5.2,i:1,c:"#3a6f8f",a:"middle"}),T(...pt(-111.6,28.9),"Golfo de California",{s:3.2,i:1,c:"#3a6f8f",r:48,a:"middle"}),T(...pt(-86.2,18.6),"Mar Caribe",{s:3.4,i:1,c:"#3a6f8f",a:"middle"})].join("");
-function pins(L,col){return L.map((p,i)=>{const [x,y]=pt(p[1],p[2]);const n=p[4]||"";return `<circle cx="${x}" cy="${y}" r="${p[5]||1.3}" fill="${col}" stroke="#fff" stroke-width=".5"/>${p[0]?T(x+(p[3]?.[0]??2.2),y+(p[3]?.[1]??1.2),p[0],{s:p[6]||3.1,a:p[3]?.[2]}):""}`}).join("")}
-function numPins(L,col){return L.map((p,i)=>{const [x,y]=pt(p[1],p[2]);const [dx,dy]=p[3]||[0,0];const lx=x+dx,ly=y+dy;return `${dx||dy?`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#4a4038" stroke-width=".3"/>`:""}<circle cx="${x}" cy="${y}" r=".9" fill="${col}"/><circle cx="${lx}" cy="${ly}" r="2.7" fill="${col}" stroke="#fff" stroke-width=".4"/><text x="${lx}" y="${ly+1.15}" font-size="3.1" text-anchor="middle" fill="#fff" font-weight="700" class="mt">${i+1}</text>`}).join("")}
-const STATEPOS={"Ciudad de México":[-99.13,19.43,[-4.5,-7]],"Morelos":[-99.1,18.75,[3,4]],"Tlaxcala":[-98.17,19.42,[5,-5]],"Estado de México":[-99.7,19.45,[-5,-2]],"Aguascalientes":[-102.35,22.0,[-4,-5]],"Querétaro":[-99.9,20.85,[1,-4]],"Hidalgo":[-98.9,20.5,[3,-3]],"Colima":[-103.9,19.1,[-4,3]],"Puebla":[-97.9,18.6,[3,4]],"Guanajuato":[-101.0,21.0,[0,0]],"Tabasco":[-92.7,17.95,[0,-1]],"Nayarit":[-104.8,21.8,[0,0]],"Veracruz":[-96.8,19.6,[3,1]],"Yucatán":[-89.0,20.7,[0,0]],"Quintana Roo":[-88.3,19.4,[0,0]],"Campeche":[-90.3,18.8,[0,0]],"Tamaulipas":[-98.6,24.3,[0,0]],"Baja California Sur":[-111.6,25.6,[0,0]],"Baja California":[-115.2,30.4,[0,0]],"Sinaloa":[-107.4,25.0,[0,0]],"Michoacán":[-101.8,19.2,[0,0]],"Guerrero":[-100.0,17.6,[0,0]],"Oaxaca":[-96.5,16.9,[0,0]],"Chiapas":[-92.6,16.4,[0,0]],"Jalisco":[-103.6,20.4,[0,0]],"Zacatecas":[-102.8,23.4,[0,0]],"San Luis Potosí":[-100.6,22.6,[0,0]],"Nuevo León":[-99.9,25.3,[0,0]],"Coahuila":[-102.3,27.3,[0,0]],"Durango":[-104.9,24.8,[0,0]],"Chihuahua":[-106.4,28.8,[0,0]],"Sonora":[-110.7,29.6,[0,0]]};
+const SEAS=()=>[T(...pt(-109.5,16.6),"Océano Pacífico",{s:7.5,i:1,c:"#3a6f8f",a:"middle"}),T(...pt(-93.2,23.6),"Golfo de México",{s:6.5,i:1,c:"#3a6f8f",a:"middle"}),T(...pt(-111.9,28.6),"Golfo de California",{s:4.2,i:1,c:"#3a6f8f",r:48,a:"middle"}),T(...pt(-86.0,18.9),"Mar Caribe",{s:4.4,i:1,c:"#3a6f8f",a:"middle"})].join("");
+function pins(L,col){return L.map((p,i)=>{const [x,y]=pt(p[1],p[2]);const n=p[4]||"";return `<circle cx="${x}" cy="${y}" r="${p[5]||1.6}" fill="${col}" stroke="#fff" stroke-width=".6"/>${p[0]?T(x+(p[3]?.[0]??2.2),y+(p[3]?.[1]??1.4),p[0],{s:p[6]||4.2,a:p[3]?.[2]}):""}`}).join("")}
+function numPins(L,col){return L.map((p,i)=>{const [x,y]=pt(p[1],p[2]);const [dx,dy]=p[3]||[0,0];const lx=x+dx,ly=y+dy;return `<g data-pin="${i}">${dx||dy?`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#4a4038" stroke-width=".5"/>`:""}<circle cx="${x}" cy="${y}" r="1.2" fill="${col}" stroke="#fff" stroke-width=".4"/><circle cx="${lx}" cy="${ly}" r="3.8" fill="${col}" stroke="#fff" stroke-width=".6"/><text x="${lx}" y="${ly+1.55}" font-size="4.4" text-anchor="middle" fill="#fff" font-weight="800" class="mt">${i+1}</text></g>`}).join("")}
+const STATEPOS={"Ciudad de México":[-99.13,19.43,[-6,-10]],"Morelos":[-99.1,18.75,[3,6]],"Tlaxcala":[-98.17,19.42,[8,-6]],"Estado de México":[-99.7,19.45,[-8,-1]],"Aguascalientes":[-102.35,22.0,[-6,-6]],"Querétaro":[-99.9,20.85,[0,-6]],"Hidalgo":[-98.9,20.5,[5,-4]],"Colima":[-103.9,19.1,[-5,4]],"Puebla":[-97.9,18.6,[5,5]],"Guanajuato":[-101.0,21.0,[0,0]],"Tabasco":[-92.7,17.95,[0,-1]],"Nayarit":[-104.8,21.8,[0,0]],"Veracruz":[-96.8,19.6,[3,1]],"Yucatán":[-89.0,20.7,[0,0]],"Quintana Roo":[-88.3,19.4,[0,0]],"Campeche":[-90.3,18.8,[0,0]],"Tamaulipas":[-98.6,24.3,[0,0]],"Baja California Sur":[-111.6,25.6,[0,0]],"Baja California":[-115.2,30.4,[0,0]],"Sinaloa":[-107.4,25.0,[0,0]],"Michoacán":[-101.8,19.2,[0,0]],"Guerrero":[-100.0,17.6,[0,0]],"Oaxaca":[-96.5,16.9,[0,0]],"Chiapas":[-92.6,16.4,[0,0]],"Jalisco":[-103.6,20.4,[0,0]],"Zacatecas":[-102.8,23.4,[0,0]],"San Luis Potosí":[-100.6,22.6,[0,0]],"Nuevo León":[-99.9,25.3,[0,0]],"Coahuila":[-102.3,27.3,[0,0]],"Durango":[-104.9,24.8,[0,0]],"Chihuahua":[-106.4,28.8,[0,0]],"Sonora":[-110.7,29.6,[0,0]]};
 const CAPPOS={"Aguascalientes":[-102.29,21.88],"Mexicali":[-115.47,32.63],"La Paz":[-110.31,24.14],"San Francisco de Campeche":[-90.53,19.85],"Tuxtla Gutiérrez":[-93.12,16.75],"Chihuahua":[-106.09,28.63],"Saltillo":[-101.0,25.42],"Colima":[-103.72,19.24],"Victoria de Durango":[-104.67,24.02],"Guanajuato":[-101.26,21.02],"Chilpancingo":[-99.5,17.55],"Pachuca":[-98.73,20.12],"Guadalajara":[-103.35,20.67],"Toluca":[-99.66,19.29],"Morelia":[-101.19,19.7],"Cuernavaca":[-99.23,18.92],"Tepic":[-104.89,21.5],"Monterrey":[-100.31,25.69],"Oaxaca de Juárez":[-96.73,17.06],"Puebla de Zaragoza":[-98.21,19.04],"Santiago de Querétaro":[-100.39,20.59],"Chetumal":[-88.3,18.5],"San Luis Potosí":[-100.98,22.15],"Culiacán":[-107.39,24.8],"Hermosillo":[-110.96,29.07],"Villahermosa":[-92.93,17.99],"Ciudad Victoria":[-99.14,23.74],"Tlaxcala":[-98.24,19.32],"Xalapa":[-96.92,19.54],"Mérida":[-89.62,20.97],"Zacatecas":[-102.58,22.77]};
 function legendList(items,x0,y0,cols,colW,lh,fs){return items.map((t,i)=>{const c=Math.floor(i/Math.ceil(items.length/cols)),r=i%Math.ceil(items.length/cols);return Array.isArray(t)?`<rect x="${x0+c*colW}" y="${y0+r*lh-fs+1}" width="${fs}" height="${fs}" fill="${t[0]}" stroke="#4a4038" stroke-width=".6"/><text x="${x0+c*colW+fs+6}" y="${y0+r*lh}" font-size="${fs}" class="mt">${t[1]}</text>`:`<text x="${x0+c*colW}" y="${y0+r*lh}" font-size="${fs}" class="mt">${t}</text>`}).join("")}
 const MAPS=[
 {id:"estados",t:"Estados y capitales",sub:"Los 31 estados y la Ciudad de México, con sus capitales",draw(v){const L=CAPS.map(([e,c])=>[e,c]);
- const nums=L.map(([e],i)=>{const sp=STATEPOS[e];const [x,y]=pt(sp[0],sp[1]);const [dx,dy]=sp[2]||[0,0];return `${dx||dy?`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="#4a4038" stroke-width=".3"/>`:""}<circle cx="${x+dx}" cy="${y+dy}" r="2.8" fill="#00613f" stroke="#fff" stroke-width=".4"/><text x="${x+dx}" y="${y+dy+1.15}" font-size="3" text-anchor="middle" fill="#fff" font-weight="700" class="mt">${i+1}</text>`}).join("");
+ const nums=L.map(([e],i)=>{const sp=STATEPOS[e];const [x,y]=pt(sp[0],sp[1]);const [dx,dy]=sp[2]||[0,0];return `${dx||dy?`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="#4a4038" stroke-width=".3"/>`:""}<circle cx="${x+dx}" cy="${y+dy}" r="3.4" fill="#00613f" stroke="#fff" stroke-width=".5"/><text x="${x+dx}" y="${y+dy+1.4}" font-size="4" text-anchor="middle" fill="#fff" font-weight="800" class="mt">${i+1}</text>`}).join("");
  const caps=v==="practica"?"":L.map(([,c])=>{const [x,y]=pt(...CAPPOS[c]);return `<rect x="${x-.9}" y="${y-.9}" width="1.8" height="1.8" fill="#d1006f" stroke="#fff" stroke-width=".3"/>`}).join("");
  const [cx,cy]=pt(-99.13,19.43),cdmx=`${v==="practica"?"":`<polygon points="${cx},${cy-1.8} ${cx+.6},${cy-.4} ${cx+1.8},${cy-.3} ${cx+.8},${cy+.5} ${cx+1.1},${cy+1.8} ${cx},${cy+1} ${cx-1.1},${cy+1.8} ${cx-.8},${cy+.5} ${cx-1.8},${cy-.3} ${cx-.6},${cy-.4}" fill="#d1006f"/>`}`;
  return {map:base(allStates())+SEAS()+nums+caps+cdmx,legend:{title:v==="practica"?"Escriba el estado y su capital":"Estado — capital",items:L.map(([e,c],i)=>v==="practica"?`${i+1}. ______________ — ______________`:`${i+1}. ${e} — ${c}`).concat([v==="practica"?"★ Capital del país: ______________":"★ Ciudad de México: capital del país"]),sym:v==="practica"?"":"■ capital del estado"}}}},
-{id:"relieve",t:"Relieve, volcanes y aguas",sub:"Sierras, volcanes, ríos, lagos y mares",draw(){const V=[["Pico de Orizaba (Citlaltépetl)",-97.27,19.03,[2,1.2]],["Popocatépetl",-98.62,19.02,[1.5,5.6]],["Iztaccíhuatl",-98.64,19.18,[-2,-1.5,"end"]],["Nevado de Toluca",-99.76,19.11,[-2,3.2,"end"]],["Paricutín",-102.25,19.49,[-2,-1.2,"end"]],["Volcán de Colima",-103.62,19.51,[-2,3.6,"end"]]];
- const vol=V.map(p=>{const [x,y]=pt(p[1],p[2]);return `<polygon points="${x},${y-2} ${x+1.8},${y+1.2} ${x-1.8},${y+1.2}" fill="#8a4b2a"/>`+T(x+p[3][0],y+p[3][1],p[0],{s:2.9,a:p[3][2]})}).join("");
+{id:"relieve",t:"Relieve, volcanes y aguas",sub:"Sierras, volcanes, ríos, lagos y mares",draw(){const V=[["Pico de Orizaba (Citlaltépetl)",-97.27,19.03,[2,1.2]],["Popocatépetl",-98.62,19.02,[1.6,7]],["Iztaccíhuatl",-98.64,19.18,[-2,-2,"end"]],["Nevado de Toluca",-99.76,19.11,[-2,4.2,"end"]],["Paricutín",-102.25,19.49,[-2,-1.2,"end"]],["Volcán de Colima",-103.62,19.51,[-2,4.6,"end"]]];
+ const vol=V.map(p=>{const [x,y]=pt(p[1],p[2]);return `<polygon points="${x},${y-2.6} ${x+2.3},${y+1.5} ${x-2.3},${y+1.5}" fill="#8a4b2a" stroke="#fff" stroke-width=".4"/>`+T(x+p[3][0],y+p[3][1],p[0],{s:3.9,a:p[3][2]})}).join("");
  const R=[["Río Bravo",-103.7,29.9],["Conchos",-105.6,28.2],["Yaqui",-109.9,28.4],["Fuerte",-108.9,26.6],["Lerma",-100.9,20.25],["Santiago",-104.25,21.45],["Balsas",-100.9,18.1],["Pánuco",-98.5,22.2],["Papaloapan",-96.2,18.35],["Grijalva",-93.4,17.25],["Usumacinta",-91.0,17.3],["Colorado",-114.6,32.4]];
- const rl=R.map(r=>T(...pt(r[1],r[2]),r[0],{s:2.7,i:1,c:"#1d5f8a"})).join("");
- const S2=[T(...pt(-106.8,26.4),"Sierra Madre Occidental",{s:3.6,i:1,c:"#7a4a22",r:52,a:"middle",w:700}),T(...pt(-100.6,24.4),"Sierra Madre Oriental",{s:3.4,i:1,c:"#7a4a22",r:62,a:"middle",w:700}),T(...pt(-99.3,17.15),"Sierra Madre del Sur",{s:3.2,i:1,c:"#7a4a22",r:12,a:"middle",w:700}),T(...pt(-99.0,20.45),"Eje Neovolcánico",{s:3,i:1,c:"#7a4a22",a:"middle",w:700,r:-6}),T(...pt(-104.7,30.9),"Desierto de Chihuahua",{s:3,i:1,c:"#7a4a22",a:"middle"}),T(...pt(-113.6,28.1),"Península de Baja California",{s:3,i:1,c:"#555",r:56,a:"middle"}),T(...pt(-89.4,19.55),"Península de Yucatán",{s:3,i:1,c:"#555",a:"middle"}),T(...pt(-103.3,19.95),"L. de Chapala",{s:2.6,i:1,c:"#1d5f8a",a:"middle"})].join("");
+ const rl=R.map(r=>T(...pt(r[1],r[2]),r[0],{s:3.7,i:1,c:"#1d5f8a"})).join("");
+ const S2=[T(...pt(-106.8,26.4),"Sierra Madre Occidental",{s:4.6,i:1,c:"#7a4a22",r:52,a:"middle",w:700}),T(...pt(-100.6,24.4),"Sierra Madre Oriental",{s:4.4,i:1,c:"#7a4a22",r:62,a:"middle",w:700}),T(...pt(-99.3,17.15),"Sierra Madre del Sur",{s:4.2,i:1,c:"#7a4a22",r:12,a:"middle",w:700}),T(...pt(-99.0,20.45),"Eje Neovolcánico",{s:3.9,i:1,c:"#7a4a22",a:"middle",w:700,r:-6}),T(...pt(-104.7,30.9),"Desierto de Chihuahua",{s:4,i:1,c:"#7a4a22",a:"middle"}),T(...pt(-113.6,28.1),"Península de Baja California",{s:3.8,i:1,c:"#555",r:56,a:"middle"}),T(...pt(-89.4,19.55),"Península de Yucatán",{s:3.9,i:1,c:"#555",a:"middle"}),T(...pt(-103.3,19.95),"L. de Chapala",{s:3.4,i:1,c:"#1d5f8a",a:"middle"})].join("");
  const P2=pins([["Barranca del Cobre",-107.7,27.4,[2,1.2]],["Cerro de la Silla",-100.23,25.63,[2,1.2]]],"#7a4a22");
  return {map:base(allStates(),{stroke:"#b9ad9c",sw:.3})+SEAS()+riversSVG(.75)+S2+rl+vol+P2,legend:{title:"Para recordar",items:["▲ Cumbre más alta: Pico de Orizaba","  (Citlaltépetl, «cerro de la estrella»)","▲ Popocatépetl: «cerro que humea»","▲ Iztaccíhuatl: «mujer blanca»","▲ Paricutín: nació en 1943","— Río Bravo: frontera con EUA","— Usumacinta: frontera con Guatemala","● Lago más grande: Chapala","Mar de Cortés = Golfo de California","Estado más extenso: Chihuahua","Estado más pequeño: Tlaxcala"],sym:""}}}},
-{id:"meso",t:"Mesoamérica",sub:"Culturas y zonas arqueológicas",draw(){const S3=[["La Venta",-94.04,18.1,[2,1.2]],["San Lorenzo",-94.76,17.75,[-2,3,"end"]],["Teotihuacan",-98.84,19.69,[2,-1]],["Tenochtitlan (CDMX)",-99.13,19.43,[-2,-.4,"end"]],["Cuicuilco",-99.18,19.3,[-2,3,"end"]],["Cholula",-98.3,19.06,[2,2.6]],["Tula",-99.34,20.06,[-2,-1,"end"]],["El Tajín",-97.38,20.45,[2,1.2]],["Monte Albán",-96.77,17.04,[-2,1.2,"end"]],["Mitla",-96.36,16.92,[2,2.4]],["Palenque",-91.98,17.48,[2,1.2]],["Calakmul",-89.81,18.11,[2,1.2]],["Uxmal",-89.77,20.36,[-2,1.2,"end"]],["Chichén Itzá",-88.57,20.68,[2,-1]],["Tzintzuntzan",-101.58,19.63,[0,-2.6,"middle"]],["Paquimé",-107.95,30.37,[2,1.2]]];
- const C3=[["Olmecas",-95.1,18.7,"#a0621a"],["Mayas",-90.4,19.2,"#0f7b6c"],["Zapotecas y mixtecos",-96.9,16.4,"#6d4bb3"],["Altiplano: teotihuacanos,",-100.4,21.35,"#b0003a"],["toltecas y mexicas",-100.4,20.95,"#b0003a"],["Totonacos",-96.9,20.95,"#1f5fa8","start"],["Purépechas",-102.4,18.75,"#2f7d32"]].map(c=>T(...pt(c[1],c[2]),c[0],{s:3.6,i:1,w:700,c:c[3],a:c[4]||"middle"})).join("");
- return {map:base(allStates(),{stroke:"#cdbfa9",sw:.3,fill:"#f6ecd6"})+SEAS()+C3+pins(S3,"#1b1b1b"),legend:{title:"Para recordar",items:["Olmecas (Preclásico): «cultura madre»,","  cabezas colosales en La Venta y San Lorenzo","Teotihuacan (Clásico): pirámides","  del Sol y de la Luna","Zapotecas: capital en Monte Albán","Mayas: Palenque, Calakmul, Chichén Itzá","Toltecas (Posclásico): Tula, los atlantes","Mexicas: Tenochtitlan (1325–1521)","Paquimé: gran ciudad del norte, ya fuera","  de Mesoamérica (Oasisamérica)"],sym:"● zona arqueológica"}}}},
-{id:"indep",t:"La Independencia (1810–1821)",sub:"Lugares clave, en orden",draw(){const E=[["Querétaro",-100.39,20.59,[-6,-5]],["Dolores",-100.93,21.16,[-6,-6]],["Guanajuato",-101.26,21.02,[-7,2]],["Monte de las Cruces",-99.33,19.3,[-6,-4]],["Puente de Calderón",-103.0,20.6,[-5,-5]],["Chihuahua",-106.09,28.63,[5,0]],["Cuautla",-98.95,18.81,[4,4]],["Chilpancingo",-99.5,17.55,[-5,3]],["Apatzingán",-102.35,19.09,[-6,2]],["Ecatepec",-99.05,19.6,[5,-4]],["Iguala",-99.54,18.34,[-6,2]],["Córdoba",-96.93,18.88,[5,2]],["Ciudad de México",-99.13,19.43,[1,7]]];
+{id:"meso",t:"Mesoamérica",sub:"Culturas y zonas arqueológicas",draw(){const S3=[["San Lorenzo",-94.76,17.75,[-6,8]],["La Venta",-94.04,18.1,[6,-6]],["Monte Albán",-96.77,17.04,[-8,6]],["Cuicuilco",-99.18,19.3,[-8,8]],["Teotihuacan",-98.84,19.69,[6,-10]],["Palenque",-91.98,17.48,[0,8]],["Calakmul",-89.81,18.11,[6,6]],["Cholula",-98.3,19.06,[10,6]],["El Tajín",-97.38,20.45,[8,-6]],["Mitla",-96.36,16.92,[8,6]],["Tula",-99.34,20.06,[-6,-10]],["Chichén Itzá",-88.57,20.68,[6,-8]],["Uxmal",-89.77,20.36,[-6,-8]],["Paquimé",-107.95,30.37,[6,0]],["Tzintzuntzan",-101.58,19.63,[-4,-9]],["Tenochtitlan",-99.13,19.43,[-12,0]]];
+ const C3=[["Olmecas",-95.6,18.75,"#a0621a"],["Mayas",-90.5,19.4,"#0f7b6c"],["Zapotecas y mixtecos",-97.6,15.55,"#6d4bb3"],["Altiplano: teotihuacanos,",-101.0,22.2,"#b0003a"],["toltecas y mexicas",-101.0,21.7,"#b0003a"],["Totonacos",-96.6,21.4,"#1f5fa8","start"],["Purépechas",-102.6,18.6,"#2f7d32"]].map(c=>T(...pt(c[1],c[2]),c[0],{s:4.4,i:1,w:700,c:c[3],a:c[4]||"middle"})).join("");
+ return {map:base(allStates(),{stroke:"#cdbfa9",sw:.3,fill:"#f6ecd6"})+SEAS()+C3+numPins(S3,"#1b1b1b"),legend:{title:"Zonas arqueológicas",items:["1. San Lorenzo (olmeca)","2. La Venta (olmeca)","3. Monte Albán (zapoteca)","4. Cuicuilco (Preclásico)","5. Teotihuacan (Clásico)","6. Palenque (maya)","7. Calakmul (maya)","8. Cholula","9. El Tajín (totonaca)","10. Mitla (zapoteca y mixteca)","11. Tula (tolteca)","12. Chichén Itzá (maya)","13. Uxmal (maya)","14. Paquimé (fuera de Mesoamérica)","15. Tzintzuntzan (purépecha)","16. Tenochtitlan (mexica), hoy CDMX"],sym:""}}}},
+{id:"indep",t:"La Independencia (1810–1821)",sub:"Lugares clave, en orden",draw(){const E=[["Querétaro",-100.39,20.59,[8,-8]],["Dolores",-100.93,21.16,[-2,-10]],["Guanajuato",-101.26,21.02,[-10,-4]],["Monte de las Cruces",-99.33,19.3,[-12,2]],["Puente de Calderón",-103.0,20.6,[-4,-8]],["Chihuahua",-106.09,28.63,[7,0]],["Cuautla",-98.95,18.81,[10,8]],["Chilpancingo",-99.5,17.55,[6,8]],["Apatzingán",-102.35,19.09,[-8,6]],["Ecatepec",-99.05,19.6,[10,-8]],["Iguala",-99.54,18.34,[-10,8]],["Córdoba",-96.93,18.88,[8,6]],["Ciudad de México",-99.13,19.43,[12,1]]];
  return {map:base(allStates(),{stroke:"#c9c1b4",sw:.3})+SEAS()+numPins(E,"#00613f"),legend:{title:"Qué pasó en cada lugar",items:["1. Conspiración de Querétaro (1810)","2. Grito de Dolores, 16 sept 1810","3. Toma de la Alhóndiga de Granaditas","4. Triunfo insurgente: Monte de las Cruces","5. Derrota en Puente de Calderón (1811)","6. Hidalgo es fusilado (1811)","7. Sitio de Cuautla: Morelos resiste (1812)","8. Congreso y Sentimientos de la Nación (1813)","9. Constitución de Apatzingán (1814)","10. Morelos es fusilado (1815)","11. Plan de Iguala (24 feb 1821)","12. Tratados de Córdoba (24 ago 1821)","13. Entra el Ejército Trigarante (27 sept 1821)"],sym:""}}}},
-{id:"rev",t:"La Revolución (1906–1920)",sub:"Lugares clave",draw(){const E=[["Cananea",-110.3,30.99,[5,-3]],["Río Blanco",-97.15,18.83,[6,3]],["Puebla",-98.21,19.04,[6,-2]],["Ciudad Juárez",-106.42,31.69,[5,-3]],["Ayoxustla",-98.7,18.25,[5,4]],["Ciudad de México",-99.13,19.43,[-6,-5]],["Zacatecas",-102.58,22.77,[-6,-3]],["Aguascalientes",-102.29,21.88,[-7,2]],["Celaya",-100.81,20.52,[-6,4]],["Querétaro",-100.39,20.59,[2,-6]],["Chinameca",-98.99,18.62,[-6,3]],["Torreón",-103.41,25.54,[-6,-2]]];
+{id:"rev",t:"La Revolución (1906–1920)",sub:"Lugares clave",draw(){const E=[["Cananea",-110.3,30.99,[7,-4]],["Río Blanco",-97.15,18.83,[10,4]],["Puebla",-98.21,19.04,[8,-8]],["Ciudad Juárez",-106.42,31.69,[7,-4]],["Ayoxustla",-98.7,18.25,[6,12]],["Ciudad de México",-99.13,19.43,[-8,-10]],["Zacatecas",-102.58,22.77,[-10,-6]],["Aguascalientes",-102.29,21.88,[-10,2]],["Celaya",-100.81,20.52,[-10,-6]],["Querétaro",-100.39,20.59,[6,-10]],["Chinameca",-98.99,18.62,[-8,10]],["Torreón",-103.41,25.54,[-8,-3]]];
  return {map:base(allStates(),{stroke:"#c9c1b4",sw:.3})+SEAS()+numPins(E,"#c1121f"),legend:{title:"Qué pasó en cada lugar",items:["1. Huelga de Cananea (1906)","2. Huelga de Río Blanco (1907)","3. Carmen Serdán resiste en su casa (18 nov 1910)","4. Toma de Ciudad Juárez; renuncia de Díaz (1911)","5. Plan de Ayala, de Zapata (1911)","6. Decena Trágica (1913)","7. Toma de Zacatecas por Villa (1914)","8. Convención de Aguascalientes (1914)","9. Batallas de Celaya (1915)","10. Constitución del 5 feb 1917","11. Asesinato de Zapata (1919)","12. Tomas de Torreón por la División del Norte (1913 y 1914)"],sym:""}}}},
 {id:"territorio",t:"La pérdida del territorio (1836–1853)",sub:"Lo que México perdió frente a Estados Unidos",view:"terr",draw(){const U=GEO.us,f=(k,c)=>`<path d="${U[k][0]}" fill="${c}"/>`;
- const lab=(k,t)=>T(U[k][1],U[k][2],t,{s:3.6,a:"middle",w:700,c:"#4a4038"});
- return {map:`<rect x="${TV[0]-200}" y="${TV[1]-200}" width="${TV[2]+400}" height="${TV[3]+400}" fill="#e9f2f6"/><g fill="#f1efe9" stroke="#9aa3a8" stroke-width=".35"><path d="${GEO.countries.USA}"/>${["GTM","BLZ","HND","SLV","CUB"].map(k=>`<path d="${GEO.countries[k]}"/>`).join("")}</g><path d="${GEO.countries.MEX}" fill="#fbf6ea" stroke="#4a4038" stroke-width=".5"/>`+f("Texas","#e7a7c8")+["California","Nevada","Utah","Arizona","New Mexico"].map(k=>f(k,"#f2c98a")).join("")+`<path d="${GEO.mesilla}" fill="#c1121f" opacity=".75"/><g fill="none" stroke="#7d6f60" stroke-width=".35">${Object.values(U).map(x=>`<path d="${x[0]}"/>`).join("")}</g>`+lab("Texas","Texas")+lab("California","California")+lab("Nevada","Nevada")+lab("Utah","Utah")+lab("Arizona","Arizona")+lab("New Mexico","Nuevo México")+T(...pt(-104,24.5),"MÉXICO HOY",{s:5,a:"middle",w:700,c:"#00613f"})+T(...pt(-100,39.5),"ESTADOS UNIDOS",{s:5,a:"middle",w:700,c:"#666"}),legend:{title:"Leyenda (límites aproximados)",items:[["#e7a7c8","Texas: se independiza en 1836"],"  y EUA la anexa en 1845",["#f2c98a","Cedido en el Tratado de"],"  Guadalupe Hidalgo (1848)",["#c1121f","Venta de La Mesilla (1853)"],"","En total, México perdió casi la mitad","de su territorio.","","También se perdieron partes de Colorado,","Kansas, Oklahoma y Wyoming (no se","dibujan). Los colores siguen los límites","actuales de los estados de EUA."],sym:""}}}},
-{id:"sabores",t:"Tradiciones y sabores",sub:"Dónde nace cada tradición",draw(){const E=[["Puebla",-98.21,19.04,[5,3]],["Yucatán",-89.62,20.97,[0,-6]],["Oaxaca",-96.73,17.06,[3,6]],["Tequila, Jalisco",-103.84,20.88,[-6,-3]],["Guadalajara",-103.35,20.67,[-6,4]],["Papantla",-97.32,20.45,[6,-1]],["Monterrey",-100.31,25.69,[6,-1]],["Pátzcuaro",-101.6,19.52,[-7,3]],["Santuarios monarca",-100.27,19.6,[2,-7]],["Sierra Tarahumara",-107.6,27.7,[-6,-2]],["Wixárika",-104.2,22.0,[-6,-3]],["Xochimilco",-99.1,19.26,[6,5]],["Basílica de Guadalupe",-99.12,19.48,[8,-4]]];
+ const lab=(k,t)=>T(U[k][1],U[k][2],t,{s:4.8,a:"middle",w:700,c:"#4a4038"});
+ return {map:`<rect x="${TV[0]-200}" y="${TV[1]-200}" width="${TV[2]+400}" height="${TV[3]+400}" fill="#e9f2f6"/><g fill="#f1efe9" stroke="#9aa3a8" stroke-width=".35"><path d="${GEO.countries.USA}"/>${["GTM","BLZ","HND","SLV","CUB"].map(k=>`<path d="${GEO.countries[k]}"/>`).join("")}</g><path d="${GEO.countries.MEX}" fill="#fbf6ea" stroke="#4a4038" stroke-width=".5"/>`+f("Texas","#e7a7c8")+["California","Nevada","Utah","Arizona","New Mexico"].map(k=>f(k,"#f2c98a")).join("")+`<path d="${GEO.mesilla}" fill="#c1121f" opacity=".75"/><g fill="none" stroke="#7d6f60" stroke-width=".35">${Object.values(U).map(x=>`<path d="${x[0]}"/>`).join("")}</g>`+lab("Texas","Texas")+lab("California","California")+lab("Nevada","Nevada")+lab("Utah","Utah")+lab("Arizona","Arizona")+lab("New Mexico","Nuevo México")+T(...pt(-104,24.5),"MÉXICO HOY",{s:6.5,a:"middle",w:700,c:"#00613f"})+T(...pt(-100,39.5),"ESTADOS UNIDOS",{s:6.5,a:"middle",w:700,c:"#666"}),legend:{title:"Leyenda (límites aproximados)",items:[["#e7a7c8","Texas: se independiza en 1836"],"  y EUA la anexa en 1845",["#f2c98a","Cedido en el Tratado de"],"  Guadalupe Hidalgo (1848)",["#c1121f","Venta de La Mesilla (1853)"],"","En total, México perdió casi la mitad","de su territorio.","","También se perdieron partes de Colorado,","Kansas, Oklahoma y Wyoming (no se","dibujan). Los colores siguen los límites","actuales de los estados de EUA."],sym:""}}}},
+{id:"sabores",t:"Tradiciones y sabores",sub:"Dónde nace cada tradición",draw(){const E=[["Puebla",-98.21,19.04,[10,6]],["Yucatán",-89.62,20.97,[0,-8]],["Oaxaca",-96.73,17.06,[4,8]],["Tequila, Jalisco",-103.84,20.88,[-10,-6]],["Guadalajara",-103.35,20.67,[-8,8]],["Papantla",-97.32,20.45,[10,-4]],["Monterrey",-100.31,25.69,[8,-2]],["Pátzcuaro",-101.6,19.52,[-6,10]],["Santuarios monarca",-100.27,19.6,[-4,-12]],["Sierra Tarahumara",-107.6,27.7,[-8,-3]],["Wixárika",-104.2,22.0,[-10,-8]],["Xochimilco",-99.1,19.26,[2,14]],["Basílica de Guadalupe",-99.12,19.48,[10,-8]]];
  return {map:base(allStates(),{stroke:"#cdbfa9",sw:.3,fill:"#fbf1e2"})+SEAS()+numPins(E,"#d1006f"),legend:{title:"Para recordar",items:["1. Mole poblano, chiles en nogada, talavera","2. Cochinita pibil","3. Guelaguetza, siete moles, mezcal, chapulines","4. Tequila (agave azul)","5. Mariachi, birria, torta ahogada","6. Voladores de Papantla, vainilla","7. Cabrito","8. Noche de Muertos (lago de Pátzcuaro)","9. Mariposa monarca (Michoacán y Edomex)","10. Rarámuri, corredores","11. Arte wixárika de chaquira","12. Chinampas de Xochimilco","13. 12 de diciembre: Virgen de Guadalupe"],sym:""}}}}
 ];
 let GID=0;const GRECA=(x,y,w,h,col)=>{const id="gp"+(++GID);return `<defs><pattern id="${id}" width="14" height="7" patternUnits="userSpaceOnUse"><path d="M0 6.3H14M3 6.3V.8H11V4.7H7V2.9" fill="none" stroke="${col}" stroke-width=".9"/></pattern></defs><rect x="${x}" y="${y}" width="${w}" height="7" fill="url(#${id})"/><rect x="${x}" y="${y+h-7}" width="${w}" height="7" fill="url(#${id})" transform="rotate(180 ${x+w/2} ${y+h-3.5})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${col}" stroke-width="1"/>`};
-function mapPage(id,v){const M=MAPS.find(m=>m.id===id),d=M.draw(v),vb=M.view==="terr"?TV:MXV;const leg=d.legend;const lh=leg.items.length>20?13.6:16.5,fs=leg.items.length>20?10.2:11.2;
+function wrapLeg(items,n){const out=[];for(const t of items){if(Array.isArray(t)){out.push(t);continue}const w=wrapT(t,n,99);w.forEach((l,k)=>out.push(k?"   "+l:l))}return out}
+function mapPage(id,v){const M=MAPS.find(m=>m.id===id),d=M.draw(v),vb=M.view==="terr"?TV:MXV;const leg=d.legend;const terr=M.view==="terr";
+const many=leg.items.length>20,fs=many?12:14,lw=terr?340:250,n=Math.floor(lw/(fs*.54)),items=wrapLeg(leg.items,n),lh=many?15.4:19.5;
 return `<svg class="page" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">${GRECA(8,8,984,634,"#00613f")}
-<text x="30" y="46" font-size="26" font-weight="800" fill="#13201a">${esc(M.t)}${v==="practica"?" · para practicar":""}</text><text x="30" y="68" font-size="13" fill="#5a6b62">${esc(M.sub)}</text>
-<svg x="24" y="78" width="${M.view==="terr"?560:700}" height="540" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet">${d.map}</svg>
-<g transform="translate(${M.view==="terr"?610:732},104)"><text font-size="13" font-weight="800" fill="#00613f" class="mt">${esc(leg.title)}</text>${legendList(leg.items.map(t=>Array.isArray(t)?[t[0],esc(t[1])]:esc(t)),0,22,1,0,lh,fs)}${leg.sym?`<text y="${30+leg.items.length*lh}" font-size="${fs}" fill="#d1006f" class="mt">${esc(leg.sym)}</text>`:""}</g>
-<text x="970" y="630" font-size="8.5" fill="#5a6b62" text-anchor="end">Naturalización MX · Límites: Natural Earth (dominio público), simplificados · ${M.view==="terr"?"Límites históricos aproximados":"Ubicaciones aproximadas"}</text></svg>`}
+<text x="30" y="46" font-size="26" font-weight="800" fill="#13201a">${esc(M.t)}${v==="practica"?" · para practicar":""}</text><text x="30" y="68" font-size="14" fill="#5a6b62">${esc(M.sub)}</text>
+<svg x="20" y="76" width="${terr?560:700}" height="548" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet">${d.map}</svg>
+<g class="leg" transform="translate(${terr?600:728},102)"><text font-size="15" font-weight="800" fill="#00613f" class="mt">${esc(leg.title)}</text>${legendList(items.map(t=>Array.isArray(t)?[t[0],esc(t[1])]:esc(t)),0,24,1,0,lh,fs)}${leg.sym?`<text y="${34+items.length*lh}" font-size="${fs}" fill="#d1006f" class="mt">${esc(leg.sym)}</text>`:""}</g>
+<text x="970" y="632" font-size="9" fill="#5a6b62" text-anchor="end">Naturalización MX · Límites: Natural Earth (dominio público), simplificados · ${terr?"Límites históricos aproximados":"Ubicaciones aproximadas"}</text></svg>`}
 
 /* ---------- Flechas del tiempo ---------- */
 const ARROWS=[
-{id:"panorama",t:"Panorama: de Tenochtitlan a hoy",a:1300,b:2030,tick:50,years:[1325,1428,1521,1535,1551,1767,1810,1821,1847,1857,1862,1867,1876,1910,1917,1938,1968,1994,2000,2024]},
-{id:"meso",t:"Mesoamérica",a:-2600,b:1560,tick:500,per:[0,1,2],extra:[1519,1521]},
+{id:"panorama",t:"Panorama: de Tenochtitlan a hoy",a:1300,b:2030,tick:50,years:[1325,1428,1521,1535,1767,1810,1821,1847,1867,1876,1910,1917,1938,1968,2000,2024]},
+{id:"meso",t:"Mesoamérica",a:-2600,b:1560,tick:500,per:[0,1,2],extra:[1519,1521],skip:[1492]},
 {id:"virreinato",t:"Conquista y Virreinato",a:1488,b:1815,tick:25,per:[3],extra:[1492,1808,1810]},
 {id:"indep",t:"La Independencia",a:1806,b:1826,tick:2,per:[4],extra:[1822,1824]},
 {id:"xix",t:"Siglo XIX: de la Independencia al Porfiriato",a:1820,b:1880,tick:10,per:[5,6],extra:[1876]},
@@ -1203,34 +1266,50 @@ const ARROWS=[
 {id:"xx",t:"Siglos XX y XXI",a:1918,b:2030,tick:10,per:[9,10,11]}];
 const ALLEV=PER.flatMap((p,k)=>p.e.map(e=>({y:e[0],l:e[1],t:e[2],i:e[3],k})));
 const yl=y=>y<0?(-y)+" a.C.":String(y);
-function wrapT(s,n){const w=s.split(" "),L=[];let c="";for(const x of w){if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()}if(c)L.push(c);return L.slice(0,4)}
+function wrapT(s,n,max){const w=s.split(" "),L=[];let c="";for(const x of w){if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()}if(c)L.push(c);return L.slice(0,max||4)}
 function arrowPage(id){const A=ARROWS.find(a=>a.id===id);let ev;
 if(A.years){const seen=new Set();ev=ALLEV.filter(e=>A.years.includes(e.y)&&!seen.has(e.y)&&seen.add(e.y))}else ev=ALLEV.filter(e=>A.per.includes(e.k)||(A.extra||[]).includes(e.y)).filter((e,i,arr)=>arr.findIndex(x=>x.y===e.y&&x.t===e.t)===i);
-ev=ev.filter(e=>e.y>=A.a&&e.y<=A.b).sort((a,b)=>a.y-b.y);
-const X0=60,X1=930,AY=330,X=y=>X0+(y-A.a)/(A.b-A.a)*(X1-X0);
+ev=ev.filter(e=>e.y>=A.a&&e.y<=A.b&&!(A.skip||[]).includes(e.y)).sort((a,b)=>a.y-b.y);
+const X0=60,X1=930,AY=335,X=y=>X0+(y-A.a)/(A.b-A.a)*(X1-X0);
 let s=`<svg class="page" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">${GRECA(8,8,984,634,"#00613f")}<text x="30" y="46" font-size="26" font-weight="800" fill="#13201a">${esc(A.t)}</text><text x="30" y="68" font-size="13" fill="#5a6b62">Flecha del tiempo · ${yl(A.a)} – ${A.b>2026?"hoy":yl(A.b)}</text>`;
 /* bandas de periodos */
 PER.forEach((p,k)=>{const [ra,rb]=[[-2500,200],[200,900],[900,1521],[1521,1810],[1810,1821],[1821,1855],[1855,1876],[1876,1911],[1910,1920],[1920,1940],[1940,2000],[2000,2030]][k];const a=Math.max(ra,A.a),b=Math.min(rb,A.b);if(b<=a)return;const xa=X(a),xb=X(b);
-s+=`<rect x="${xa}" y="${AY-7}" width="${xb-xa}" height="14" fill="${p.c}" opacity=".85"/>`;if(xb-xa>70)s+=`<text x="${(xa+xb)/2}" y="${AY+3.5}" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">${esc(p.n)}</text>`});
-s+=`<line x1="${X0-20}" y1="${AY}" x2="${X1+26}" y2="${AY}" stroke="#13201a" stroke-width="2"/><polygon points="${X1+38},${AY} ${X1+22},${AY-8} ${X1+22},${AY+8}" fill="#13201a"/>`;
-for(let y=Math.ceil(A.a/A.tick)*A.tick;y<=A.b;y+=A.tick){const x=X(y);s+=`<line x1="${x}" y1="${AY+7}" x2="${x}" y2="${AY+13}" stroke="#13201a"/><text x="${x}" y="${AY+25}" font-size="9.5" text-anchor="middle" fill="#5a6b62">${yl(y)}</text>`}
-/* etiquetas sin encimarse: 8 carriles (4 arriba, 4 abajo); cada caja se corre a la derecha si su carril está ocupado */
-const LV=[-1,1,-2,2,-3,3,-4,4],right={},BW=120;
-ev.forEach(e=>{const x=X(e.y),wl=wrapT(e.t,23),lines=wl.length>3?[...wl.slice(0,2),wl[2]+"…"]:wl,h=16+lines.length*12,ideal=Math.min(Math.max(x-BW/2,20),980-BW);
-let best=null;for(const l of LV){const left=Math.max(ideal,(right[l]??-1e9)+8);if(left>980-BW)continue;const cost=(left-ideal)+Math.abs(l)*14;if(!best||cost<best.cost)best={l,left,cost}}
-if(!best)best={l:4,left:ideal};right[best.l]=best.left+BW;
-const up=best.l<0,d=Math.abs(best.l),bx=best.left,by=up?AY-18-(d-1)*58-h:AY+32+(d-1)*58,ax=Math.min(Math.max(x,bx+10),bx+BW-10),ay=up?by+h:by;
-s+=`<polyline points="${x},${AY+(up?-8:8)} ${x},${up?ay+8:ay-8} ${ax},${ay}" fill="none" stroke="#7d6f60" stroke-width=".8" stroke-dasharray="2 2"/><circle cx="${x}" cy="${AY}" r="3.2" fill="#fff" stroke="#13201a" stroke-width="1.3"/>
-<rect x="${bx}" y="${by}" width="${BW}" height="${h}" rx="4" fill="#fff" stroke="${PER[e.k].c}" stroke-width="1.2"/><text x="${bx+6}" y="${by+13}" font-size="10.5" font-weight="800" fill="${PER[e.k].c}">${esc(e.l)}</text>${lines.map((l,i)=>`<text x="${bx+6}" y="${by+26+i*12}" font-size="9.4" fill="#13201a">${esc(l)}</text>`).join("")}`});
+s+=`<rect x="${xa}" y="${AY-7}" width="${xb-xa}" height="14" fill="${p.c}" opacity=".9"/>`;if(xb-xa>64)s+=`<text x="${(xa+xb)/2}" y="${AY-12}" font-size="11.5" fill="${p.c}" text-anchor="middle" font-weight="800" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(p.n)}</text>`});
+s+=`<line x1="${X0-20}" y1="${AY}" x2="${X1+26}" y2="${AY}" stroke="#13201a" stroke-width="2.4"/><polygon points="${X1+40},${AY} ${X1+22},${AY-9} ${X1+22},${AY+9}" fill="#13201a"/>`;
+for(let y=Math.ceil(A.a/A.tick)*A.tick;y<=A.b;y+=A.tick){const x=X(y);s+=`<line x1="${x}" y1="${AY+7}" x2="${x}" y2="${AY+14}" stroke="#13201a"/><text x="${x}" y="${AY+28}" font-size="12" text-anchor="middle" fill="#3e4c45">${yl(y)}</text>`}
+/* etiquetas sin encimarse: 6 carriles (3 arriba, 3 abajo); cada caja se corre si su carril está ocupado */
+const LV=[-1,1,-2,2,-3,3],right={},BW=138;
+ev.forEach(e=>{const x=X(e.y),wl=wrapT(e.t,21,9),lines=wl.length>3?[...wl.slice(0,2),wl[2]+"…"]:wl,h=20+lines.length*14;
+const cands=[Math.min(Math.max(x-BW/2,16),984-BW),Math.min(Math.max(x-BW+12,16),984-BW),Math.min(Math.max(x-BW-40,16),984-BW),Math.min(Math.max(x-12,16),984-BW)];
+let best=null;for(const l of LV)for(const c of cands){const left=Math.max(c,(right[l]??-1e9)+8);if(left>984-BW)continue;const cost=Math.abs(left-(x-BW/2))+Math.abs(l)*22;if(!best||cost<best.cost)best={l,left,cost}}
+if(!best){const l=LV.reduce((a,b)=>(right[a]??0)<=(right[b]??0)?a:b);best={l,left:984-BW}}right[best.l]=best.left+BW;
+const up=best.l<0,d=Math.abs(best.l),bx=best.left,by=up?AY-30-(d-1)*72-h:AY+40+(d-1)*72,ax=Math.min(Math.max(x,bx+10),bx+BW-10),ay=up?by+h:by;
+s+=`<polyline points="${x},${AY+(up?-8:8)} ${x},${up?ay+6:ay-6} ${ax},${ay}" fill="none" stroke="#7d6f60" stroke-width=".9" stroke-dasharray="2 2"/><circle cx="${x}" cy="${AY}" r="3.6" fill="#fff" stroke="#13201a" stroke-width="1.5"/>
+<rect x="${bx}" y="${by}" width="${BW}" height="${h}" rx="5" fill="#fff" stroke="${PER[e.k].c}" stroke-width="1.5"/><text x="${bx+7}" y="${by+16}" font-size="13.5" font-weight="800" fill="${PER[e.k].c}">${esc(e.l)}</text>${lines.map((l,i)=>`<text x="${bx+7}" y="${by+31+i*14}" font-size="11.6" fill="#13201a">${esc(l)}</text>`).join("")}`});
 s+=`<text x="970" y="630" font-size="8.5" fill="#5a6b62" text-anchor="end">Naturalización MX · Escala proporcional al tiempo · Las fechas con «c.» son aproximadas</text></svg>`;return s}
 
 /* ---------- Vista Mapas ---------- */
-let mapSel="estados",mapVar="ref";
-function renderMapas(){document.getElementById("mchips").innerHTML=MAPS.map(m=>`<button class="chip" aria-pressed="${m.id===mapSel}" data-m="${m.id}">${esc(m.t)}</button>`).join("");
+let mapSel="estados",mapVar="ref",game=null;
+const PINMAPS=["meso","indep","rev","sabores"];
+function mapInfo(h){document.getElementById("minfo").innerHTML=h}
+function renderMapas(){game=null;document.getElementById("mview").classList.remove("gaming");document.getElementById("mgame2").hidden=!PINMAPS.includes(mapSel);document.getElementById("mgame1").hidden=mapSel==="territorio";mapInfo("Toque un estado o un número del mapa para ver qué es.");document.getElementById("mchips").innerHTML=MAPS.map(m=>`<button class="chip" aria-pressed="${m.id===mapSel}" data-m="${m.id}">${esc(m.t)}</button>`).join("");
 document.getElementById("mvar").hidden=mapSel!=="estados";document.getElementById("mvar").value=mapVar;
 document.getElementById("mview").innerHTML=mapPage(mapSel,mapSel==="estados"&&mapVar==="practica"?"practica":"ref")}
 document.getElementById("mchips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){mapSel=b.dataset.m;renderMapas()}});
 document.getElementById("mvar").addEventListener("change",e=>{mapVar=e.target.value;renderMapas()});
+const CAPOF=Object.fromEntries(CAPS);
+function legendOf(){const M=MAPS.find(m=>m.id===mapSel);return M.draw(mapVar).legend.items.filter(t=>typeof t==="string"&&/^\d+\./.test(t)).map(t=>t.replace(/^\d+\.\s*/,""))}
+function flash(el,c){if(!el)return;const t=el.matches("g")?el.querySelector("circle:last-of-type"):el;const o=t.getAttribute("style")||"";t.setAttribute("style","fill:"+c);setTimeout(()=>t.setAttribute("style",o),900)}
+function nextGame(){if(!game)return;const svg=document.querySelector("#mview svg.page");if(game.k==="st"){game.t=Math.floor(Math.random()*GEO.states.length);mapInfo(`<b>Juego:</b> toque <b>${esc(GEO.states[game.t][0])}</b> · aciertos ${game.ok} de ${game.n} <button class="b alt sm" id="gstop">Terminar</button>`)}
+else{const L=legendOf();game.t=Math.floor(Math.random()*L.length);mapInfo(`<b>Juego:</b> ¿dónde fue? <b>${esc(L[game.t])}</b> · aciertos ${game.ok} de ${game.n} <button class="b alt sm" id="gstop">Terminar</button>`)}}
+document.getElementById("mview").addEventListener("click",e=>{const st=e.target.closest("[data-st]"),pn=e.target.closest("[data-pin]");
+if(game){const hit=game.k==="st"?st:pn;if(!hit)return;const i=+(game.k==="st"?hit.dataset.st:hit.dataset.pin),ok=i===game.t;game.n++;if(ok)game.ok++;S.mapg=S.mapg||{n:0,ok:0};S.mapg.n++;if(ok)S.mapg.ok++;save();
+flash(hit,ok?"#2fa274":"#c1121f");if(!ok)flash(document.querySelector(`#mview [data-${game.k==="st"?"st":"pin"}="${game.t}"]`),"#2fa274");setTimeout(nextGame,ok?500:1100);return}
+if(pn){const L=legendOf();mapInfo(`<b>${+pn.dataset.pin+1}.</b> ${esc(L[+pn.dataset.pin]||"")}`);return}
+if(st){const n=GEO.states[+st.dataset.st][0];mapInfo(n==="Ciudad de México"?`<b>Ciudad de México</b>: capital del país y sede de los poderes federales.`:`<b>${esc(n)}</b> · capital: <b>${esc(CAPOF[n]||"")}</b>`)}});
+document.getElementById("minfo").addEventListener("click",e=>{if(e.target.id==="gstop"){game=null;document.getElementById("mview").classList.remove("gaming");mapInfo("Juego terminado.")}});
+document.getElementById("mgame1").addEventListener("click",()=>{if(mapSel==="estados"&&mapVar!=="practica"){mapVar="practica";renderMapas()}game={k:"st",n:0,ok:0};document.getElementById("mview").classList.add("gaming");nextGame()});
+document.getElementById("mgame2").addEventListener("click",()=>{game={k:"pin",n:0,ok:0};document.getElementById("mview").classList.add("gaming");nextGame()});
 document.getElementById("mprint").addEventListener("click",()=>goPrint("mapas",mapSel==="estados"&&mapVar==="practica"?"estados-practica":mapSel));
 
 /* ---------- Impresión (tarjetas, mapas, flechas) ---------- */
@@ -1239,17 +1318,18 @@ function setOptions(){const k=document.getElementById("pkind").value,sel=documen
 sel.innerHTML=k==="tarjetas"?`<option value="all">Todas las preguntas</option>`+MODS.map(m=>`<option value="${m.id}">Preguntas: ${esc(m.t)}</option>`).join("")+`<option value="cap">Preguntas: capitales</option><option value="pers">Personajes</option><option value="glos">Glosario</option><option value="cif">Cifras clave</option>`
 :k==="mapas"?`<option value="todos">Todos los mapas</option>`+MAPS.map(m=>`<option value="${m.id}">${esc(m.t)}</option>`).join("").replace(`<option value="estados">Estados y capitales</option>`,`<option value="estados">Estados y capitales</option><option value="estados-practica">Estados y capitales: para practicar</option>`)
 :`<option value="todas">Todas las flechas</option>`+ARROWS.map(a=>`<option value="${a.id}">${esc(a.t)}</option>`).join("")}
-function cardsPages(set){const items=printItems(set),pages=[];
+function cardsPages(set){const items=printItems(set),pages=[];const mask=(c,w)=>{const id="mk"+(++GID);return `<svg class="mask" aria-hidden="true"><defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(${w>1.5?45:-45})"><line x1="0" y1="0" x2="0" y2="5" stroke="${c}" stroke-width="${w}"/></pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/></svg>`};
 for(let k=0;k<items.length;k+=8){const ch=items.slice(k,k+8);while(ch.length<8)ch.push(null);
-pages.push(`<div class="sheet front">${ch.map(c=>`<div class="pc">${c?`<span class="pk">${ic(c.i)} ${esc(c.f)}</span><p class="pq${c.q.length<14?" big":""}">${esc(c.q)}</p>`:""}</div>`).join("")}</div>`);
+pages.push(`<div class="sheet front">${ch.map(c=>`<div class="pc">${c?`${mask("#e9e9e9",1.2)}<span class="pk">${ic(c.i)} ${esc(c.f)}</span><p class="pq${c.q.length<14?" big":""}">${esc(c.q)}</p>`:""}</div>`).join("")}</div>`);
 const back=[];for(let r=0;r<4;r++){back.push(ch[r*2+1],ch[r*2])}
-pages.push(`<div class="sheet back">${back.map(c=>`<div class="pc">${c?`${c.a?`<p class="pa">${esc(c.a)}</p>`:""}<p class="pb">${esc(c.b)}</p>`:""}</div>`).join("")}</div>`)}
+pages.push(`<div class="sheet back">${back.map(c=>`<div class="pc">${c?`${mask("#cfcfcf",2.2)}${c.a?`<p class="pa">${esc(c.a)}</p>`:""}<p class="pb">${esc(c.b)}</p>`:""}</div>`).join("")}</div>`)}
 return {pages,info:items.length+" tarjetas · "+pages.length+" páginas ("+pages.length/2+" hojas recto-verso)"}}
-function buildPrint(){const k=document.getElementById("pkind").value,set=document.getElementById("pset").value,paper=document.getElementById("ppaper").value==="a4"?"A4":"letter";let pages=[],info="",land=false;
-if(k==="tarjetas"){const r=cardsPages(set);pages=r.pages;info=r.info}
-else if(k==="mapas"){land=true;const ids=set==="todos"?["estados","estados-practica",...MAPS.slice(1).map(m=>m.id)]:[set];pages=ids.map(i=>`<div class="lpage">${i==="estados-practica"?mapPage("estados","practica"):mapPage(i,"ref")}</div>`);info=pages.length+(pages.length>1?" mapas":" mapa")+" · hoja horizontal"}
-else{land=true;const ids=set==="todas"?ARROWS.map(a=>a.id):[set];pages=ids.map(i=>`<div class="lpage">${arrowPage(i)}</div>`);info=pages.length+(pages.length>1?" flechas":" flecha")+" · hoja horizontal"}
-document.getElementById("printzone").innerHTML=pages.join("");document.getElementById("pview").innerHTML=pages.join("");
+function buildPrint(){const k=document.getElementById("pkind").value,set=document.getElementById("pset").value,paper=document.getElementById("ppaper").value==="a4"?"A4":"letter";let info="",land=false;
+/* se generan dos copias (vista previa e impresión) para que cada una tenga sus propios patrones SVG */
+const gen=()=>{if(k==="tarjetas"){const r=cardsPages(set);info=r.info;return r.pages}land=true;
+if(k==="mapas"){const ids=set==="todos"?["estados","estados-practica",...MAPS.slice(1).map(m=>m.id)]:[set];info=ids.length+(ids.length>1?" mapas":" mapa")+" · hoja horizontal";return ids.map(i=>`<div class="lpage">${i==="estados-practica"?mapPage("estados","practica"):mapPage(i,"ref")}</div>`)}
+const ids=set==="todas"?ARROWS.map(a=>a.id):[set];info=ids.length+(ids.length>1?" flechas":" flecha")+" · hoja horizontal";return ids.map(i=>`<div class="lpage">${arrowPage(i)}</div>`)};
+document.getElementById("pview").innerHTML=gen().join("");document.getElementById("printzone").innerHTML=gen().join("");
 document.getElementById("pview").className="pv"+(land?" land":"");document.getElementById("pinfo").textContent=info;
 document.getElementById("pdesc2").hidden=k!=="tarjetas";
 document.getElementById("pagesz").textContent="@page{size:"+paper+" "+(land?"landscape":"portrait")+";margin:10mm}"}
@@ -1260,12 +1340,39 @@ document.getElementById("pgo").addEventListener("click",()=>{buildPrint();try{wi
 setOptions();
 for(const [id,k,s] of [["cprint","tarjetas","cif"],["persprint","tarjetas","pers"],["glprint","tarjetas","glos"],["lprint","flechas","todas"]])document.getElementById(id).addEventListener("click",()=>goPrint(k,s));
 
+
+/* ---------- v1.3: dato del día, meta diaria, avisos, diálogo de perfiles ---------- */
+const GOAL=20;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3500)}
+function factPool(){return [...CIF.map(c=>({t:"Cifra clave: "+c[0],x:c[1].charAt(0).toUpperCase()+c[1].slice(1)+". "+c[2],i:c[3],e:"linea"})),...GLOS.map(g=>({t:"Palabra: "+g[0],x:g[3],i:g[4],e:ERA[g[5]]||"linea"})),...PERS.map(p=>({t:p[0]+" ("+p[1]+")",x:p[3]+". "+p[4],i:p[5],e:ERA[p[2]]||"linea"})),...PER.flatMap((p,k)=>p.e.filter(e=>e[4]).map(e=>({t:"Efeméride: "+e[1],x:e[2]+".",i:e[3],e:PERA[k]})))]}
+function factFor(d){const P=factPool();let h=7;for(const ch of d)h=(h*31+ch.charCodeAt(0))>>>0;return P[h%P.length]}
+const factHTML=f=>`<div class="dato">${tile(f.i,f.e,true)}<div><p><b>${esc(f.t)}</b></p><p>${esc(f.x)}</p></div></div>`;
+function modal(title,html,btns){const d=document.getElementById("dlg");document.getElementById("dlgbody").innerHTML=`<h2 id="dlgt">${esc(title)}</h2>${html}`;
+document.getElementById("dlgbtns").innerHTML=btns.map((b,i)=>`<button class="b${i?"":" alt"}" data-i="${i}">${esc(b[0])}</button>`).join("");
+document.getElementById("dlgbtns").onclick=e=>{const b=e.target.closest("button");if(!b)return;try{d.close()}catch(x){d.removeAttribute("open")}const f=btns[+b.dataset.i][1];if(f)f()};
+try{d.showModal()}catch(x){d.setAttribute("open","")}}
+document.getElementById("dlgbody").addEventListener("click",e=>{const b=e.target.closest("[data-sw]");if(!b)return;useProfile(b.dataset.sw);const d=document.getElementById("dlg");try{d.close()}catch(x){d.removeAttribute("open")}toast("Ahora trabaja como «"+PR.nombre+"».");show(location.hash.slice(1)||"inicio")});
+document.getElementById("whochip").onclick=()=>modal("¿Quién está estudiando?",`<p class="mut">Perfil activo: <b>${esc(PR.nombre)}</b>. Toque otro para cambiar.</p><div class="chips">${ROOT.perfiles.map(p=>`<button class="chip" aria-pressed="${p.id===PR.id}" data-sw="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.nombre)}</button>`).join("")}</div>`,[["Crear o administrar perfiles",()=>{location.hash="inicio";setTimeout(()=>{document.getElementById("pname").focus()},80)}],["Cerrar",null]]);
+document.getElementById("pswitch").addEventListener("click",e=>{const b=e.target.closest("[data-sw]");if(b){useProfile(b.dataset.sw);renderHome();toast("Ahora trabaja como «"+PR.nombre+"».")}});
+document.getElementById("dtog").addEventListener("change",e=>{ROOT.cfg.dato=e.target.checked;save()});
+/* Recordatorio diario con un dato: solo en la app de Android (notificaciones locales, sin servidor ni datos) */
+function LNP(){const C=window.Capacitor;if(!C||!(C.isNativePlatform&&C.isNativePlatform()))return null;return C.registerPlugin?C.registerPlugin("LocalNotifications"):(C.Plugins&&C.Plugins.LocalNotifications)}
+async function scheduleFacts(){const LN=LNP();if(!LN||!ROOT.cfg.notif)return;try{await LN.cancel({notifications:Array.from({length:45},(_,i)=>({id:7000+i}))});const [hh,mm]=(ROOT.cfg.hora||"19:00").split(":").map(Number),now=new Date(),L=[];
+for(let i=0;i<45;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,hh,mm);if(d<=now)continue;const f=factFor(iso(d));L.push({id:7000+i,title:f.t,body:f.x,schedule:{at:d}})}if(L.length)await LN.schedule({notifications:L})}catch(e){}}
+function renderNotif(){const b=document.getElementById("notifbox");if(!LNP()){b.innerHTML=`<p class="mut">En la app de Android se puede activar un recordatorio diario con un dato, aunque la app esté cerrada. En el navegador no es posible sin abrir la página.</p>`;return}
+b.innerHTML=`<label class="tog"><input type="checkbox" id="ntog" ${ROOT.cfg.notif?"checked":""}> Recordatorio diario con un dato, a las <input type="time" id="nhora" value="${esc(ROOT.cfg.hora||"19:00")}" style="font:16px system-ui;min-height:40px"></label><p class="mut" id="nmsg"></p>`;
+document.getElementById("ntog").onchange=async e=>{const LN=LNP(),m=document.getElementById("nmsg");if(e.target.checked){try{const r=await LN.requestPermissions();if(r.display!=="granted"){e.target.checked=false;m.textContent="Android no dio permiso para avisos. Se puede activar en Ajustes → Apps → Naturalización MX → Notificaciones.";return}}catch(x){e.target.checked=false;m.textContent="No se pudieron activar los avisos en este teléfono.";return}ROOT.cfg.notif=true;save();await scheduleFacts();m.textContent="Listo: recibirá un dato cada día."}else{ROOT.cfg.notif=false;save();try{await LN.cancel({notifications:Array.from({length:45},(_,i)=>({id:7000+i}))})}catch(x){}m.textContent="Recordatorio desactivado."}};
+document.getElementById("nhora").onchange=e=>{ROOT.cfg.hora=e.target.value||"19:00";save();scheduleFacts()}}
+function dailyPopup(){if(ROOT.cfg.dato===false||S.factSeen===today())return;S.factSeen=today();save();const f=factFor(today());
+modal("Dato del día",factHTML(f)+`<p class="small mut" style="margin-top:12px">Se puede desactivar en «Mi avance → Administrar perfiles y avisos».</p>`,[["Practicar ahora",()=>{location.hash="practica"}],["Cerrar",null]])}
 /* carga de perfiles (migra el avance de la versión 1.1) */
 try{const x=JSON.parse(localStorage.getItem(KEY2));if(x&&Array.isArray(x.perfiles)&&x.perfiles.length)ROOT=x}catch(e){}
 if(!ROOT.perfiles.length){const p=newProfile("Mi perfil");try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&old.st)p.S=Object.assign(blankS(),old)}catch(e){}ROOT.perfiles.push(p);ROOT.activo=p.id}
-for(const p of ROOT.perfiles)p.S=Object.assign(blankS(),p.S||{});
+for(const p of ROOT.perfiles){p.S=Object.assign(blankS(),p.S||{});if(!p.S.first){const v=Object.values(p.S.st).filter(r=>r.n===1);p.S.first={n:v.length,c:v.filter(r=>r.c===1).length}}}
+ROOT.cfg=ROOT.cfg||{};
 PR=ROOT.perfiles.find(p=>p.id===ROOT.activo)||ROOT.perfiles[0];S=PR.S;ROOT.activo=PR.id;save();renderWho();
 show(location.hash.slice(1)||"inicio");
+dailyPopup();scheduleFacts();
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 }
 </script>

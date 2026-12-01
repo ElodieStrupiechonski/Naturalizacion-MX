@@ -30,7 +30,9 @@ Borrador para revisar antes de capturarlo en Play Console. Todo en español (Lat
 > • «Mis errores» para repasar lo que se falló.
 > • 60 personajes agrupados para no confundirlos, línea del tiempo ilustrada y juego para ordenar eventos.
 > • Glosario de palabras en náhuatl y maya con su significado, y trucos para recordar fechas y cifras.
-> • Tarjetas para imprimir a doble cara (desde la versión web).
+> • Tarjetas, mapas y flechas del tiempo para imprimir (desde la versión web).
+> • Mapas interactivos y juegos para ubicar estados y lugares.
+> • Un dato del día y, si lo desea, un recordatorio diario con un dato.
 > • Probabilidad estimada de aprobar, calculada con tu avance, y un plan de estudio de 6 semanas.
 >
 > Sin anuncios, sin cuentas, sin compras y sin recopilación de datos. Funciona sin internet; tu avance se guarda solo en tu teléfono.
@@ -59,6 +61,7 @@ Las capturas muestran la app real con avance de ejemplo.
 - **Clasificación de contenido (IARC):** categoría «Referencia, noticias o educación»; responder **No** a violencia, sexo, lenguaje, drogas, apuestas, interacción entre usuarios, compartir ubicación y compras. Las fichas mencionan guerras y hechos históricos solo como texto informativo, sin imágenes.
 - **Apps gubernamentales:** si Play pregunta si la app es de una entidad gubernamental → **No**. El aviso «no es una app oficial» está al inicio de la descripción y dentro de la app, como pide la política de tergiversación.
 - **Funciones financieras, salud, VPN, noticias:** No.
+- **Notificaciones (versión 1.3):** la app pide permiso para mostrar un dato diario con notificaciones **locales** (programadas en el teléfono, sin servidor). No cambia la sección de seguridad de los datos: no se recopila nada.
 - **Categoría:** Educación. **Etiquetas sugeridas:** Educación, Estudio, Referencia.
 - **Correo de contacto:** deluna.dev.apps@gmail.com
 
